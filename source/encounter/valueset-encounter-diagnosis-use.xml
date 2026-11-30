@@ -39,5 +39,26 @@
     <include>
       <system value="http://hl7.org/fhir/encounter-diagnosis-use"/>
     </include>
+    <include>
+      <system value="http://terminology.hl7.org/CodeSystem/diagnosis-role"/>
+      <concept>
+        <code value="AD"/>
+      </concept>
+      <concept>
+        <code value="DD"/>
+      </concept>
+      <concept>
+        <code value="CC"/>
+      </concept>
+      <concept>
+        <code value="CM"/>
+      </concept>
+      <concept>
+        <code value="pre-op"/>
+      </concept>
+      <concept>
+        <code value="post-op"/>
+      </concept>
+    </include>
   </compose>
 </ValueSet>

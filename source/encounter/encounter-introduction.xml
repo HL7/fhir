@@ -11,7 +11,7 @@
   </li>
   <li>Compatible, Substantive Changes
     <ul>
-      <li>(none)</li>
+      <li><a href="https://jira.hl7.org/browse/FHIR-50827">FHIR-50827</a>: Update the diagnosis use value set with additional codes to assist in differentiating several condition roles</li>
     </ul>
   </li>
   <li>Non-substantive Changes
