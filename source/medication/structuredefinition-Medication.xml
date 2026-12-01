@@ -52,11 +52,6 @@
   <description value="This resource is primarily used for the identification and definition of a medication, including ingredients, for the purposes of prescribing, dispensing, and administering a medication as well as for making statements about medication use."/>
   <fhirVersion value="6.0.0"/>
   <mapping>
-    <identity value="script10.6"/>
-    <uri value="http://ncpdp.org/SCRIPT10_6"/>
-    <name value="Mapping to NCPDP SCRIPT 10.6"/>
-  </mapping>
-  <mapping>
     <identity value="rim"/>
     <uri value="http://hl7.org/v3"/>
     <name value="RIM Mapping"/>
@@ -86,10 +81,6 @@
       <definition value="This resource is primarily used for the identification and definition of a medication, including ingredients, for the purposes of prescribing, dispensing, and administering a medication as well as for making statements about medication use."/>
       <min value="0"/>
       <max value="*"/>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="NewRx/MedicationPrescribed&#xD;-or-&#xD;RxFill/MedicationDispensed&#xD;-or-&#xD;RxHistoryResponse/MedicationDispensed&#xD;-or-&#xD;RxHistoryResponse/MedicationPrescribed"/>
-      </mapping>
       <mapping>
         <identity value="rim"/>
         <map value="ManufacturedProduct[classCode=ADMM]"/>
@@ -234,10 +225,6 @@
         <description value="A coded concept that defines the type of a medication."/>
         <valueSet value="http://hl7.org/fhir/ValueSet/medication-codes"/>
       </binding>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="coding.code = //element(*,MedicationType)/DrugCoded/ProductCode&#xD;&#xD;coding.system = //element(*,MedicationType)/DrugCoded/ProductCodeQualifier&#xD;&#xD;coding.display = //element(*,MedicationType)/DrugDescription"/>
-      </mapping>
       <mapping>
         <identity value="w5"/>
         <map value="FiveWs.class"/>
@@ -516,10 +503,6 @@
         <valueSet value="http://hl7.org/fhir/ValueSet/medication-form-codes"/>
       </binding>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="coding.code =  //element(*,DrugCodedType)/FormCode&#xD;&#xD;coding.system = //element(*,DrugCodedType)/FormSourceCode"/>
-      </mapping>
-      <mapping>
         <identity value="v2"/>
         <map value="RXO-5 Requested Dosage Form / RXE-6 Give Dosage Form / RXD-6 Actual Dosage Form / RXG-8 Give Dosage Form / RXA-8 Administered Dosage Form"/>
       </mapping>
@@ -610,10 +593,6 @@
         <valueSet value="http://hl7.org/fhir/ValueSet/medication-codes"/>
       </binding>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="coding.code = //element(*,MedicationType)/DrugCoded/ProductCode&#xD;&#xD;coding.system = //element(*,MedicationType)/DrugCoded/ProductCodeQualifier&#xD;&#xD;coding.display = //element(*,MedicationType)/DrugDescription"/>
-      </mapping>
-      <mapping>
         <identity value="v2"/>
         <map value="RXC-2 Component Code  if medication: RXO-1 Requested Give Code / RXE-2 Give Code / RXD-2-Dispense Give Code / RXG-4 Give Code / RXA-5 Administered Code"/>
       </mapping>
@@ -684,10 +663,6 @@
         <valueSet value="http://hl7.org/fhir/ValueSet/medication-ingredientstrength"/>
       </binding>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="//element(*,DrugCodedType)/Strength"/>
-      </mapping>
-      <mapping>
         <identity value="v2"/>
         <map value="RXC-3 Component Amount &amp; RXC-4 Component Units  if medication: RXO-2 Requested Give Amount - Minimum &amp; RXO-4 Requested Give Units / RXO-3 Requested Give Amount - Maximum &amp; RXO-4 Requested Give Units / RXO-11 Requested Dispense Amount &amp; RXO-12 Requested Dispense Units / RXE-3 Give Amount - Minimum &amp; RXE-5 Give Units / RXE-4 Give Amount - Maximum &amp; RXE-5 Give Units / RXE-10 Dispense Amount &amp; RXE-10 Dispense Units"/>
       </mapping>
@@ -708,10 +683,6 @@
       <type>
         <code value="BackboneElement"/>
       </type>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="no mapping"/>
-      </mapping>
       <mapping>
         <identity value="rim"/>
         <map value=".player[classCode=CONT]"/>
@@ -743,10 +714,6 @@
         <code value="string"/>
       </type>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="no mapping"/>
-      </mapping>
-      <mapping>
         <identity value="v2"/>
         <map value="RXA-15 Substance Lot Number / RXG-19 Substance Lot Number"/>
       </mapping>
@@ -764,10 +731,6 @@
       <type>
         <code value="dateTime"/>
       </type>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="no mapping"/>
-      </mapping>
       <mapping>
         <identity value="v2"/>
         <map value="RXA-16 Substance Expiration Date / RXG-20 Substance Expiration Date"/>
