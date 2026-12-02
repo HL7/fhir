@@ -57,11 +57,6 @@
     <name value="FiveWs Pattern Mapping"/>
   </mapping>
   <mapping>
-    <identity value="script10.6"/>
-    <uri value="http://ncpdp.org/SCRIPT10_6"/>
-    <name value="Mapping to NCPDP SCRIPT 10.6"/>
-  </mapping>
-  <mapping>
     <identity value="v2"/>
     <uri value="http://hl7.org/v2"/>
     <name value="HL7 V2 Mapping"/>
@@ -119,10 +114,6 @@
         <description value="A coded concept that defines the type of a medication."/>
         <valueSet value="http://hl7.org/fhir/ValueSet/medication-codes"/>
       </binding>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="coding.code = //element(*,MedicationType)/DrugCoded/ProductCode&#xD;&#xD;coding.system = //element(*,MedicationType)/DrugCoded/ProductCodeQualifier&#xD;&#xD;coding.display = //element(*,MedicationType)/DrugDescription"/>
-      </mapping>
       <mapping>
         <identity value="w5"/>
         <map value="FiveWs.class"/>
