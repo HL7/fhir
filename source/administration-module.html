@@ -30,6 +30,7 @@ in order to support consistent definitions for schema and UML derived code.
     <ul>
       	<li><a href="https://jira.hl7.org/browse/FHIR-58437">FHIR-58437</a>: Administration Module: Normative page with informative text</li>
       	<li><a href="https://jira.hl7.org/browse/FHIR-54092">FHIR-54092</a>: Admin Module Page, Development Roadmap removed</li>
+      	<li><a href="https://jira.hl7.org/browse/FHIR-54091">FHIR-54091</a>: Admin Module Page, AdditionalResource Incubator Effect</li>
     </ul>
   </li>
 </ul>
@@ -39,6 +40,7 @@ in order to support consistent definitions for schema and UML derived code.
 
         <a name="root"></a>
         <h2>Administration Module</h2>
+
         <a name="intro"></a>
         <h3>Introduction</h3>
         <p>
@@ -51,6 +53,20 @@ in order to support consistent definitions for schema and UML derived code.
             must be recorded, and then often the basis of the interaction (such as an encounter).
         </p>
 
+        <blockquote>
+            <p>
+                <b>Note:</b>
+                Some resources referenced on this page are still maturing and are maintained in FHIR incubators for ongoing development, evaluation, and possible future inclusion in the core FHIR specification.
+                They are defined as <a href="resource.html#additional">Additional Resources</a> and have specific rules for representation and use.
+                Incubator resources are published separately on their own schedules and may be revised or withdrawn as development progresses; references to them on this page do not imply that they are part of the core specification.
+            </p>
+            <p>
+                Incubator resources link externally to their respective incubator specifications, and are labeled (incubator) in indexes.
+                Where incubator resources appear in diagrams, they are shown with a yellow background and a dashed border.
+                Refer to the <a href="https://build.fhir.org/ig/HL7/fhir-incubators/branches/master/en/index.html">FHIR Incubators registry</a> for the complete list of incubator resources.
+            </p>
+        </blockquote>
+
         <a name="index"></a>
         <h3>Index</h3>
         <table width="100%" style="table-layout: fixed">
@@ -60,7 +76,7 @@ in order to support consistent definitions for schema and UML derived code.
                         <li><a href="patient.html">Patient</a></li>
                         <li><a href="relatedperson.html">RelatedPerson</a></li>
                         <li><a href="person.html">Person</a></li>
-                        <li><a href="https://build.fhir.org/ig/HL7/admin-incubator/StructureDefinition-PersonalRelationship.html">PersonalRelationship</a></li>
+                        <li><a href="https://build.fhir.org/ig/HL7/admin-incubator/StructureDefinition-PersonalRelationship.html">PersonalRelationship</a> (incubator)</li>
                         <li><a href="group.html">Group</a></li>
                         <li><a href="practitioner.html">Practitioner</a></li>
                         <li><a href="practitionerrole.html">PractitionerRole</a></li>
@@ -74,19 +90,22 @@ in order to support consistent definitions for schema and UML derived code.
                         <li><a href="location.html">Location</a></li>
                         <li><a href="healthcareservice.html">HealthcareService</a></li>
                         <li><a href="endpoint.html">Endpoint</a></li>
+                        <li><a href="https://build.fhir.org/ig/HL7/fm-incubator/StructureDefinition-InsurancePlan.html">InsurancePlan</a> (incubator)</li>
+                        <li><a href="https://build.fhir.org/ig/HL7/fm-incubator/StructureDefinition-InsuranceProduct.html">InsuranceProduct</a> (incubator)</li>
                         <li><a href="schedule.html">Schedule</a></li>
                         <li><a href="slot.html">Slot</a></li>
-                        <li><a href="specimendefinition.html">SpecimenDefinition</a></li>
                     </ul>
                 </td>
                 <td>
                     <ul>
                         <li><a href="episodeofcare.html">EpisodeOfCare</a></li>
                         <li><a href="encounter.html">Encounter</a></li>
-                        <li><a href="https://build.fhir.org/ig/HL7/admin-incubator/StructureDefinition-EncounterHistory.html">EncounterHistory</a></li>
+                        <li><a href="https://build.fhir.org/ig/HL7/admin-incubator/StructureDefinition-EncounterHistory.html">EncounterHistory</a> (incubator)</li>
                         <li><a href="appointment.html">Appointment</a></li>
                         <li><a href="appointmentresponse.html">AppointmentResponse</a></li>
                         <li><a href="flag.html">Flag</a></li>
+                        <li><a href="https://build.fhir.org/ig/HL7/admin-incubator/StructureDefinition-ChargeItem.html">ChargeItem</a> (incubator)</li>
+                        <li><a href="https://build.fhir.org/ig/HL7/admin-incubator/StructureDefinition-ChargeItemDefinition.html">ChargeItemDefinition</a> (incubator)</li>
                         <li><a href="observationdefinition.html">ObservationDefinition</a></li>
                     </ul>
                 </td>
@@ -98,7 +117,8 @@ in order to support consistent definitions for schema and UML derived code.
                         <li><a href="devicedefinition.html">DeviceDefinition</a></li>
                         <li><a href="devicemetric.html">DeviceMetric</a></li>
                         <li><a href="substance.html">Substance</a></li>
-                        <li><a href="https://build.fhir.org/ig/HL7/oo-incubator/StructureDefinition-InventoryItem.html">InventoryItem</a></li>
+                        <li><a href="https://build.fhir.org/ig/HL7/oo-incubator/StructureDefinition-InventoryItem.html">InventoryItem</a> (incubator)</li>
+                        <li><a href="specimendefinition.html">SpecimenDefinition</a></li>
                     </ul>
                 </td>
             </tr>
@@ -209,8 +229,6 @@ in order to support consistent definitions for schema and UML derived code.
             [%res-item HealthcareService%]
             [%res-item Endpoint%]
             [%res-item OrganizationAffiliation%]
-            [%res-item InsurancePlan%]
-            [%res-item InsuranceProduct%]
         </table>
         <div>
             <img src="administration-module-prov-dir.png" alt="Image showing the provider directory resources" width="513px" />
