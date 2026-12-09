@@ -221,7 +221,8 @@
     <element id="MedicationDispense.statusReason">
       <path value="MedicationDispense.statusReason"/>
       <short value="Reason for current status"/>
-      <definition value="Captures the reason for the current status of the dispense, for example why it was not performed, put on hold, or resumed."/>
+      <definition value="Captures the reason for the current status of the MedicationDispense."/>
+      <comment value="This is generally used for statuses that indicate that the dispense was not performed, was paused or did not complete as intended, such as cancelled, on-hold, unfulfilled or declined, and when a dispense resumes, but it can be used with any status. The reason for dispensing the medication is not conveyed here."/>
       <min value="0"/>
       <max value="1"/>
       <type>
