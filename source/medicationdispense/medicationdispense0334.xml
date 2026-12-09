@@ -6,6 +6,7 @@
   <statusReason>
     <concept>
       <coding>
+        <system value="http://hl7.org/fhir/CodeSystem/medicationdispense-status-reason"/>
         <code value="outofstock"/>
       </coding>
     </concept>
