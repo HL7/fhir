@@ -41,6 +41,7 @@
         <li><a href="https://jira.hl7.org/browse/FHIR-58246">FHIR-58246</a> - Clarified that the <code>vital-signs</code> category can also identify vital signs outside the defined Vital Signs profiles</li>
         <li><a href="https://jira.hl7.org/browse/FHIR-58151">FHIR-58151</a> - Clarified that the Blood Pressure profile includes systolic and diastolic components and records an absent result on the corresponding component</li>
         <li><a href="https://jira.hl7.org/browse/FHIR-59291">FHIR-59291</a> - Allowed <code>Device</code> as a performer of an observation.</li>
+        <li><a href="https://jira.hl7.org/browse/FHIR-60021">FHIR-60021</a> - Added <code>RiskAssessment</code> as a permitted target for <code>Observation.derivedFrom</code>.</li>
       </ul>
     </blockquote>
     <h2>Scope and Usage</h2>
