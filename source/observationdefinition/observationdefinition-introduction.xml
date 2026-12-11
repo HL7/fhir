@@ -24,6 +24,7 @@
 <ul>
 <li><a href="https://jira.hl7.org/browse/FHIR-54595">FHIR-54595</a> - Broadened the example binding on <code>ObservationDefinition.code</code> to all LOINC codes, including panel order codes</li>
 <li><a href="https://jira.hl7.org/browse/FHIR-57683">FHIR-57683</a> - Added <code>Reference</code> to permitted observation value data types for both root and component definitions.</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-58368">FHIR-58368</a> - Added a reference to the serum or plasma <code>SpecimenDefinition</code> in the Creatine Kinase panel example.</li>
 </ul>
 </blockquote>
 </div>
