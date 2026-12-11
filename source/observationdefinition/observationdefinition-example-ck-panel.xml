@@ -26,6 +26,10 @@
       <display value="Enzymatic measurement"/>
     </coding>
   </method> -->
+  <specimen>
+    <reference value="SpecimenDefinition/2364"/>
+    <display value="Serum or plasma specimen definition"/>
+  </specimen>
   <preferredReportName value="Creatine Kinase, MB and Relative Percent"/>
   
   <!-- Panel-level qualified value for cardiac assessment -->

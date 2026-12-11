@@ -34,6 +34,7 @@
 				<li><a href="https://jira.hl7.org/browse/FHIR-58290">FHIR-58290</a> - Added LOINC and SNOMED CT Observable Entity guidance for laboratory and radiology request codes</li>
 				<li><a href="https://jira.hl7.org/browse/FHIR-58292">FHIR-58292</a> - Corrected and expanded HL7 v2 mappings for priority, order detail, quantity, occurrence, and requester.</li>
 				<li><a href="https://jira.hl7.org/browse/FHIR-58286">FHIR-58286</a> - Clarified that the procedure workflow described in Scope and Usage is an example.</li>
+			  <li><a href="https://jira.hl7.org/browse/FHIR-59968">FHIR-59968</a> - Changed the binding strength on <code>ServiceRequest.orderDetail.parameterFocus[x]</code> from extensible to example.</li>
 			</ul>
 		</blockquote>
 		<a name="scope"></a>
