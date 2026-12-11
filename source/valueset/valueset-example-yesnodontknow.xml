@@ -33,7 +33,7 @@
       <system value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
       <concept>
         <code value="asked-unknown"/>
-        <display value="Don't know"/>
+        <display value="Asked But Unknown"/>
       </concept>
     </include>
   </compose>
@@ -53,7 +53,7 @@
     <contains>
       <system value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
       <code value="asked-unknown"/>
-      <display value="Don't know"/>
+      <display value="Asked But Unknown"/>
     </contains>
   </expansion>
 </ValueSet>
