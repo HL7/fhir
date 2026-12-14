@@ -26,6 +26,7 @@ Outstanding issues:
       <li>Added notes that JAdES has other signature profiles. - <a href="https://jira.hl7.org/browse/FHIR-52818">FHIR-52818</a></li>
       <li>Clarified Bundle signature SHOULD NOT use id, use fragment identifier. - <a href="https://jira.hl7.org/browse/FHIR-52810">FHIR-52810</a></li>
       <li>Clarified counter signing. - <a href="https://jira.hl7.org/browse/FHIR-52813">FHIR-52813</a></li>
+      <li>Replaced the <a href="#examples">worked examples</a>, which were out of date, with examples that follow the current rules: a signed document and a counter-signature, with each step a verifier takes, and a new development key</li>
       </ul>
     </ul>
   </blockquote>
@@ -196,12 +197,13 @@ that are suitable for different purposes.
 </p>
 <p>
 The canonicalization methods SHOULD be represented in the <code>Signature.targetFormat</code> element, as shown 
-here:
+here. Since the canonicalization URL contains characters such as <code>:</code> and <code>/</code>, 
+the parameter value SHALL be a quoted string, as required by <a href="https://www.rfc-editor.org/rfc/rfc9110#section-5.6.6">RFC 9110</a>:
 </p>
 <pre class="json">
 {
   "resourceType": "Signature",
-  "targetFormat": "application/fhir+json;canonicalization=http://hl7.org/fhir/canonicalization/json"
+  "targetFormat": "application/fhir+json;canonicalization=\"http://hl7.org/fhir/canonicalization/json\""
 }
 </pre>
 
@@ -213,6 +215,9 @@ This specification defines the following method for canonicalizing FHIR resource
 <p>
 When JSON resources are canonicalized, they SHALL be canonicalized in accordance with the 
 <a href="https://www.rfc-editor.org/rfc/rfc8785">JSON Canonicalization Scheme defined in RFC 8785</a>. 
+Note that RFC 8785 only escapes <code>"</code>, <code>\</code> and control characters in strings (all other characters are 
+represented directly in UTF-8), and that numbers are represented by their value, not as they appear in the 
+resource, so a decimal <code>1.0</code> is canonicalized as <code>1</code>. 
 </p>
 <p>
 This canonicalization method is identified by the URI <code>http://hl7.org/fhir/canonicalization/json</code>. 
@@ -220,6 +225,9 @@ This canonicalization method is identified by the URI <code>http://hl7.org/fhir/
 <p>
 When a provenance has multiple targets resources that are signed, the resources are placed in a JSON Array
 preserving the <code>Provenance.target</code> order which itself is canonicalized according to the rules of RFC 8785.
+Each target is represented in the array as it would be signed by itself (e.g. a target of <code>#/</code> is the Bundle with the 
+signing Provenance entries removed - see <a href="#Bundles">Signing Bundles</a> below). When there is only one target, 
+the payload is that target, not an array.
 </p>
 
 <a name="json-xml"></a>
@@ -302,13 +310,13 @@ The following additional canonicalization URIs are also defined for all three fo
   <td>
     Recursively omits all elements other than <code>Resource.id</code> and elements with type
     <a href="narrative.html#Narrative">Narrative</a>.  I.e. the only content retained is
-    resource identity and narrative.  NOTE: any bundle entries are removed, so narrative 
-    links are likely to be broken.
+    resource identity and narrative.
   </td>
  </tr>
  <tr>
   <td>http://hl7.org/fhir/canonicalization/{fmt}#document</td>
-  <td>The Document <code>Bundle.id</code> and <code>Bundle.metadata</code> on the root Bundle are omitted prior to signing. This allows for a document to be copied from server to server</td>
+  <td>The Document <code>Bundle.id</code> and <code>Bundle.meta</code> on the root Bundle are omitted prior to signing. This allows for a document to be copied from server to server.
+    Note that this means that the security labels on the document (<code>Bundle.meta.security</code>) are not signed</td>
  </tr>
 </table>
 <p>
@@ -373,14 +381,28 @@ When the signature is a JWS Digital Signature, the following rules apply:
  <li>When FHIR Resources are signed, the signature is across either the <a href="xml.html#canonical">Canonical XML form</a> or <a href="json.html#canonical">Canonical JSON form</a> 
     of the resource(s) as indicated in the <code>targetFormat</code> element as described above.</li>
 
- <li>The <code>Signature.who</code> SHOULD be populated, and if it is, it SHALL contain a value in either <code>Reference.reference</code> 
+ <li>The signer SHOULD be identified in <code>Provenance.agent.who</code> (see <a href="#Provenance">below</a>), and if it is,
+    and the signature has an X509 certificate, it SHALL contain a value in either <code>Reference.reference</code>
     or <code>Reference.identifier</code> that matches an identifier found in the X509 certificate. e.g., the Subject Name (<code>SN</code>),
-    or one of the Subject Alternative Names (<code>SAN</code>)</li> 
- <li>The JWS protected header SHALL contain either a <code>kid</code> or an <code>x5c</code> property</li>
+    or one of the Subject Alternative Names (<code>SAN</code>). The same applies to <code>Signature.who</code>, if it is present</li>
+ <li>The JWS protected header SHALL contain either a <code>kid</code> or an <code>x5c</code> property. Note that if there is no
+    certificate (e.g. only a <code>kid</code> that identifies a bare key), the signer cannot be checked against the signature.
+    This specification does not define how the key a <code>kid</code> identifies is found. Verifiers SHOULD NOT retrieve
+    keys or certificates from URLs found in the signature or the signed content (e.g. <code>x5u</code>, <code>jku</code>,
+    or an identifier in <code>agent.who</code>) unless they are known to be trusted sources, since the content may come from anyone</li>
+ <li>Ed25519 signatures SHOULD use the <code>alg</code> value <code>Ed25519</code> (see <a href="https://www.rfc-editor.org/rfc/rfc9864">RFC 9864</a>), 
+    not the deprecated <code>EdDSA</code></li>
  <li>The Signature SHALL include a "srCms signer commitments" property for the Purpose(s) of Signature. 
-    The Purpose can be the action being attested to, or the role associated with the signature. The <code>Signature.type</code> SHALL come from ASTM E1762-95(2013). 
-    The Signature.type SHALL contain the same values as the srCms element.</li>
- <li>The JWS protected header SHOULD have a <code>sigT</code> and the <code>Signature.when</code> SHOULD be populated, and if they are both populated, their values SHALL agree</li>
+    The Purpose can be the action being attested to, or the role associated with the signature. The purpose SHALL come from ASTM E1762-95(2013)
+    (system <code>urn:iso-astm:E1762-95:2013</code>). The ASTM codings in <code>Provenance.agent.type</code>
+    SHALL contain the same values as the srCms element, which has the ASTM codes as OIDs in the form <code>urn:oid:[code]</code>.
+    <code>Provenance.agent.type</code> MAY also contain codings from other code systems (e.g. a code for the agent's role,
+    as the binding on <code>Provenance.agent.type</code> in earlier versions of FHIR requires); these are not part of the comparison. If <code>Signature.type</code> is present,
+    it SHALL also contain the same values as the srCms element</li>
+ <li>The JWS protected header SHOULD have a <code>sigT</code> and if it does, its value SHALL agree with
+    <code>Provenance.occurredDateTime</code>, and with <code>Signature.when</code> if it is present. Times agree if they are the same instant
+    (time zone and precision differences in how they are represented are not significant); since the times are often recorded separately, verifiers
+    SHOULD allow for a small difference (e.g. a few seconds)</li>
  <li>The Signature MAY conform to <a href="https://www.etsi.org/deliver/etsi_ts/119100_119199/11918201/01.01.01_60/ts_11918201v010101p.pdf">JAdES-B-T</a> or any other profiling of JOSE-Signature. If more than integrity is required, the JAdES specification provides a set of profiles, and implementers SHOULD consider the rules found in those profiles carefully. </li>
  <li>The Signature SHOULD conform to <a href="https://www.etsi.org/deliver/etsi_ts/119100_119199/11918201/01.01.01_60/ts_11918201v010101p.pdf">JAdES-B-LTA</a> for support of long term signatures. The JAdES-B-LTA specification adds the timestamp of the signing, inclusion of the signing certificate, and statement of revocation</li>
 </ul>
@@ -399,15 +421,18 @@ When the signature is an XML Digital Signature, the following rules apply:
   <li>When FHIR Resources are signed, the signature is across either the <a href="xml.html#canonical">Canonical XML form</a> or <a href="json.html#canonical">Canonical JSON form</a> 
     of the resource(s) as indicated in the <code>targetFormat</code> element.</li>
   <li>The Signature SHOULD include a "xades CommitmentTypeId" element for the Purpose(s) of Signature. 
-    The Purpose can be the action being attested to, or the role associated with the signature. The value SHALL come from ASTM E1762-95(2013). 
-    The Signature.type SHALL contain the same values as the srCms element.</li>
+    The Purpose can be the action being attested to, or the role associated with the signature. The value SHALL come from ASTM E1762-95(2013).
+    The ASTM codings in <code>Provenance.agent.type</code> (and <code>Signature.type</code>, if present) SHALL contain the same values as the CommitmentTypeId element(s),
+    as described for srCms <a href="#JWS">above</a>.</li>
   <li>The Signature SHOULD conform to <a href="https://www.w3.org/TR/XAdES/">XAdES-X-L</a> for support of <a href="https://www.w3.org/TR/XAdES/#Syntax_forXAdES-X-L_form">Long Term signatures</a>. The XAdES-X-L specification adds the timestamp of the signing, 
        inclusion of the signing certificate, and statement of revocation.</li>
-  <li>Specifically, SignedSignatureProperties SHOULD have a <code>SigningTime</code> and the <code>Signature.when</code> SHOULD be populated, and if they are both populated, their values SHALL be equal</li>
+  <li>Specifically, SignedSignatureProperties SHOULD have a <code>SigningTime</code>, and if it does, its value SHALL agree with
+    <code>Provenance.occurredDateTime</code>, and with <code>Signature.when</code> if it is present, as described for sigT <a href="#JWS">above</a></li>
   <li>If a SignedSignatureProperties block is present, it SHOULD not have any whitespace between the elements</li>
   <li>The Signature SHALL contain a <code>X509Certificate</code></li>
-  <li>The <code>Signature.who</code> SHOULD be populated, and if it is, it SHALL contain a value in either <code>Reference.reference</code> or <code>Reference.identifier</code>
-    that matches an identifier found in the X509 certificate (e.g., the <code>Subject</code>, or one of the Subject Alternative Names</li> 
+  <li>The signer SHOULD be identified in <code>Provenance.agent.who</code>, and if it is, it SHALL contain a value in either <code>Reference.reference</code> or <code>Reference.identifier</code>
+    that matches an identifier found in the X509 certificate (e.g., the <code>Subject</code>, or one of the Subject Alternative Names).
+    The same applies to <code>Signature.who</code>, if it is present</li>
   <li>The Signature MAY conform to <a href="https://www.w3.org/TR/XAdES/#XML_Advanced_Electronic_Signature_Data_Structures_Contents_of_XAdES_T">XAdES-T</a> or any other profiling of XML-Signature. If more than integrity is required, the XAdES specification provides a set of profiles, and implementers SHOULD consider the rules found in those profiles carefully.</li>
 </ul>
 
@@ -421,7 +446,10 @@ When a provenance resource is used to carry a signature, the following rules app
  <li>The Signature elements <code>type</code>, <code>when</code>, <code>who</code>, and <code>onBehalfOf</code>
    duplicate the Provenance elements <code>agent.type</code>, <code>occurredDateTime</code>, <code>agent.who</code>, and <code>agent.onBehalfOf</code>
   and SHOULD not be used</li>
- <li>If they are present, they SHALL agree with the values in the Provenance resource</li> 
+ <li>If they are present, they SHALL agree with the values in the Provenance resource. For <code>type</code>, agreement is on the
+   ASTM E1762-95(2013) codings: <code>Provenance.agent.type</code> may have codings from other code systems that <code>Signature.type</code> does not</li>
+ <li>Whether or not the Signature elements are present, the Provenance elements are what the signature's own properties
+   (e.g. srCms and sigT in a JWS signature) are checked against</li>
  <li>
   Since all digital signatures in the same provenance share the same signer, time, purpose etc, the primary use if 
   multiple signatures is to include different media representations of the signature such as text and images as 
@@ -443,19 +471,23 @@ Bundle, then the following rules SHALL be observed:
 <ol>
  <li>Signatures SHALL be in a Provenance resource (there MAY be more than one such signature)</li>
  <li>The Provenance resources with these signatures SHALL be in entries in the Bundle</li>
- <li>The <code>Provenance.target</code> with a <code>reference</code> value of exactly <code>#/</code> 
-   where id is the id of the Bundle, such that the target identifies that the Bundle itself is being signed. Note that if 
+ <li>The <code>Provenance.target</code> with a <code>reference</code> value of exactly <code>#/</code>, such that the target identifies that the Bundle itself is being signed. Note that if 
    the Provenance does not have a target of `#/` it does not represent an embedded signature, does not sign the Bundle, 
    and is not subject to the rules documented here</li>
  <li>The Provenance resource SHALL have a <code>Provenance.signature</code> element that contains the signature of the Bundle,
-   with all entries that contain embedded signing provenance resources removed (that is, all entries that have a resource which is a Provenance, where the Provenance.target elements includes
+   with all entries that contain embedded signing provenance resources removed (the whole entry is removed, including the <code>fullUrl</code>, 
+   not just the resource. That is, all entries that have a resource which is a Provenance, where the Provenance.target elements includes
    a reference to <code>#/</code>. Note that counter-signing signatures will include additional targets, but one of the targets is always <code>#/</code>)</li>   
  <li>The Provenance resource is allowed to indicate that it signs additional resources, including the special target value <code>#</code>
-  which indicates that it signs itself in addition to the Bundle (but not including any Provenance.signature containing a digital signature). 
+  which indicates that it signs itself in addition to the Bundle (but not including any Provenance.signature containing a digital signature).
+  Only the digital signatures are left out (those with a <code>sigFormat</code> that is a digital signature format, such as <code>application/jose</code>
+  or <code>application/pkcs7-signature</code>): any other signatures (e.g. an image of a handwritten signature) are signed. If no signatures
+  are left, the <code>Provenance.signature</code> element is omitted.
  </li>
  <li>Alternatively, the target might include the <code>fullUrl</code> of another entry in the Bundle, indicating that
   this additional resource is also signed. Since the only entries that are not signed are other signatures, this is used 
-  to sign additional signatures. In such cases, the Provenance.signature is also signed. If the target is not in the Bundle,
+  to sign additional signatures (counter-signing). In such cases, the Provenance.signature is also signed, and the
+  target is the resource in that entry (not the entry itself), and the payload is an array of the targets, as described <a href="#json">above</a>. If the target is not in the Bundle,
   this specification does not define how such references are resolved.
  </li>
 </ol>
@@ -467,260 +499,376 @@ the Provenance itself, and the second references the bundle itself.
 <a name="examples"></a>
 <h2>Worked Examples</h2>
 
+<p>
+These examples show a document signed by its author, and the same document counter-signed by someone who verified it, 
+following the rules above for <a href="#Bundles">signing Bundles</a> and <a href="#JWS">JWS signatures</a>. 
+Each example shows the signed Bundle and then each step a verifier takes to check the signature. 
+The examples are signed with a development key whose private key is published <a href="#example-key">below</a>, so 
+the signatures say nothing about who made them; they are made by <code>tools/signatures/make-examples.js</code>, 
+which produces everything shown here from a single run, so the parts agree with each other.
+</p>
 
-<blockquote class="ballot-note" id="bn1">
-  <p><b>Note to Balloters:</b> the example below is based on the now removed Bundle.signature, and needs to be reworked (and will be prior to the next ballot). Here's a reformatted 
-  example of a bundle that is invalid (for now)</p>
-</blockquote>
+<a name="example-jws"></a>
+<h3>Signing a Document</h3>
 
+<p>
+The author signs the document with a Provenance entry whose target is the Bundle itself (<code>#/</code>). 
+The Provenance says who signed (<code>agent.who</code>, here the subject of the signing certificate), why 
+(<code>agent.type</code>, an ASTM E1762-95(2013) purpose), and when (<code>occurredDateTime</code>). The 
+<code>Signature.type</code>, <code>when</code> and <code>who</code> elements are not used, since they would repeat the Provenance.
+</p>
 
 <pre class="json">
-{
+<!-- generated:signed-bundle -->{
   "resourceType" : "Bundle",
-  "id" : "signed",
-  "identifier" : {
-    "system" : "http://something1",
-    "value" : "something2"
+  "id" : "signed-document",
+  "meta" : {
+    "lastUpdated" : "2026-12-09T06:35:00Z"
   },
-  "type" : "collection",
-  "timestamp" : "2024-06-09T11:06:35+10:00",
-  "link" : [{
-    "relation" : "self",
-    "url" : "http://something3"
-  }],
-  "entry" : [{
-    "fullUrl" : "http://something5",
-    "resource" : {
-      "resourceType" : "Observation",
-      "id" : "obs1",
-      "text" : {
-        "status" : "generated",
-        "div" : "&lt;div xmlns=\"http://www.w3.org/1999/xhtml\">&lt;a name=\"Observation_obs1\"> &lt;/a>This is a simple &lt;b>example&lt;/b>&lt;/div>"
-      },
-      "status" : "final",
-      "code" : {
-        "text" : "something"
-      },
-      "valueQuantity" : {
-        "value" : 1
+  "identifier" : {
+    "system" : "urn:ietf:rfc:3986",
+    "value" : "urn:uuid:4f5b3c8e-2d61-4a7e-9a40-6c1f2e9d8b71"
+  },
+  "type" : "document",
+  "timestamp" : "2026-12-09T06:20:00Z",
+  "entry" : [
+    {
+      "fullUrl" : "urn:uuid:9e1a7c52-3b84-4f0d-8c26-5d7e4a9b1f03",
+      "resource" : {
+        "resourceType" : "Composition",
+        "id" : "9e1a7c52-3b84-4f0d-8c26-5d7e4a9b1f03",
+        "text" : {
+          "status" : "generated",
+          "div" : "&lt;div xmlns=\"http://www.w3.org/1999/xhtml\"&gt;&lt;p&gt;Weight for Jane Smith: &lt;b&gt;70.5 kg&lt;/b&gt;&lt;/p&gt;&lt;/div&gt;"
+        },
+        "status" : "final",
+        "type" : {
+          "coding" : [
+            {
+              "system" : "http://loinc.org",
+              "code" : "11488-4",
+              "display" : "Consult note"
+            }
+          ]
+        },
+        "subject" : [
+          {
+            "reference" : "urn:uuid:2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25"
+          }
+        ],
+        "date" : "2026-12-09T06:20:00Z",
+        "author" : [
+          {
+            "reference" : "urn:uuid:7d3e9f60-1c42-4b8a-a5e7-3f9b0d2c6a18"
+          }
+        ],
+        "title" : "Weight",
+        "section" : [
+          {
+            "title" : "Observations",
+            "text" : {
+              "status" : "generated",
+              "div" : "&lt;div xmlns=\"http://www.w3.org/1999/xhtml\"&gt;&lt;p&gt;Body weight 70.5 kg&lt;/p&gt;&lt;/div&gt;"
+            },
+            "entry" : [
+              {
+                "reference" : "urn:uuid:b8c4e2a7-5f19-4d36-9e0b-7a1c3f5d2e94"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl" : "urn:uuid:2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25",
+      "resource" : {
+        "resourceType" : "Patient",
+        "id" : "2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25",
+        "name" : [
+          {
+            "family" : "Smith",
+            "given" : [
+              "Jane"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl" : "urn:uuid:7d3e9f60-1c42-4b8a-a5e7-3f9b0d2c6a18",
+      "resource" : {
+        "resourceType" : "Organization",
+        "id" : "7d3e9f60-1c42-4b8a-a5e7-3f9b0d2c6a18",
+        "name" : "HL7"
+      }
+    },
+    {
+      "fullUrl" : "urn:uuid:b8c4e2a7-5f19-4d36-9e0b-7a1c3f5d2e94",
+      "resource" : {
+        "resourceType" : "Observation",
+        "id" : "b8c4e2a7-5f19-4d36-9e0b-7a1c3f5d2e94",
+        "status" : "final",
+        "category" : [
+          {
+            "coding" : [
+              {
+                "system" : "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code" : "vital-signs",
+                "display" : "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code" : {
+          "coding" : [
+            {
+              "system" : "http://loinc.org",
+              "code" : "29463-7",
+              "display" : "Body weight"
+            }
+          ]
+        },
+        "subject" : {
+          "reference" : "urn:uuid:2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25"
+        },
+        "effectiveDateTime" : "2026-12-09T06:00:00Z",
+        "valueQuantity" : {
+          "value" : 70.5,
+          "unit" : "kg",
+          "system" : "http://unitsofmeasure.org",
+          "code" : "kg"
+        }
+      }
+    },
+    {
+      "fullUrl" : "urn:uuid:3a6d1e8f-0b27-4c95-a4d3-8e2f6b9c0a17",
+      "resource" : {
+        "resourceType" : "Provenance",
+        "id" : "3a6d1e8f-0b27-4c95-a4d3-8e2f6b9c0a17",
+        "target" : [
+          {
+            "reference" : "#/"
+          }
+        ],
+        "occurredDateTime" : "2026-12-09T06:30:00Z",
+        "agent" : [
+          {
+            "type" : {
+              "coding" : [
+                {
+                  "system" : "urn:iso-astm:E1762-95:2013",
+                  "code" : "1.2.840.10065.1.12.1.1",
+                  "display" : "Author's Signature"
+                }
+              ]
+            },
+            "who" : {
+              "identifier" : {
+                "system" : "http://example.org/certificates",
+                "value" : "OU=IG Publisher,L=Ann Arbor,CN=hl7.org,O=HL7,ST=Michigan,C=us"
+              }
+            }
+          }
+        ],
+        "signature" : [
+          {
+            "targetFormat" : "application/fhir+json; canonicalization=\"http://hl7.org/fhir/canonicalization/json#document\"",
+            "sigFormat" : "application/jose",
+            "data" : "ZXlKMGVYQWlPaUpLVDFORklpd2lZV3huSWpvaVJWTXlOVFlpTENKNE5XTWlPbHNpVFVsSlEwOUVRME5CWkRablFYZEpRa0ZuU1ZWa1NGQkRWbFZZU21SbVYwVlZaelZhUW5Ob1ZrZFRibmhKYkRCM1EyZFpTVXR2V2tsNmFqQkZRWGRKZDJGNlJVeE5RV3RIUVRGVlJVSm9UVU5rV0UxNFJWUkJVRUpuVGxaQ1FXZE5RMFV4Y0ZreWFIQmFNa1oxVFZGM2QwTm5XVVJXVVZGTFJFRk9TVlJFWTNoRlJFRlBRbWRPVmtKQlRVMUNNbWh6VG5rMWRtTnRZM2hGYWtGUlFtZE9Wa0pCWTAxRFZVWjFZbWxDUW1OdFNuWmpha1ZXVFVKTlIwRXhWVVZEZDNkTlUxVmpaMVZJVm1saVIyeDZZVWRXZVUxQ05GaEVWRWt5VFZSSmQwOVVRVEpOUkVGM1QwWnZXRVJVVVRKTlZFbDNUMVJCTWsxRVFYZFBSbTkzWVhwRlRFMUJhMGRCTVZWRlFtaE5RMlJZVFhoRlZFRlFRbWRPVmtKQlowMURSVEZ3V1RKb2NGb3lSblZOVVhkM1EyZFpSRlpSVVV0RVFVNUpWRVJqZUVWRVFVOUNaMDVXUWtGTlRVSXlhSE5PZVRWMlkyMWplRVZxUVZGQ1owNVdRa0ZqVFVOVlJuVmlhVUpDWTIxS2RtTnFSVlpOUWsxSFFURlZSVU4zZDAxVFZXTm5WVWhXYVdKSGJIcGhSMVo1VFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGTkZkcGFEZFdiekptVjNoeVRUTTRSakZDZEZwWmVGWlBRVEF2VlhSRU5Ga3ZjMFZXTUdWUmQwRm5ialZEY0VwUGFXZGhhM2RSVTJoaU1uRnpRakJuZW1oRFpTOXVWV0YzZURsb2QxZEllVmxCTWk5S1MwdE9aMDFHTkhkSVVWbEVWbEl3VDBKQ1dVVkdSMGxrU0d4S2VYSnVaVlZIWVZOdlNEbExaVUZtZURjdlVFRXhUVUk0UjBFeFZXUkpkMUZaVFVKaFFVWkhTV1JJYkVwNWNtNWxWVWRoVTI5SU9VdGxRV1o0Tnk5UVFURk5RWGRIUVRGVlpFVjNSVUl2ZDFGRFRVRkJkMFJuV1VSV1VqQlFRVkZJTDBKQlVVUkJaMkpCVFVGdlIwTkRjVWRUVFRRNVFrRk5RMEV3WjBGTlJWVkRTVU5WVHpObFpEVjBOQzlEUW5oT05tdGtOa2RwYkRNM1pYUjBNalJoY2paUFVVMUZZVGN4VnpOTmVHdEJhVVZCYW1nd2JuWk5iakJDYWxKRksxVkJkMGQ1YWs5cGFITkRSU3R4ZUVKaU5tcG1VRXBCWTBRd1J6SnpORDBpWFN3aWMybG5WQ0k2SWpJd01qWXRNVEl0TURsVU1EWTZNekE2TURCYUlpd2ljM0pEYlhNaU9sdDdJbU52YlcxSlpDSTZleUpwWkNJNkluVnlianB2YVdRNk1TNHlMamcwTUM0eE1EQTJOUzR4TGpFeUxqRXVNU0lzSW1SbGMyTWlPaUpCZFhSb2IzSW5jeUJUYVdkdVlYUjFjbVVpZlgxZExDSmpZVzV2YmlJNkltaDBkSEE2THk5b2JEY3ViM0puTDJab2FYSXZZMkZ1YjI1cFkyRnNhWHBoZEdsdmJpOXFjMjl1STJSdlkzVnRaVzUwSW4wLi5nYUY4NXNNSFpCVE1lRjkwbUJSME5qR1VIQWdjV3JUVTV5aTctZDljMUxBRkJPQ01zWGtuVHhZQVU3eHhzMDViM0tfLXI5Yko2X2hyZ3V3YXFvYjgyUQ=="
+          }
+        ]
       }
     }
-  },{
-    "fullUrl" : "urn:uuid:b5dd98c2-002c-4da0-9cbf-bcb612e1d29c",
-    "resource" : {
-      "resourceType" : "Provenance",
-      "id" : "prov1",
-      "target" : [{
-        "reference" : "Bundle/signed"
-      }],
-      "occurredDateTime" : "2025-07-01T08:48:05Z",
-      "agent" : [{
+  ]
+}<!-- /generated:signed-bundle -->
+</pre>
+
+<p>
+<code>Signature.data</code> is the base64 encoding of a JWS in compact serialization. Decoded, it is:
+</p>
+<pre>
+<!-- generated:signed-jws -->eyJ0eXAiOiJKT1NFIiwiYWxnIjoiRVMyNTYiLCJ4NWMiOlsiTUlJQ09EQ0NBZDZnQXdJQkFnSVVkSFBDVlVYSmRmV0VVZzVaQnNoVkdTbnhJbDB3Q2dZSUtvWkl6ajBFQXdJd2F6RUxNQWtHQTFVRUJoTUNkWE14RVRBUEJnTlZCQWdNQ0UxcFkyaHBaMkZ1TVF3d0NnWURWUVFLREFOSVREY3hFREFPQmdOVkJBTU1CMmhzTnk1dmNtY3hFakFRQmdOVkJBY01DVUZ1YmlCQmNtSnZjakVWTUJNR0ExVUVDd3dNU1VjZ1VIVmliR2x6YUdWeU1CNFhEVEkyTVRJd09UQTJNREF3T0ZvWERUUTJNVEl3T1RBMk1EQXdPRm93YXpFTE1Ba0dBMVVFQmhNQ2RYTXhFVEFQQmdOVkJBZ01DRTFwWTJocFoyRnVNUXd3Q2dZRFZRUUtEQU5JVERjeEVEQU9CZ05WQkFNTUIyaHNOeTV2Y21jeEVqQVFCZ05WQkFjTUNVRnViaUJCY21KdmNqRVZNQk1HQTFVRUN3d01TVWNnVUhWaWJHbHphR1Z5TUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFNFdpaDdWbzJmV3hyTTM4RjFCdFpZeFZPQTAvVXRENFkvc0VWMGVRd0FnbjVDcEpPaWdha3dRU2hiMnFzQjBnemhDZS9uVWF3eDlod1dIeVlBMi9KS0tOZ01GNHdIUVlEVlIwT0JCWUVGR0lkSGxKeXJuZVVHYVNvSDlLZUFmeDcvUEExTUI4R0ExVWRJd1FZTUJhQUZHSWRIbEp5cm5lVUdhU29IOUtlQWZ4Ny9QQTFNQXdHQTFVZEV3RUIvd1FDTUFBd0RnWURWUjBQQVFIL0JBUURBZ2JBTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSUNVTzNlZDV0NC9DQnhONmtkNkdpbDM3ZXR0MjRhcjZPUU1FYTcxVzNNeGtBaUVBamgwbnZNbjBCalJFK1VBd0d5ak9paHNDRStxeEJiNmpmUEpBY0QwRzJzND0iXSwic2lnVCI6IjIwMjYtMTItMDlUMDY6MzA6MDBaIiwic3JDbXMiOlt7ImNvbW1JZCI6eyJpZCI6InVybjpvaWQ6MS4yLjg0MC4xMDA2NS4xLjEyLjEuMSIsImRlc2MiOiJBdXRob3IncyBTaWduYXR1cmUifX1dLCJjYW5vbiI6Imh0dHA6Ly9obDcub3JnL2ZoaXIvY2Fub25pY2FsaXphdGlvbi9qc29uI2RvY3VtZW50In0..gaF85sMHZBTMeF90mBR0NjGUHAgcWrTU5yi7-d9c1LAFBOCMsXknTxYAU7xxs05b3K_-r9bJ6_hrguwaqob82Q<!-- /generated:signed-jws -->
+</pre>
+<p>
+This has three parts, separated by <code>.</code>: the header, the payload, and the signature. The payload is empty, 
+since this is a detached signature: the verifier rebuilds it from the Bundle.
+</p>
+
+<p><b>Header</b></p>
+<p>
+The header, decoded from base64url, is:
+</p>
+<pre class="json">
+<!-- generated:signed-header -->{
+  "typ" : "JOSE",
+  "alg" : "ES256",
+  "x5c" : [
+    "MIICODCCAd6gAwIBAgIUdHPCVUXJdfWEUg5ZBshVGSnxIl0wCgYIKoZIzj0EAwIwazELMAkGA1UEBhMCdXMxETAPBgNVBAgMCE1pY2hpZ2FuMQwwCgYDVQQKDANITDcxEDAOBgNVBAMMB2hsNy5vcmcxEjAQBgNVBAcMCUFubiBBcmJvcjEVMBMGA1UECwwMSUcgUHVibGlzaGVyMB4XDTI2MTIwOTA2MDAwOFoXDTQ2MTIwOTA2MDAwOFowazELMAkGA1UEBhMCdXMxETAPBgNVBAgMCE1pY2hpZ2FuMQwwCgYDVQQKDANITDcxEDAOBgNVBAMMB2hsNy5vcmcxEjAQBgNVBAcMCUFubiBBcmJvcjEVMBMGA1UECwwMSUcgUHVibGlzaGVyMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE4Wih7Vo2fWxrM38F1BtZYxVOA0/UtD4Y/sEV0eQwAgn5CpJOigakwQShb2qsB0gzhCe/nUawx9hwWHyYA2/JKKNgMF4wHQYDVR0OBBYEFGIdHlJyrneUGaSoH9KeAfx7/PA1MB8GA1UdIwQYMBaAFGIdHlJyrneUGaSoH9KeAfx7/PA1MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgbAMAoGCCqGSM49BAMCA0gAMEUCICUO3ed5t4/CBxN6kd6Gil37ett24ar6OQMEa71W3MxkAiEAjh0nvMn0BjRE+UAwGyjOihsCE+qxBb6jfPJAcD0G2s4="
+  ],
+  "sigT" : "2026-12-09T06:30:00Z",
+  "srCms" : [
+    {
+      "commId" : {
+        "id" : "urn:oid:1.2.840.10065.1.12.1.1",
+        "desc" : "Author's Signature"
+      }
+    }
+  ],
+  "canon" : "http://hl7.org/fhir/canonicalization/json#document"
+}<!-- /generated:signed-header -->
+</pre>
+<ul>
+  <li><code>alg</code>: the algorithm. This is ECDSA using P-256 and SHA-256, so the signature is 64 bytes (the <code>r</code> and <code>s</code> values)</li>
+  <li><code>x5c</code>: the signing certificate. Alternatively, the header might have a <code>kid</code> that identifies the key, which must be found 
+     from some key management arrangement. Either way, the signature is only trustable if the certificate itself is verified, and that is outside the scope of 
+     this specification</li>
+  <li><code>sigT</code>: the time of signing (JAdES). It agrees with <code>Provenance.occurredDateTime</code></li>
+  <li><code>srCms</code>: the purpose of the signature (JAdES), as an OID (<code>urn:oid:</code>). It agrees with the ASTM coding in <code>Provenance.agent.type</code></li>
+  <li><code>canon</code>: the canonicalization. It agrees with the one in <code>Signature.targetFormat</code></li>
+</ul>
+
+<p><b>Payload</b></p>
+<p>
+The verifier rebuilds the payload as the signer made it: the Bundle in canonical JSON, using the canonicalization 
+<code>json#document</code>, so without <code>Bundle.id</code> and <code>Bundle.meta</code>, and without the entry that holds the 
+signing Provenance:
+</p>
+<pre>
+<!-- generated:signed-payload -->{"entry":[{"fullUrl":"urn:uuid:9e1a7c52-3b84-4f0d-8c26-5d7e4a9b1f03","resource":{"author":[{"reference":"urn:uuid:7d3e9f60-1c42-4b8a-a5e7-3f9b0d2c6a18"}],"date":"2026-12-09T06:20:00Z","id":"9e1a7c52-3b84-4f0d-8c26-5d7e4a9b1f03","resourceType":"Composition","section":[{"entry":[{"reference":"urn:uuid:b8c4e2a7-5f19-4d36-9e0b-7a1c3f5d2e94"}],"text":{"div":"&lt;div xmlns=\"http://www.w3.org/1999/xhtml\"&gt;&lt;p&gt;Body weight 70.5 kg&lt;/p&gt;&lt;/div&gt;","status":"generated"},"title":"Observations"}],"status":"final","subject":[{"reference":"urn:uuid:2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25"}],"text":{"div":"&lt;div xmlns=\"http://www.w3.org/1999/xhtml\"&gt;&lt;p&gt;Weight for Jane Smith: &lt;b&gt;70.5 kg&lt;/b&gt;&lt;/p&gt;&lt;/div&gt;","status":"generated"},"title":"Weight","type":{"coding":[{"code":"11488-4","display":"Consult note","system":"http://loinc.org"}]}}},{"fullUrl":"urn:uuid:2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25","resource":{"id":"2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25","name":[{"family":"Smith","given":["Jane"]}],"resourceType":"Patient"}},{"fullUrl":"urn:uuid:7d3e9f60-1c42-4b8a-a5e7-3f9b0d2c6a18","resource":{"id":"7d3e9f60-1c42-4b8a-a5e7-3f9b0d2c6a18","name":"HL7","resourceType":"Organization"}},{"fullUrl":"urn:uuid:b8c4e2a7-5f19-4d36-9e0b-7a1c3f5d2e94","resource":{"category":[{"coding":[{"code":"vital-signs","display":"Vital Signs","system":"http://terminology.hl7.org/CodeSystem/observation-category"}]}],"code":{"coding":[{"code":"29463-7","display":"Body weight","system":"http://loinc.org"}]},"effectiveDateTime":"2026-12-09T06:00:00Z","id":"b8c4e2a7-5f19-4d36-9e0b-7a1c3f5d2e94","resourceType":"Observation","status":"final","subject":{"reference":"urn:uuid:2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25"},"valueQuantity":{"code":"kg","system":"http://unitsofmeasure.org","unit":"kg","value":70.5}}}],"identifier":{"system":"urn:ietf:rfc:3986","value":"urn:uuid:4f5b3c8e-2d61-4a7e-9a40-6c1f2e9d8b71"},"resourceType":"Bundle","timestamp":"2026-12-09T06:20:00Z","type":"document"}<!-- /generated:signed-payload -->
+</pre>
+<p>
+Base64url encoded, this is:
+</p>
+<pre>
+<!-- generated:signed-payload-b64 -->eyJlbnRyeSI6W3siZnVsbFVybCI6InVybjp1dWlkOjllMWE3YzUyLTNiODQtNGYwZC04YzI2LTVkN2U0YTliMWYwMyIsInJlc291cmNlIjp7ImF1dGhvciI6W3sicmVmZXJlbmNlIjoidXJuOnV1aWQ6N2QzZTlmNjAtMWM0Mi00YjhhLWE1ZTctM2Y5YjBkMmM2YTE4In1dLCJkYXRlIjoiMjAyNi0xMi0wOVQwNjoyMDowMFoiLCJpZCI6IjllMWE3YzUyLTNiODQtNGYwZC04YzI2LTVkN2U0YTliMWYwMyIsInJlc291cmNlVHlwZSI6IkNvbXBvc2l0aW9uIiwic2VjdGlvbiI6W3siZW50cnkiOlt7InJlZmVyZW5jZSI6InVybjp1dWlkOmI4YzRlMmE3LTVmMTktNGQzNi05ZTBiLTdhMWMzZjVkMmU5NCJ9XSwidGV4dCI6eyJkaXYiOiI8ZGl2IHhtbG5zPVwiaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbFwiPjxwPkJvZHkgd2VpZ2h0IDcwLjUga2c8L3A-PC9kaXY-Iiwic3RhdHVzIjoiZ2VuZXJhdGVkIn0sInRpdGxlIjoiT2JzZXJ2YXRpb25zIn1dLCJzdGF0dXMiOiJmaW5hbCIsInN1YmplY3QiOlt7InJlZmVyZW5jZSI6InVybjp1dWlkOjJjN2YwYjE0LTZhOTMtNGU1ZC1iOGYxLTBhM2Q5YzZlN2IyNSJ9XSwidGV4dCI6eyJkaXYiOiI8ZGl2IHhtbG5zPVwiaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbFwiPjxwPldlaWdodCBmb3IgSmFuZSBTbWl0aDogPGI-NzAuNSBrZzwvYj48L3A-PC9kaXY-Iiwic3RhdHVzIjoiZ2VuZXJhdGVkIn0sInRpdGxlIjoiV2VpZ2h0IiwidHlwZSI6eyJjb2RpbmciOlt7ImNvZGUiOiIxMTQ4OC00IiwiZGlzcGxheSI6IkNvbnN1bHQgbm90ZSIsInN5c3RlbSI6Imh0dHA6Ly9sb2luYy5vcmcifV19fX0seyJmdWxsVXJsIjoidXJuOnV1aWQ6MmM3ZjBiMTQtNmE5My00ZTVkLWI4ZjEtMGEzZDljNmU3YjI1IiwicmVzb3VyY2UiOnsiaWQiOiIyYzdmMGIxNC02YTkzLTRlNWQtYjhmMS0wYTNkOWM2ZTdiMjUiLCJuYW1lIjpbeyJmYW1pbHkiOiJTbWl0aCIsImdpdmVuIjpbIkphbmUiXX1dLCJyZXNvdXJjZVR5cGUiOiJQYXRpZW50In19LHsiZnVsbFVybCI6InVybjp1dWlkOjdkM2U5ZjYwLTFjNDItNGI4YS1hNWU3LTNmOWIwZDJjNmExOCIsInJlc291cmNlIjp7ImlkIjoiN2QzZTlmNjAtMWM0Mi00YjhhLWE1ZTctM2Y5YjBkMmM2YTE4IiwibmFtZSI6IkhMNyIsInJlc291cmNlVHlwZSI6Ik9yZ2FuaXphdGlvbiJ9fSx7ImZ1bGxVcmwiOiJ1cm46dXVpZDpiOGM0ZTJhNy01ZjE5LTRkMzYtOWUwYi03YTFjM2Y1ZDJlOTQiLCJyZXNvdXJjZSI6eyJjYXRlZ29yeSI6W3siY29kaW5nIjpbeyJjb2RlIjoidml0YWwtc2lnbnMiLCJkaXNwbGF5IjoiVml0YWwgU2lnbnMiLCJzeXN0ZW0iOiJodHRwOi8vdGVybWlub2xvZ3kuaGw3Lm9yZy9Db2RlU3lzdGVtL29ic2VydmF0aW9uLWNhdGVnb3J5In1dfV0sImNvZGUiOnsiY29kaW5nIjpbeyJjb2RlIjoiMjk0NjMtNyIsImRpc3BsYXkiOiJCb2R5IHdlaWdodCIsInN5c3RlbSI6Imh0dHA6Ly9sb2luYy5vcmcifV19LCJlZmZlY3RpdmVEYXRlVGltZSI6IjIwMjYtMTItMDlUMDY6MDA6MDBaIiwiaWQiOiJiOGM0ZTJhNy01ZjE5LTRkMzYtOWUwYi03YTFjM2Y1ZDJlOTQiLCJyZXNvdXJjZVR5cGUiOiJPYnNlcnZhdGlvbiIsInN0YXR1cyI6ImZpbmFsIiwic3ViamVjdCI6eyJyZWZlcmVuY2UiOiJ1cm46dXVpZDoyYzdmMGIxNC02YTkzLTRlNWQtYjhmMS0wYTNkOWM2ZTdiMjUifSwidmFsdWVRdWFudGl0eSI6eyJjb2RlIjoia2ciLCJzeXN0ZW0iOiJodHRwOi8vdW5pdHNvZm1lYXN1cmUub3JnIiwidW5pdCI6ImtnIiwidmFsdWUiOjcwLjV9fX1dLCJpZGVudGlmaWVyIjp7InN5c3RlbSI6InVybjppZXRmOnJmYzozOTg2IiwidmFsdWUiOiJ1cm46dXVpZDo0ZjViM2M4ZS0yZDYxLTRhN2UtOWE0MC02YzFmMmU5ZDhiNzEifSwicmVzb3VyY2VUeXBlIjoiQnVuZGxlIiwidGltZXN0YW1wIjoiMjAyNi0xMi0wOVQwNjoyMDowMFoiLCJ0eXBlIjoiZG9jdW1lbnQifQ<!-- /generated:signed-payload-b64 -->
+</pre>
+
+<p><b>Signature</b></p>
+<p>
+What is signed is the header and the payload as they appear in the JWS: the base64url encoded header, a <code>.</code>, and the 
+base64url encoded payload. The signature can be checked by passing that, the signature, and the public key from the certificate to a JWS library 
+(or to the ECDSA verification function of a cryptographic library). This signature is valid.
+</p>
+
+<a name="example-counter"></a>
+<h3>Counter-signing</h3>
+
+<p>
+Someone who has verified the document then counter-signs it: they sign the document and the author's signature. This is the Bundle 
+from the first example with this entry added (in this example, the counter-signature is made with the same development key, but it would 
+usually be someone else's):
+</p>
+<pre class="json">
+<!-- generated:counter-entry -->{
+  "fullUrl" : "urn:uuid:e5f2a9c3-7d18-4b60-9f4e-1c8a3d7b2e05",
+  "resource" : {
+    "resourceType" : "Provenance",
+    "id" : "e5f2a9c3-7d18-4b60-9f4e-1c8a3d7b2e05",
+    "target" : [
+      {
+        "reference" : "#/"
+      },
+      {
+        "reference" : "urn:uuid:3a6d1e8f-0b27-4c95-a4d3-8e2f6b9c0a17"
+      }
+    ],
+    "occurredDateTime" : "2026-12-09T06:45:00Z",
+    "agent" : [
+      {
         "type" : {
-          "coding" :[{
-            "system" : "urn:iso-astm:E1762-95:2013",
-            "code" : "1.2.840.10065.1.12.1.1"
-          }]
+          "coding" : [
+            {
+              "system" : "urn:iso-astm:E1762-95:2013",
+              "code" : "1.2.840.10065.1.12.1.5",
+              "display" : "Verification Signature"
+            }
+          ]
         },
         "who" : {
           "identifier" : {
             "system" : "http://example.org/certificates",
-            "value" : "OU=IG Publisher,L=Ann Arbor,CN=hl7.org,O=HL7,ST=Missouri,C=us"
+            "value" : "OU=IG Publisher,L=Ann Arbor,CN=hl7.org,O=HL7,ST=Michigan,C=us"
           }
         }
-      }],
-      "signature" : [{
-        "targetFormat" : "application/fhir+json;canonicalization=http://hl7.org/fhir/canonicalization/json",
+      }
+    ],
+    "signature" : [
+      {
+        "targetFormat" : "application/fhir+json; canonicalization=\"http://hl7.org/fhir/canonicalization/json#document\"",
         "sigFormat" : "application/jose",
-        "data" : "ZXlKMGVYQWlPaUpLVDFORklpd2ljM0pEYlhNaU9sdDdJbU52YlcxSlpDSTZleUpwWkNJNkluVnlianB2YVdRNk1TNHlMamcwTUM0eE1EQTJOUzR4TGpFeUxqRXVNU0lzSW1SbGMyTWlPaUpCZFhSb2IzSW5jeUJUYVdkdVlYUjFjbVVpZlgxZExDSmhiR2NpT2lKU1V6STFOaUlzSW5OcFoxUWlPaUl5TURJMUxUQTNMVEF4VkRBNE9qUTRPakExV2lJc0ltTmhibTl1SWpvaWFIUjBjRG92TDJoc055NXZjbWN2Wm1ocGNpOWpZVzV2Ym1sallXeHBlbUYwYVc5dUwycHpiMjRpTENKNE5XTWlPbHNpVFVsSlJHOTZRME5CYjNGblFYZEpRa0ZuU1VKQlJFRk9RbWRyY1docmFVYzVkekJDUVZFd1JrRkVRbkpOVVhOM1ExRlpSRlpSVVVkRmQwb3hZM3BGVWsxQk9FZEJNVlZGUTBGM1NWUlhiSHBqTWpreFkyMXJlRVJFUVV0Q1owNVdRa0Z2VFVFd2FFMU9la1ZSVFVFMFIwRXhWVVZCZDNkSVlVZDNNMHh0T1hsYWVrVlRUVUpCUjBFeFZVVkNkM2RLVVZjMWRVbEZSbmxaYlRsNVRWSlZkMFYzV1VSV1VWRk1SRUY0U2xKNVFsRmtWMHB6WVZoT2IxcFlTWGRJYUdOT1RXcFZkMDVxUlRWTlJFbDZUVVJOZWxkb1kwNU5hbGwzVG1wSmQwMUVTWHBOUkUxNlYycENjazFSYzNkRFVWbEVWbEZSUjBWM1NqRmpla1ZTVFVFNFIwRXhWVVZEUVhkSlZGZHNlbU15T1RGamJXdDRSRVJCUzBKblRsWkNRVzlOUVRCb1RVNTZSVkZOUVRSSFFURlZSVUYzZDBoaFIzY3pURzA1ZVZwNlJWTk5Ra0ZIUVRGVlJVSjNkMHBSVnpWMVNVVkdlVmx0T1hsTlVsVjNSWGRaUkZaUlVVeEVRWGhLVW5sQ1VXUlhTbk5oV0U1dldsaEpkMmRuUldwTlFUQkhRMU54UjFOSllqTkVVVVZDUVZGVlFVRTBTVUpGUVVGM1oyZEZURUZ2U1VKQlowTTVWWE00ZGpCVmVVOTVLMWhYVEZKbVpqSTVSMGhSWVRsaGVIRjBSR0Z2TjJGNmMxZHVSakl2UVVKa1p6Rm5ObVJQUmk4d1dtdHlhRXhrY1VwSlUybzRUV3hUVURWV1RHOTFOamRwV2tsSU1GSjRVazFtVTBFd1pTOW1hVGxFUlRoUlUzcHdTVTlzZFdWbFNESk5PRkV5Vm1WelMzQXphRWxyY0N0NFEyRkhVR0pqTkV3d2ExcFdhMFUyUlZjclZGVlNOMUZVY3pGT2EyRjRkSGRaZGxjNE4yZExlbTQyUWt3d1dYZ3ZOVzExTVZWR1YyTktMMWgwVEVocmFXRm5kRWxpVTJsRldGTmtjMnA0ZG1sUFlrcE5NbE5oVmpOMFlVTmhZWGxIUzFaR2NGVTJjbEJNUkM5V1VtRnlkRFphVURGRFNsRXllbXhKYzJ0RlJVOXVibFZMUlZWMWQyTkdjRXczZERWR1dHbElWazlZTUdoYU5XWnpkVWRaZERoRmRVeDNZVGRuYVVWUmRtWXZVR0ZSWWxSeVZGWk5UMlJMU0M5RlIxWktTVGd4VFdaT1ozcEZZbkpCTDBOMlkwY3ZiR2RITTBSTkswcDNTVVJCVVVGQ2J6RkJkMVJxUVdSQ1owNVdTRkUwUlVablVWVnhRa3R2TW1sUk1GSTFjalZIYVU1c2FESnpUa042UlhFNVVVbDNTSGRaUkZaU01HcENRbWQzUm05QlZYRkNTMjh5YVZFd1VqVnlOVWRwVG14b01uTk9RM3BGY1RsUlNYZEVRVmxFVmxJd1ZFSkJWWGRCZDBWQ0wzcEJUa0puYTNGb2EybEhPWGN3UWtGUk1FWkJRVTlEUVZGSlFXazRSbFp6Y1ZwS05FOW1hV2xuYW1kd05DdERaVWhFZURaTVNsSjFjVFpaYjJsT1pYSjRTalJzSzBWVU5FSmlOMm80UlM5RVJHVkZabVZpUlZGMmQxQnlhR3hQZVVaUFpubHZjM3BoUW01R09FVndMMGhyTjA5cU5tTndUR2h2UVVocVpWWXpSMVY1S3pONFp6Tk9Rak5FZFVVM1NtaHVlRGs1YTNkbVVrdzVkRTlZU2pVclRHd3hRVWxvZVZRd1NrbEVPRW8yTHprNVVUVldiWGRUUTFWbFVtWnVhRzV1YVdkYWJIZFRORlpvUVc5aGJtaHljWHAzV0had1QyTnZLMGg1YUV3d2VUTnRiV0pDU0M5bFMxVXJTRFZRSzB3eVNVWnBVMFpNTmxoQlREUlFUVE53V1VrdmVtb3JUbmxvUVZoYVdscDNiR3hTYW05SlMyWnNSMDlQT0VoVll6VnBTbWxVU0doWmJ6QnBTMU14YkZCNFEwaHZTM2xCSzJGV1JXRldSUzluYjNGQ2QyOWxNMVk1YlhoSVFYbzBWWEU0WlM5aFVUQlBabU5wUm0xcU5UVnpObTE0TldWVlpIazFiRkZ4Wm05bGEwVTlJbDE5Li5vUDFVd2xHQll2TllLREFpc2h6YThQbThjbDltMXkwbWkxVGMtZTdER2dUMEVGMG1xSV8tN3o3aFNQR1NPWEJISmRqcE00MHVZMHE1UlJ4MXFUdi1jbVhGQW52NHd4TXFHYzZ3U3VkbTZmMXRkTGdMbGZwUTlaOTh0cEZnSDBQejU2aWpmLUxqb0I1dVBtbV9Sb1Nyd2V3RlFuN0xocFk5Wm9wQWVUVVNTY1R5OUFGOW1Cdnd1MXZUbWFMeE9TSkR6b0djbmxmV3RKZ09fN29yMmVfS2ZKZDUzdGRYZkFOaVpmQURZcFEzaHhmLTJTWF9HYzVaZ3J4WGl0V2tGUDVSaFRYb3lycUMzSFlKNko2M1BnSzhEVmxMcWNFLXgzUXBZMDB3UXB2MUEtSGdjUGhKY3Rhc3k3QmJwbkszeldfdUxNRFZGYjl0OHVJV095a210UlJwZUtJ"
-      }]
-    }
-  }]
-}
-</pre>
-
-
-<a name="example-jws"></a>
-<h3>JWS example</h3>
-
-<p>
-Here's an example of a signed Bundle.
-</p>
-
-<pre class="json">
-{
-  "resourceType" : "Bundle",
-  "id" : "signed",
-  "identifier" : {
-    "system" : "http://something1",
-    "value" : "something2"
-  },
-  "type" : "collection",
-  "timestamp" : "2024-06-09T11:06:35+10:00",
-  "link" : [{
-    "relation" : "self",
-    "url" : "http://something3"
-  }],
-  "entry" : [{
-    "fullUrl" : "http://something5",
-    "resource" : {
-      "resourceType" : "Observation",
-      "id" : "obs1",
-      "text" : {
-        "status" : "generated",
-        "div" : "&lt;div xmlns=\"http://www.w3.org/1999/xhtml\">&lt;a name=\"Observation_obs1\"> &lt;/a>This is a simple &lt;b>example&lt;/b>&lt;/div>"
-      },
-      "status" : "final",
-      "code" : {
-        "text" : "something"
-      },
-      "valueQuantity" : {
-        "value" : 1
+        "data" : "ZXlKMGVYQWlPaUpLVDFORklpd2lZV3huSWpvaVJWTXlOVFlpTENKNE5XTWlPbHNpVFVsSlEwOUVRME5CWkRablFYZEpRa0ZuU1ZWa1NGQkRWbFZZU21SbVYwVlZaelZhUW5Ob1ZrZFRibmhKYkRCM1EyZFpTVXR2V2tsNmFqQkZRWGRKZDJGNlJVeE5RV3RIUVRGVlJVSm9UVU5rV0UxNFJWUkJVRUpuVGxaQ1FXZE5RMFV4Y0ZreWFIQmFNa1oxVFZGM2QwTm5XVVJXVVZGTFJFRk9TVlJFWTNoRlJFRlBRbWRPVmtKQlRVMUNNbWh6VG5rMWRtTnRZM2hGYWtGUlFtZE9Wa0pCWTAxRFZVWjFZbWxDUW1OdFNuWmpha1ZXVFVKTlIwRXhWVVZEZDNkTlUxVmpaMVZJVm1saVIyeDZZVWRXZVUxQ05GaEVWRWt5VFZSSmQwOVVRVEpOUkVGM1QwWnZXRVJVVVRKTlZFbDNUMVJCTWsxRVFYZFBSbTkzWVhwRlRFMUJhMGRCTVZWRlFtaE5RMlJZVFhoRlZFRlFRbWRPVmtKQlowMURSVEZ3V1RKb2NGb3lSblZOVVhkM1EyZFpSRlpSVVV0RVFVNUpWRVJqZUVWRVFVOUNaMDVXUWtGTlRVSXlhSE5PZVRWMlkyMWplRVZxUVZGQ1owNVdRa0ZqVFVOVlJuVmlhVUpDWTIxS2RtTnFSVlpOUWsxSFFURlZSVU4zZDAxVFZXTm5WVWhXYVdKSGJIcGhSMVo1VFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGTkZkcGFEZFdiekptVjNoeVRUTTRSakZDZEZwWmVGWlBRVEF2VlhSRU5Ga3ZjMFZXTUdWUmQwRm5ialZEY0VwUGFXZGhhM2RSVTJoaU1uRnpRakJuZW1oRFpTOXVWV0YzZURsb2QxZEllVmxCTWk5S1MwdE9aMDFHTkhkSVVWbEVWbEl3VDBKQ1dVVkdSMGxrU0d4S2VYSnVaVlZIWVZOdlNEbExaVUZtZURjdlVFRXhUVUk0UjBFeFZXUkpkMUZaVFVKaFFVWkhTV1JJYkVwNWNtNWxWVWRoVTI5SU9VdGxRV1o0Tnk5UVFURk5RWGRIUVRGVlpFVjNSVUl2ZDFGRFRVRkJkMFJuV1VSV1VqQlFRVkZJTDBKQlVVUkJaMkpCVFVGdlIwTkRjVWRUVFRRNVFrRk5RMEV3WjBGTlJWVkRTVU5WVHpObFpEVjBOQzlEUW5oT05tdGtOa2RwYkRNM1pYUjBNalJoY2paUFVVMUZZVGN4VnpOTmVHdEJhVVZCYW1nd2JuWk5iakJDYWxKRksxVkJkMGQ1YWs5cGFITkRSU3R4ZUVKaU5tcG1VRXBCWTBRd1J6SnpORDBpWFN3aWMybG5WQ0k2SWpJd01qWXRNVEl0TURsVU1EWTZORFU2TURCYUlpd2ljM0pEYlhNaU9sdDdJbU52YlcxSlpDSTZleUpwWkNJNkluVnlianB2YVdRNk1TNHlMamcwTUM0eE1EQTJOUzR4TGpFeUxqRXVOU0lzSW1SbGMyTWlPaUpXWlhKcFptbGpZWFJwYjI0Z1UybG5ibUYwZFhKbEluMTlYU3dpWTJGdWIyNGlPaUpvZEhSd09pOHZhR3czTG05eVp5OW1hR2x5TDJOaGJtOXVhV05oYkdsNllYUnBiMjR2YW5OdmJpTmtiMk4xYldWdWRDSjkuLnBlMGg4WVJZdWVuLWhKUWV5UkJhSXlwZ1NKV0NSTjJHaWZuNjZjRG5nVlhYTVhxY1lXZGg4Q1g1cUE4QzhMeHNUcko2S3ZyT3JJZDVqV3BhX1hMajJR"
       }
-    }
-  }],
-  "signature" : {
-    "type" : [{
-      "system" : "urn:iso-astm:E1762-95:2013",
-      "code" : "1.2.840.10065.1.12.1.1"
-    }],
-    "when" : "2025-07-01T08:48:05Z",
-    "who" : {
-      "identifier" : {
-        "system" : "http://example.org/certificates",
-        "value" : "OU=IG Publisher,L=Ann Arbor,CN=hl7.org,O=HL7,ST=Missouri,C=us"
-      }
-    },
-    "targetFormat" : "application/fhir+json;canonicalization=http://hl7.org/fhir/canonicalization/json",
-    "sigFormat" : "application/jose",
-    "data" : "ZXlKMGVYQWlPaUpLVDFORklpd2ljM0pEYlhNaU9sdDdJbU52YlcxSlpDSTZleUpwWkNJNkluVnlianB2YVdRNk1TNHlMamcwTUM0eE1EQTJOUzR4TGpFeUxqRXVNU0lzSW1SbGMyTWlPaUpCZFhSb2IzSW5jeUJUYVdkdVlYUjFjbVVpZlgxZExDSmhiR2NpT2lKU1V6STFOaUlzSW5OcFoxUWlPaUl5TURJMUxUQTNMVEF4VkRBNE9qUTRPakExV2lJc0ltTmhibTl1SWpvaWFIUjBjRG92TDJoc055NXZjbWN2Wm1ocGNpOWpZVzV2Ym1sallXeHBlbUYwYVc5dUwycHpiMjRpTENKNE5XTWlPbHNpVFVsSlJHOTZRME5CYjNGblFYZEpRa0ZuU1VKQlJFRk9RbWRyY1docmFVYzVkekJDUVZFd1JrRkVRbkpOVVhOM1ExRlpSRlpSVVVkRmQwb3hZM3BGVWsxQk9FZEJNVlZGUTBGM1NWUlhiSHBqTWpreFkyMXJlRVJFUVV0Q1owNVdRa0Z2VFVFd2FFMU9la1ZSVFVFMFIwRXhWVVZCZDNkSVlVZDNNMHh0T1hsYWVrVlRUVUpCUjBFeFZVVkNkM2RLVVZjMWRVbEZSbmxaYlRsNVRWSlZkMFYzV1VSV1VWRk1SRUY0U2xKNVFsRmtWMHB6WVZoT2IxcFlTWGRJYUdOT1RXcFZkMDVxUlRWTlJFbDZUVVJOZWxkb1kwNU5hbGwzVG1wSmQwMUVTWHBOUkUxNlYycENjazFSYzNkRFVWbEVWbEZSUjBWM1NqRmpla1ZTVFVFNFIwRXhWVVZEUVhkSlZGZHNlbU15T1RGamJXdDRSRVJCUzBKblRsWkNRVzlOUVRCb1RVNTZSVkZOUVRSSFFURlZSVUYzZDBoaFIzY3pURzA1ZVZwNlJWTk5Ra0ZIUVRGVlJVSjNkMHBSVnpWMVNVVkdlVmx0T1hsTlVsVjNSWGRaUkZaUlVVeEVRWGhLVW5sQ1VXUlhTbk5oV0U1dldsaEpkMmRuUldwTlFUQkhRMU54UjFOSllqTkVVVVZDUVZGVlFVRTBTVUpGUVVGM1oyZEZURUZ2U1VKQlowTTVWWE00ZGpCVmVVOTVLMWhYVEZKbVpqSTVSMGhSWVRsaGVIRjBSR0Z2TjJGNmMxZHVSakl2UVVKa1p6Rm5ObVJQUmk4d1dtdHlhRXhrY1VwSlUybzRUV3hUVURWV1RHOTFOamRwV2tsSU1GSjRVazFtVTBFd1pTOW1hVGxFUlRoUlUzcHdTVTlzZFdWbFNESk5PRkV5Vm1WelMzQXphRWxyY0N0NFEyRkhVR0pqTkV3d2ExcFdhMFUyUlZjclZGVlNOMUZVY3pGT2EyRjRkSGRaZGxjNE4yZExlbTQyUWt3d1dYZ3ZOVzExTVZWR1YyTktMMWgwVEVocmFXRm5kRWxpVTJsRldGTmtjMnA0ZG1sUFlrcE5NbE5oVmpOMFlVTmhZWGxIUzFaR2NGVTJjbEJNUkM5V1VtRnlkRFphVURGRFNsRXllbXhKYzJ0RlJVOXVibFZMUlZWMWQyTkdjRXczZERWR1dHbElWazlZTUdoYU5XWnpkVWRaZERoRmRVeDNZVGRuYVVWUmRtWXZVR0ZSWWxSeVZGWk5UMlJMU0M5RlIxWktTVGd4VFdaT1ozcEZZbkpCTDBOMlkwY3ZiR2RITTBSTkswcDNTVVJCVVVGQ2J6RkJkMVJxUVdSQ1owNVdTRkUwUlVablVWVnhRa3R2TW1sUk1GSTFjalZIYVU1c2FESnpUa042UlhFNVVVbDNTSGRaUkZaU01HcENRbWQzUm05QlZYRkNTMjh5YVZFd1VqVnlOVWRwVG14b01uTk9RM3BGY1RsUlNYZEVRVmxFVmxJd1ZFSkJWWGRCZDBWQ0wzcEJUa0puYTNGb2EybEhPWGN3UWtGUk1FWkJRVTlEUVZGSlFXazRSbFp6Y1ZwS05FOW1hV2xuYW1kd05DdERaVWhFZURaTVNsSjFjVFpaYjJsT1pYSjRTalJzSzBWVU5FSmlOMm80UlM5RVJHVkZabVZpUlZGMmQxQnlhR3hQZVVaUFpubHZjM3BoUW01R09FVndMMGhyTjA5cU5tTndUR2h2UVVocVpWWXpSMVY1S3pONFp6Tk9Rak5FZFVVM1NtaHVlRGs1YTNkbVVrdzVkRTlZU2pVclRHd3hRVWxvZVZRd1NrbEVPRW8yTHprNVVUVldiWGRUUTFWbFVtWnVhRzV1YVdkYWJIZFRORlpvUVc5aGJtaHljWHAzV0had1QyTnZLMGg1YUV3d2VUTnRiV0pDU0M5bFMxVXJTRFZRSzB3eVNVWnBVMFpNTmxoQlREUlFUVE53V1VrdmVtb3JUbmxvUVZoYVdscDNiR3hTYW05SlMyWnNSMDlQT0VoVll6VnBTbWxVU0doWmJ6QnBTMU14YkZCNFEwaHZTM2xCSzJGV1JXRldSUzluYjNGQ2QyOWxNMVk1YlhoSVFYbzBWWEU0WlM5aFVUQlBabU5wUm0xcU5UVnpObTE0TldWVlpIazFiRkZ4Wm05bGEwVTlJbDE5Li5vUDFVd2xHQll2TllLREFpc2h6YThQbThjbDltMXkwbWkxVGMtZTdER2dUMEVGMG1xSV8tN3o3aFNQR1NPWEJISmRqcE00MHVZMHE1UlJ4MXFUdi1jbVhGQW52NHd4TXFHYzZ3U3VkbTZmMXRkTGdMbGZwUTlaOTh0cEZnSDBQejU2aWpmLUxqb0I1dVBtbV9Sb1Nyd2V3RlFuN0xocFk5Wm9wQWVUVVNTY1R5OUFGOW1Cdnd1MXZUbWFMeE9TSkR6b0djbmxmV3RKZ09fN29yMmVfS2ZKZDUzdGRYZkFOaVpmQURZcFEzaHhmLTJTWF9HYzVaZ3J4WGl0V2tGUDVSaFRYb3lycUMzSFlKNko2M1BnSzhEVmxMcWNFLXgzUXBZMDB3UXB2MUEtSGdjUGhKY3Rhc3k3QmJwbkszeldfdUxNRFZGYjl0OHVJV095a210UlJwZUtJ"
+    ]
   }
-}
-</pre>
-
-<p>
-The raw data for the signature is (after decoding the base64):
-</p>
-<pre>
-eyJ0eXAiOiJKT1NFIiwic3JDbXMiOlt7ImNvbW1JZCI6eyJpZCI6InVybjpvaWQ6MS4yLjg0MC4xMDA2NS4xLjEyLjEuMSIsImRlc2MiOiJBdXRob3IncyBTaWduYXR1cmUifX1dLCJhbGciOiJSUzI1NiIsInNpZ1QiOiIyMDI1LTA3LTAxVDA4OjQ4OjA1WiIsImNhbm9uIjoiaHR0cDovL2hsNy5vcmcvZmhpci9jYW5vbmljYWxpemF0aW9uL2pzb24iLCJ4NWMiOlsiTUlJRG96Q0NBb3FnQXdJQkFnSUJBREFOQmdrcWhraUc5dzBCQVEwRkFEQnJNUXN3Q1FZRFZRUUdFd0oxY3pFUk1BOEdBMVVFQ0F3SVRXbHpjMjkxY21reEREQUtCZ05WQkFvTUEwaE1OekVRTUE0R0ExVUVBd3dIYUd3M0xtOXlaekVTTUJBR0ExVUVCd3dKUVc1dUlFRnlZbTl5TVJVd0V3WURWUVFMREF4SlJ5QlFkV0pzYVhOb1pYSXdIaGNOTWpVd05qRTVNREl6TURNeldoY05Nall3TmpJd01ESXpNRE16V2pCck1Rc3dDUVlEVlFRR0V3SjFjekVSTUE4R0ExVUVDQXdJVFdsemMyOTFjbWt4RERBS0JnTlZCQW9NQTBoTU56RVFNQTRHQTFVRUF3d0hhR3czTG05eVp6RVNNQkFHQTFVRUJ3d0pRVzV1SUVGeVltOXlNUlV3RXdZRFZRUUxEQXhKUnlCUWRXSnNhWE5vWlhJd2dnRWpNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUJFQUF3Z2dFTEFvSUJBZ0M5VXM4djBVeU95K1hXTFJmZjI5R0hRYTlheHF0RGFvN2F6c1duRjIvQUJkZzFnNmRPRi8wWmtyaExkcUpJU2o4TWxTUDVWTG91NjdpWklIMFJ4Uk1mU0EwZS9maTlERThRU3pwSU9sdWVlSDJNOFEyVmVzS3AzaElrcCt4Q2FHUGJjNEwwa1pWa0U2RVcrVFVSN1FUczFOa2F4dHdZdlc4N2dLem42QkwwWXgvNW11MVVGV2NKL1h0TEhraWFndEliU2lFWFNkc2p4dmlPYkpNMlNhVjN0YUNhYXlHS1ZGcFU2clBMRC9WUmFydDZaUDFDSlEyemxJc2tFRU9ublVLRVV1d2NGcEw3dDVGWGlIVk9YMGhaNWZzdUdZdDhFdUx3YTdnaUVRdmYvUGFRYlRyVFZNT2RLSC9FR1ZKSTgxTWZOZ3pFYnJBL0N2Y0cvbGdHM0RNK0p3SURBUUFCbzFBd1RqQWRCZ05WSFE0RUZnUVVxQktvMmlRMFI1cjVHaU5saDJzTkN6RXE5UUl3SHdZRFZSMGpCQmd3Rm9BVXFCS28yaVEwUjVyNUdpTmxoMnNOQ3pFcTlRSXdEQVlEVlIwVEJBVXdBd0VCL3pBTkJna3Foa2lHOXcwQkFRMEZBQU9DQVFJQWk4RlZzcVpKNE9maWlnamdwNCtDZUhEeDZMSlJ1cTZZb2lOZXJ4SjRsK0VUNEJiN2o4RS9ERGVFZmViRVF2d1ByaGxPeUZPZnlvc3phQm5GOEVwL0hrN09qNmNwTGhvQUhqZVYzR1V5KzN4ZzNOQjNEdUU3SmhueDk5a3dmUkw5dE9YSjUrTGwxQUloeVQwSklEOEo2Lzk5UTVWbXdTQ1VlUmZuaG5uaWdabHdTNFZoQW9hbmhycXp3WHZwT2NvK0h5aEwweTNtbWJCSC9lS1UrSDVQK0wySUZpU0ZMNlhBTDRQTTNwWUkvemorTnloQVhaWlp3bGxSam9JS2ZsR09POEhVYzVpSmlUSGhZbzBpS1MxbFB4Q0hvS3lBK2FWRWFWRS9nb3FCd29lM1Y5bXhIQXo0VXE4ZS9hUTBPZmNpRm1qNTVzNm14NWVVZHk1bFFxZm9la0U9Il19..oP1UwlGBYvNYKDAishza8Pm8cl9m1y0mi1Tc-e7DGgT0EF0mqI_-7z7hSPGSOXBHJdjpM40uY0q5RRx1qTv-cmXFAnv4wxMqGc6wSudm6f1tdLgLlfpQ9Z98tpFgH0Pz56ijf-LjoB5uPmm_RoSrwewFQn7LhpY9ZopAeTUSScTy9AF9mBvwu1vTmaLxOSJDzoGcnlfWtJgO_7or2e_KfJd53tdXfANiZfADYpQ3hxf-2SX_Gc5ZgrxXitWkFP5RhTXoyrqC3HYJ6J63PgK8DVlLqcE-x3QpY00wQpv1A-HgcPhJctasy7BbpnK3zW_uLMDVFb9t8uIWOykmtRRpeKI
+}<!-- /generated:counter-entry -->
 </pre>
 <p>
-This JWS signature has 3 parts: header, payload, and signature. 
-</p>
-<p><b>Header</b></p>
-<p>
-The header is json:
+Its header is:
 </p>
 <pre class="json">
-{
-  "typ": "JOSE",
-  "srCms": [
+<!-- generated:counter-header -->{
+  "typ" : "JOSE",
+  "alg" : "ES256",
+  "x5c" : [
+    "MIICODCCAd6gAwIBAgIUdHPCVUXJdfWEUg5ZBshVGSnxIl0wCgYIKoZIzj0EAwIwazELMAkGA1UEBhMCdXMxETAPBgNVBAgMCE1pY2hpZ2FuMQwwCgYDVQQKDANITDcxEDAOBgNVBAMMB2hsNy5vcmcxEjAQBgNVBAcMCUFubiBBcmJvcjEVMBMGA1UECwwMSUcgUHVibGlzaGVyMB4XDTI2MTIwOTA2MDAwOFoXDTQ2MTIwOTA2MDAwOFowazELMAkGA1UEBhMCdXMxETAPBgNVBAgMCE1pY2hpZ2FuMQwwCgYDVQQKDANITDcxEDAOBgNVBAMMB2hsNy5vcmcxEjAQBgNVBAcMCUFubiBBcmJvcjEVMBMGA1UECwwMSUcgUHVibGlzaGVyMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE4Wih7Vo2fWxrM38F1BtZYxVOA0/UtD4Y/sEV0eQwAgn5CpJOigakwQShb2qsB0gzhCe/nUawx9hwWHyYA2/JKKNgMF4wHQYDVR0OBBYEFGIdHlJyrneUGaSoH9KeAfx7/PA1MB8GA1UdIwQYMBaAFGIdHlJyrneUGaSoH9KeAfx7/PA1MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgbAMAoGCCqGSM49BAMCA0gAMEUCICUO3ed5t4/CBxN6kd6Gil37ett24ar6OQMEa71W3MxkAiEAjh0nvMn0BjRE+UAwGyjOihsCE+qxBb6jfPJAcD0G2s4="
+  ],
+  "sigT" : "2026-12-09T06:45:00Z",
+  "srCms" : [
     {
-      "commId": {
-        "id": "urn:oid:1.2.840.10065.1.12.1.1",
-        "desc": "Author's Signature"
+      "commId" : {
+        "id" : "urn:oid:1.2.840.10065.1.12.1.5",
+        "desc" : "Verification Signature"
       }
     }
   ],
-  "alg": "RS256",
-  "sigT": "2025-07-01T08:48:05Z",
-  "canon": "http://hl7.org/fhir/canonicalization/json",
-  "x5c": [
-    "MIIDozCCAoqgAwIBAgIBADANBgkqhkiG9w0BAQ0FADBrMQswCQYDVQQGEwJ1czERMA8GA1UECAwITWlzc291cmkxDDAKBgNVBAoMA0hMNzEQMA4GA1UEAwwHaGw3Lm9yZzESMBAGA1UEBwwJQW5uIEFyYm9yMRUwEwYDVQQLDAxJRyBQdWJsaXNoZXIwHhcNMjUwNjE5MDIzMDMzWhcNMjYwNjIwMDIzMDMzWjBrMQswCQYDVQQGEwJ1czERMA8GA1UECAwITWlzc291cmkxDDAKBgNVBAoMA0hMNzEQMA4GA1UEAwwHaGw3Lm9yZzESMBAGA1UEBwwJQW5uIEFyYm9yMRUwEwYDVQQLDAxJRyBQdWJsaXNoZXIwggEjMA0GCSqGSIb3DQEBAQUAA4IBEAAwggELAoIBAgC9Us8v0UyOy+XWLRff29GHQa9axqtDao7azsWnF2/ABdg1g6dOF/0ZkrhLdqJISj8MlSP5VLou67iZIH0RxRMfSA0e/fi9DE8QSzpIOlueeH2M8Q2VesKp3hIkp+xCaGPbc4L0kZVkE6EW+TUR7QTs1NkaxtwYvW87gKzn6BL0Yx/5mu1UFWcJ/XtLHkiagtIbSiEXSdsjxviObJM2SaV3taCaayGKVFpU6rPLD/VRart6ZP1CJQ2zlIskEEOnnUKEUuwcFpL7t5FXiHVOX0hZ5fsuGYt8EuLwa7giEQvf/PaQbTrTVMOdKH/EGVJI81MfNgzEbrA/CvcG/lgG3DM+JwIDAQABo1AwTjAdBgNVHQ4EFgQUqBKo2iQ0R5r5GiNlh2sNCzEq9QIwHwYDVR0jBBgwFoAUqBKo2iQ0R5r5GiNlh2sNCzEq9QIwDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQ0FAAOCAQIAi8FVsqZJ4Ofiigjgp4+CeHDx6LJRuq6YoiNerxJ4l+ET4Bb7j8E/DDeEfebEQvwPrhlOyFOfyoszaBnF8Ep/Hk7Oj6cpLhoAHjeV3GUy+3xg3NB3DuE7Jhnx99kwfRL9tOXJ5+Ll1AIhyT0JID8J6/99Q5VmwSCUeRfnhnnigZlwS4VhAoanhrqzwXvpOco+HyhL0y3mmbBH/eKU+H5P+L2IFiSFL6XAL4PM3pYI/zj+NyhAXZZZwllRjoIKflGOO8HUc5iJiTHhYo0iKS1lPxCHoKyA+aVEaVE/goqBwoe3V9mxHAz4Uq8e/aQ0OfciFmj55s6mx5eUdy5lQqfoekE="
-  ]
-}
+  "canon" : "http://hl7.org/fhir/canonicalization/json#document"
+}<!-- /generated:counter-header -->
 </pre>
 <p>
-Comments on the contents of the header:
-</p>
-<ul>
-  <li>the <code>srCms</code> is as defined by JAdES-B-T. It SHOULD be present, and if present, and Signature.type is present, they SHALL agree, as this example does</li>
-  <li>the <code>sigT</code> is as defined by JAdES-B-T. It SHOULD be present, and if present, and Signature.when is present, they SHALL agree, as this example does</li>
-  <li>The <code>canon</code> is optional, but if it it is present, and Signature.targetFormat is present and specifies a canonicalization, they SHALL agree, as this example does. Note that the signature SHOULD explicitly state the canonicalization 
-       since this is the most troublesome part of the signature verification</li>
-  <li>This signature includes the public key directly (as this does). Alternatively, it might specify a <code>kid</code> that identifies the key, which must be retrieved from some key management arrangement</li>
-  <li>Irrespective of how the public key is found, the signature is only trustable if the certificate itself is verified, and doing that is outside the scope of the FHIR specification</li>
-</ul>
-<p><b>Payload</b></p>
-<p>
-The payload is not provided, since this is a detached signature. In order to verify the signature, the verifying application must rebuild the payload as the signing application did, using the same canonicalization, and with the signing provenances removed. 
-In this case, that is:
+The Provenance has two targets, so the payload is a JSON array of the two, in target order: the document as signed (the same as 
+the first example's payload: both signing Provenances' entries are left out), and the author's Provenance, with its signature:
 </p>
 <pre>
-{"entry":[{"fullUrl":"http://something5","resource":{"code":{"text":"something"},"id":"obs1","resourceType":"Observation","status":"final","text":{"div":"&lt;div xmlns=\"http://www.w3.org/1999/xhtml\">&lt;a name=\"Observation_obs1\"> &lt;/a>This is a simple &lt;b>example&lt;/b>&lt;/div>","status":"generated"},"valueQuantity":{"value":1}}}],"id":"signed","identifier":{"system":"http://something1","value":"something2"},"link":[{"relation":"self","url":"http://something3"}],"resourceType":"Bundle","timestamp":"2024-06-09T11:06:35+10:00","type":"collection"}
+<!-- generated:counter-payload -->[{"entry":[{"fullUrl":"urn:uuid:9e1a7c52-3b84-4f0d-8c26-5d7e4a9b1f03","resource":{"author":[{"reference":"urn:uuid:7d3e9f60-1c42-4b8a-a5e7-3f9b0d2c6a18"}],"date":"2026-12-09T06:20:00Z","id":"9e1a7c52-3b84-4f0d-8c26-5d7e4a9b1f03","resourceType":"Composition","section":[{"entry":[{"reference":"urn:uuid:b8c4e2a7-5f19-4d36-9e0b-7a1c3f5d2e94"}],"text":{"div":"&lt;div xmlns=\"http://www.w3.org/1999/xhtml\"&gt;&lt;p&gt;Body weight 70.5 kg&lt;/p&gt;&lt;/div&gt;","status":"generated"},"title":"Observations"}],"status":"final","subject":[{"reference":"urn:uuid:2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25"}],"text":{"div":"&lt;div xmlns=\"http://www.w3.org/1999/xhtml\"&gt;&lt;p&gt;Weight for Jane Smith: &lt;b&gt;70.5 kg&lt;/b&gt;&lt;/p&gt;&lt;/div&gt;","status":"generated"},"title":"Weight","type":{"coding":[{"code":"11488-4","display":"Consult note","system":"http://loinc.org"}]}}},{"fullUrl":"urn:uuid:2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25","resource":{"id":"2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25","name":[{"family":"Smith","given":["Jane"]}],"resourceType":"Patient"}},{"fullUrl":"urn:uuid:7d3e9f60-1c42-4b8a-a5e7-3f9b0d2c6a18","resource":{"id":"7d3e9f60-1c42-4b8a-a5e7-3f9b0d2c6a18","name":"HL7","resourceType":"Organization"}},{"fullUrl":"urn:uuid:b8c4e2a7-5f19-4d36-9e0b-7a1c3f5d2e94","resource":{"category":[{"coding":[{"code":"vital-signs","display":"Vital Signs","system":"http://terminology.hl7.org/CodeSystem/observation-category"}]}],"code":{"coding":[{"code":"29463-7","display":"Body weight","system":"http://loinc.org"}]},"effectiveDateTime":"2026-12-09T06:00:00Z","id":"b8c4e2a7-5f19-4d36-9e0b-7a1c3f5d2e94","resourceType":"Observation","status":"final","subject":{"reference":"urn:uuid:2c7f0b14-6a93-4e5d-b8f1-0a3d9c6e7b25"},"valueQuantity":{"code":"kg","system":"http://unitsofmeasure.org","unit":"kg","value":70.5}}}],"identifier":{"system":"urn:ietf:rfc:3986","value":"urn:uuid:4f5b3c8e-2d61-4a7e-9a40-6c1f2e9d8b71"},"resourceType":"Bundle","timestamp":"2026-12-09T06:20:00Z","type":"document"},{"agent":[{"type":{"coding":[{"code":"1.2.840.10065.1.12.1.1","display":"Author's Signature","system":"urn:iso-astm:E1762-95:2013"}]},"who":{"identifier":{"system":"http://example.org/certificates","value":"OU=IG Publisher,L=Ann Arbor,CN=hl7.org,O=HL7,ST=Michigan,C=us"}}}],"id":"3a6d1e8f-0b27-4c95-a4d3-8e2f6b9c0a17","occurredDateTime":"2026-12-09T06:30:00Z","resourceType":"Provenance","signature":[{"data":"ZXlKMGVYQWlPaUpLVDFORklpd2lZV3huSWpvaVJWTXlOVFlpTENKNE5XTWlPbHNpVFVsSlEwOUVRME5CWkRablFYZEpRa0ZuU1ZWa1NGQkRWbFZZU21SbVYwVlZaelZhUW5Ob1ZrZFRibmhKYkRCM1EyZFpTVXR2V2tsNmFqQkZRWGRKZDJGNlJVeE5RV3RIUVRGVlJVSm9UVU5rV0UxNFJWUkJVRUpuVGxaQ1FXZE5RMFV4Y0ZreWFIQmFNa1oxVFZGM2QwTm5XVVJXVVZGTFJFRk9TVlJFWTNoRlJFRlBRbWRPVmtKQlRVMUNNbWh6VG5rMWRtTnRZM2hGYWtGUlFtZE9Wa0pCWTAxRFZVWjFZbWxDUW1OdFNuWmpha1ZXVFVKTlIwRXhWVVZEZDNkTlUxVmpaMVZJVm1saVIyeDZZVWRXZVUxQ05GaEVWRWt5VFZSSmQwOVVRVEpOUkVGM1QwWnZXRVJVVVRKTlZFbDNUMVJCTWsxRVFYZFBSbTkzWVhwRlRFMUJhMGRCTVZWRlFtaE5RMlJZVFhoRlZFRlFRbWRPVmtKQlowMURSVEZ3V1RKb2NGb3lSblZOVVhkM1EyZFpSRlpSVVV0RVFVNUpWRVJqZUVWRVFVOUNaMDVXUWtGTlRVSXlhSE5PZVRWMlkyMWplRVZxUVZGQ1owNVdRa0ZqVFVOVlJuVmlhVUpDWTIxS2RtTnFSVlpOUWsxSFFURlZSVU4zZDAxVFZXTm5WVWhXYVdKSGJIcGhSMVo1VFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGTkZkcGFEZFdiekptVjNoeVRUTTRSakZDZEZwWmVGWlBRVEF2VlhSRU5Ga3ZjMFZXTUdWUmQwRm5ialZEY0VwUGFXZGhhM2RSVTJoaU1uRnpRakJuZW1oRFpTOXVWV0YzZURsb2QxZEllVmxCTWk5S1MwdE9aMDFHTkhkSVVWbEVWbEl3VDBKQ1dVVkdSMGxrU0d4S2VYSnVaVlZIWVZOdlNEbExaVUZtZURjdlVFRXhUVUk0UjBFeFZXUkpkMUZaVFVKaFFVWkhTV1JJYkVwNWNtNWxWVWRoVTI5SU9VdGxRV1o0Tnk5UVFURk5RWGRIUVRGVlpFVjNSVUl2ZDFGRFRVRkJkMFJuV1VSV1VqQlFRVkZJTDBKQlVVUkJaMkpCVFVGdlIwTkRjVWRUVFRRNVFrRk5RMEV3WjBGTlJWVkRTVU5WVHpObFpEVjBOQzlEUW5oT05tdGtOa2RwYkRNM1pYUjBNalJoY2paUFVVMUZZVGN4VnpOTmVHdEJhVVZCYW1nd2JuWk5iakJDYWxKRksxVkJkMGQ1YWs5cGFITkRSU3R4ZUVKaU5tcG1VRXBCWTBRd1J6SnpORDBpWFN3aWMybG5WQ0k2SWpJd01qWXRNVEl0TURsVU1EWTZNekE2TURCYUlpd2ljM0pEYlhNaU9sdDdJbU52YlcxSlpDSTZleUpwWkNJNkluVnlianB2YVdRNk1TNHlMamcwTUM0eE1EQTJOUzR4TGpFeUxqRXVNU0lzSW1SbGMyTWlPaUpCZFhSb2IzSW5jeUJUYVdkdVlYUjFjbVVpZlgxZExDSmpZVzV2YmlJNkltaDBkSEE2THk5b2JEY3ViM0puTDJab2FYSXZZMkZ1YjI1cFkyRnNhWHBoZEdsdmJpOXFjMjl1STJSdlkzVnRaVzUwSW4wLi5nYUY4NXNNSFpCVE1lRjkwbUJSME5qR1VIQWdjV3JUVTV5aTctZDljMUxBRkJPQ01zWGtuVHhZQVU3eHhzMDViM0tfLXI5Yko2X2hyZ3V3YXFvYjgyUQ==","sigFormat":"application/jose","targetFormat":"application/fhir+json; canonicalization=\"http://hl7.org/fhir/canonicalization/json#document\""}],"target":[{"reference":"#/"}]}]<!-- /generated:counter-payload -->
 </pre>
 <p>
-Using Base64URL encoding, This encodes to 
-</p>
-<pre>
-eyJlbnRyeSI6W3siZnVsbFVybCI6Imh0dHA6Ly9zb21ldGhpbmc1IiwicmVzb3VyY2UiOnsiY29kZSI6eyJ0ZXh0Ijoic29tZXRoaW5nIn0sImlkIjoib2JzMSIsInJlc291cmNlVHlwZSI6Ik9ic2VydmF0aW9uIiwic3RhdHVzIjoiZmluYWwiLCJ0ZXh0Ijp7ImRpdiI6IjxkaXYgeG1sbnM9XCJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hodG1sXCI-PGEgbmFtZT1cIk9ic2VydmF0aW9uX29iczFcIj4gPC9hPlRoaXMgaXMgYSBzaW1wbGUgPGI-ZXhhbXBsZTwvYj48L2Rpdj4iLCJzdGF0dXMiOiJnZW5lcmF0ZWQifSwidmFsdWVRdWFudGl0eSI6eyJ2YWx1ZSI6MX19fV0sImlkIjoic2lnbmVkIiwiaWRlbnRpZmllciI6eyJzeXN0ZW0iOiJodHRwOi8vc29tZXRoaW5nMSIsInZhbHVlIjoic29tZXRoaW5nMiJ9LCJsaW5rIjpbeyJyZWxhdGlvbiI6InNlbGYiLCJ1cmwiOiJodHRwOi8vc29tZXRoaW5nMyJ9XSwicmVzb3VyY2VUeXBlIjoiQnVuZGxlIiwidGltZXN0YW1wIjoiMjAyNC0wNi0wOVQxMTowNjozNSsxMDowMCIsInR5cGUiOiJjb2xsZWN0aW9uIn0
-</pre>
-<p>
-Note that the payload SHALL be empty in the resource, but if the Java validator finds a payload, it will inspect the payload to determine whether there is a content or a canonicalization problem, and this can be useful when debugging signatures.
+Adding the counter-signature does not change what the author signed, since the entries holding signing Provenances are not part of the 
+signed document: the author's signature is still valid.
 </p>
 
-<p><b>Signature</b></p>
+<a name="example-key"></a>
+<h3>The Development Key</h3>
 <p>
-The key that signed this is a developmental key with a published private key:
+The examples are signed with this development key (ECDSA P-256), which is the IG publisher's default signing key. Its private key is 
+published here, so that implementers can reproduce the examples; it SHALL NOT be used to sign anything that is meant to be trusted.
+The certificate is:
 </p>
 <pre>
-
------BEGIN CERTIFICATE-----
-MIIDozCCAoqgAwIBAgIBADANBgkqhkiG9w0BAQ0FADBrMQswCQYDVQQGEwJ1czER
-MA8GA1UECAwITWlzc291cmkxDDAKBgNVBAoMA0hMNzEQMA4GA1UEAwwHaGw3Lm9y
-ZzESMBAGA1UEBwwJQW5uIEFyYm9yMRUwEwYDVQQLDAxJRyBQdWJsaXNoZXIwHhcN
-MjUwNjE5MDIzMDMzWhcNMjYwNjIwMDIzMDMzWjBrMQswCQYDVQQGEwJ1czERMA8G
-A1UECAwITWlzc291cmkxDDAKBgNVBAoMA0hMNzEQMA4GA1UEAwwHaGw3Lm9yZzES
-MBAGA1UEBwwJQW5uIEFyYm9yMRUwEwYDVQQLDAxJRyBQdWJsaXNoZXIwggEjMA0G
-CSqGSIb3DQEBAQUAA4IBEAAwggELAoIBAgC9Us8v0UyOy+XWLRff29GHQa9axqtD
-ao7azsWnF2/ABdg1g6dOF/0ZkrhLdqJISj8MlSP5VLou67iZIH0RxRMfSA0e/fi9
-DE8QSzpIOlueeH2M8Q2VesKp3hIkp+xCaGPbc4L0kZVkE6EW+TUR7QTs1NkaxtwY
-vW87gKzn6BL0Yx/5mu1UFWcJ/XtLHkiagtIbSiEXSdsjxviObJM2SaV3taCaayGK
-VFpU6rPLD/VRart6ZP1CJQ2zlIskEEOnnUKEUuwcFpL7t5FXiHVOX0hZ5fsuGYt8
-EuLwa7giEQvf/PaQbTrTVMOdKH/EGVJI81MfNgzEbrA/CvcG/lgG3DM+JwIDAQAB
-o1AwTjAdBgNVHQ4EFgQUqBKo2iQ0R5r5GiNlh2sNCzEq9QIwHwYDVR0jBBgwFoAU
-qBKo2iQ0R5r5GiNlh2sNCzEq9QIwDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQ0F
-AAOCAQIAi8FVsqZJ4Ofiigjgp4+CeHDx6LJRuq6YoiNerxJ4l+ET4Bb7j8E/DDeE
-febEQvwPrhlOyFOfyoszaBnF8Ep/Hk7Oj6cpLhoAHjeV3GUy+3xg3NB3DuE7Jhnx
-99kwfRL9tOXJ5+Ll1AIhyT0JID8J6/99Q5VmwSCUeRfnhnnigZlwS4VhAoanhrqz
-wXvpOco+HyhL0y3mmbBH/eKU+H5P+L2IFiSFL6XAL4PM3pYI/zj+NyhAXZZZwllR
-joIKflGOO8HUc5iJiTHhYo0iKS1lPxCHoKyA+aVEaVE/goqBwoe3V9mxHAz4Uq8e
-/aQ0OfciFmj55s6mx5eUdy5lQqfoekE=
------END CERTIFICATE-----
-</pre>
-<pre>
------BEGIN PRIVATE KEY-----
-MIIEwQIBADANBgkqhkiG9w0BAQEFAASCBKswggSnAgEAAoIBAgC9Us8v0UyOy+XW
-LRff29GHQa9axqtDao7azsWnF2/ABdg1g6dOF/0ZkrhLdqJISj8MlSP5VLou67iZ
-IH0RxRMfSA0e/fi9DE8QSzpIOlueeH2M8Q2VesKp3hIkp+xCaGPbc4L0kZVkE6EW
-+TUR7QTs1NkaxtwYvW87gKzn6BL0Yx/5mu1UFWcJ/XtLHkiagtIbSiEXSdsjxviO
-bJM2SaV3taCaayGKVFpU6rPLD/VRart6ZP1CJQ2zlIskEEOnnUKEUuwcFpL7t5FX
-iHVOX0hZ5fsuGYt8EuLwa7giEQvf/PaQbTrTVMOdKH/EGVJI81MfNgzEbrA/CvcG
-/lgG3DM+JwIDAQABAoIBAQ3lKAOwbtgEKwg/IwNxFL3CmmYlMqiuB3ITvvn2hGMp
-iqbS1NKsfA0GcbRILrzzhhEcWRmRmGCdOF00vzkwp6iiFyRxK3JkluDxRIPMlLDa
-0wwnHQIdkm/5NoeuM27kTn/qyG++x6Iitq4C+FwqczQWoyCN+9VtAd7yIL6cj9eT
-9N2qPIH4dAHfbp0gN1yTqTJi/IoIk2nAFs/6CBzjDS8jbr5qdEtX/VRVhVvb4p0k
-ICle9wQ6VMCUM9tEJaPea7NqieJ+z7fFVKGMthFnIKqJ9VHpjpcRHgjH/6HqAvvM
-pnRnWH3pIk9AXJSZ5s5dM4W4pLEXy3OX1Eizud7HSzdRAoGBDgmZRLl3hIJZXAO7
-PN+wTT+J1qg3NcIXJcJvescMLTewWymkpfDISbhHlZYVtqPlkaz6pw3mpaRQRd/k
-IY4gDmNwaxgmJ5LpGk6TGu2emkKr+95Cj2HaiYTRaOz3UVlpnTYvm7UTcNkfzXXe
-mVXyfzJtl8SapVFaZpV5v2QobGfrAoGBDXyrANX2PD7c1NgbmGhhKs2wzpWL6o2s
-0CHYQsAuxsvbO1YZr1e/wuPNtlmHQllIa5y1yRnhUkvjs62Ne2fvjGFFbbGew9WJ
-kuBwGrfCziX9OYtLumSIw1ahodA1rQRpty5KImeCWXOGoTkgrMzlQ7/avlqZk1El
-xED6gbkZpQ+1AoGBAIb/yQMmqEW1Ua2aNRk6KEzAwt2i5VQbRoHdakFcBb7X0zTn
-SIyZGZvgpI/01N2nXCehavEsvwBDO7zDdzc9oQy/Rmar2ES+mQxmnlZa5PSoPVgG
-LBjC+vOQYl60k8vGGe/VLgZJaq3dcfyBlkUSTRD56P+rx5YczUnEPxpmIlxtAoGB
-DMvdX+SiRZULZ7NHs3pNvxP8DnYbk8cqUSvbibHYb+wZrRnLMu+Z1SrZEoutZwlZ
-Sikc3Zp9i9zPRbqEQ7NguJvOCP7++SYQ6teh5ee2oGuw8Dk297nNfTEkGGh5lRhb
-yV7VHgGBzqdq9GtEkk+xs29D91n03q6em69fP1fFejQFAoGBB/k1UBOMCjo+iNPH
-bI+OzUqOy5NL7nd+SqB9FG53VE+w1b8XfCW3Cuf0Vm52AFudtXuAt5aEsezAJsfV
-2XZfr+txSIgRbbFWQ39VccOFjckVzD2egXnFdL5Ac2s9JkAJZHqWU8pppJTVEuPF
-KrYFFnz13zUOg9B7zxatELWn9rNV
------END PRIVATE KEY-----
+<!-- generated:cert -->-----BEGIN CERTIFICATE-----
+MIICODCCAd6gAwIBAgIUdHPCVUXJdfWEUg5ZBshVGSnxIl0wCgYIKoZIzj0EAwIw
+azELMAkGA1UEBhMCdXMxETAPBgNVBAgMCE1pY2hpZ2FuMQwwCgYDVQQKDANITDcx
+EDAOBgNVBAMMB2hsNy5vcmcxEjAQBgNVBAcMCUFubiBBcmJvcjEVMBMGA1UECwwM
+SUcgUHVibGlzaGVyMB4XDTI2MTIwOTA2MDAwOFoXDTQ2MTIwOTA2MDAwOFowazEL
+MAkGA1UEBhMCdXMxETAPBgNVBAgMCE1pY2hpZ2FuMQwwCgYDVQQKDANITDcxEDAO
+BgNVBAMMB2hsNy5vcmcxEjAQBgNVBAcMCUFubiBBcmJvcjEVMBMGA1UECwwMSUcg
+UHVibGlzaGVyMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE4Wih7Vo2fWxrM38F
+1BtZYxVOA0/UtD4Y/sEV0eQwAgn5CpJOigakwQShb2qsB0gzhCe/nUawx9hwWHyY
+A2/JKKNgMF4wHQYDVR0OBBYEFGIdHlJyrneUGaSoH9KeAfx7/PA1MB8GA1UdIwQY
+MBaAFGIdHlJyrneUGaSoH9KeAfx7/PA1MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/
+BAQDAgbAMAoGCCqGSM49BAMCA0gAMEUCICUO3ed5t4/CBxN6kd6Gil37ett24ar6
+OQMEa71W3MxkAiEAjh0nvMn0BjRE+UAwGyjOihsCE+qxBb6jfPJAcD0G2s4=
+-----END CERTIFICATE-----<!-- /generated:cert -->
 </pre>
 <p>
-The signature can be verified by passing the public key, the header, the reconstructed payload, and the signature to a JWS library.
-This signature is valid.
+and the private key is:
 </p>
+<pre>
+<!-- generated:key -->-----BEGIN PRIVATE KEY-----
+MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgHdTw3reiDp3BwHIJ
+ExLXf7tgD4uZ/ONh3F4mq+AzPEShRANCAAThaKHtWjZ9bGszfwXUG1ljFU4DT9S0
+Phj+wRXR5DACCfkKkk6KBqTBBKFvaqwHSDOEJ7+dRrDH2HBYfJgDb8ko
+-----END PRIVATE KEY-----<!-- /generated:key -->
+</pre>
 [%file newfooter%]
     
     
