@@ -20,8 +20,10 @@
 <p>Changed the ResearchStudy.progressStatus.period to be ResearchStudy.progressStatus.effective[x] dateTime | Period so it can now handle a point-in-time event.</p>
 <p>Added DocumentReference as a possible Resource type to ResearchStudy.result.</p>
 <p>Moved 'StudyCondition.code' in the BRIDG model mapping from .status to .progressStatus.state</p>
-<p>Updated definition of ResearchStudy.status and added a comment and moved the BRIDG model mapping to .progressStatus.state</p>
-<p>Updated long description of ResearchStudy.period and added a comment</p>
+<p>Updated definition for ResearchStudy.status and added a comment and moved the BRIDG model mapping to .progressStatus.state</p>
+<p>Updated long description for ResearchStudy.period and added a comment</p>
+<p>Updated long description for ResearchStudy.condition</p>
+<p>For ResearchStudy.focus, added CodeableReference resource types of ActivityDefinition, ObservationDefinition, and EvidenceVariable</p>
 <p>Updated short display of ResearchStudy.phase</p>
 <p>Added ResearchStudy.comparisonGroup.name string element.</p>
 <p>Changed ResearchStudy.primaryPurposeType 0..1 to ResearchStudy.purposeType 0..*.</p>
@@ -44,9 +46,10 @@
 		<li><a href="https://jira.hl7.org/browse/FHIR-58551">FHIR-58551</a></li>
 		<li><a href="https://jira.hl7.org/browse/FHIR-58533">FHIR-58533</a></li>
 		<li><a href="https://jira.hl7.org/browse/FHIR-58555">FHIR-58555</a></li>
+		<li><a href="https://jira.hl7.org/browse/FHIR-58346">FHIR-58346</a></li>
 		<li><a href="https://jira.hl7.org/browse/FHIR-58544">FHIR-58544</a></li>
 		<li><a href="https://jira.hl7.org/browse/FHIR-58545">FHIR-58545</a></li>
-		<li><a href="https://jira.hl7.org/browse/FHIR-58346">FHIR-58346</a></li>
+		<li><a href="https://jira.hl7.org/browse/FHIR-58546">FHIR-58546</a></li>
 	</ul>
 </blockquote>
 <a name="scope"></a>
