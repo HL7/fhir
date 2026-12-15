@@ -3,6 +3,7 @@
   xmlns="http://hl7.org/fhir"
   xmlns:xhtml="http://www.w3.org/1999/xhtml" xsi:schemaLocation="http://hl7.org/fhir ../../schema/consent.xsd">
   <id value="consent-example-pkb"/>
+  <!--
   <text>
     <status value="generated"/>
     <div xmlns="http://www.w3.org/1999/xhtml">
@@ -14,6 +15,7 @@
       <p>Example uses SecurityLabels to define data types</p>
     </div>
   </text>
+  -->
   <status value="active"/>
 
   <category>
@@ -30,14 +32,21 @@
   <controller>
     <reference value="Organization/f001"/>
   </controller>
-  <!-- nothing is approved unless the patient says it is -->
+  <sourceAttachment>
+    <url value="pkb.png"/>
+    <title value="The terms of the consent in a graphic."/>
+  </sourceAttachment>
   <regulatoryBasis>
     <coding>
       <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
       <code value="INFA"/>
     </coding>
   </regulatoryBasis>
-  <decision value="deny"/>
+  <policyBasis>
+    <!-- nothing is approved unless the patient says it is -->
+    <uri value="http://example.org/policy/DenyAll"/>
+  </policyBasis>
+  <decision value="permit"/>
   <provision>
     <!-- we permit -->
     <actor>

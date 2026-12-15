@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="1562" height="1006" viewBox="0 0 1562 1006">
+  <title>Consent provisions example</title>
+  <defs>
+    <style>
+      .code { font-family: "Courier New", monospace; font-size: 20px; fill: #000; }
+      .heading { font-family: "Courier New", monospace; font-size: 24px; font-weight: bold; fill: #000; }
+      .operator { font-family: Arial, Helvetica, sans-serif; font-size: 22px; fill: #000; }
+      .except { font-family: Arial, Helvetica, sans-serif; font-size: 24px; font-weight: bold; fill: #000; }
+      .box { fill: #bcbbbb; stroke: #000; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <g id="backgrounds" inkscape:groupmode="layer" inkscape:label="Decision backgrounds">
+    <rect id="permit-background" x="0" y="172" width="1560" height="268" fill="#aecdf2"/>
+    <rect id="deny-background" x="0" y="568" width="1560" height="168" fill="#f2c2ae"/>
+    <rect id="nested-permit-background" x="2" y="854" width="1560" height="152" fill="#aecdf2"/>
+    <text id="permit-label" x="30" y="314" class="heading">Permit</text>
+    <text id="deny-label" x="30" y="661" class="heading">Deny</text>
+    <text id="nested-permit-label" x="32" y="940" class="heading">Permit</text>
+  </g>
+
+  <g id="connectors" inkscape:groupmode="layer" inkscape:label="Connectors" fill="none" stroke="#000" stroke-width="2">
+    <g stroke-dasharray="8 8">
+      <line id="decision-first-except" x1="782" y1="43" x2="782" y2="64"/>
+      <line id="first-except-provision" x1="782" y1="154" x2="782" y2="193"/>
+      <line id="provision-second-except" x1="786" y1="425" x2="786" y2="458"/>
+      <line id="second-except-first-deny" x1="786" y1="503" x2="294" y2="609"/>
+      <line id="second-except-second-deny" x1="786" y1="548" x2="786" y2="607"/>
+      <line id="second-except-third-deny" x1="786" y1="503" x2="1273" y2="607"/>
+      <line id="second-deny-third-except" x1="787" y1="713" x2="787" y2="754"/>
+      <line id="third-except-nested-provision" x1="787" y1="844" x2="787" y2="869"/>
+    </g>
+    <g stroke-dasharray="3 5">
+      <line id="first-to-second-deny" x1="427" y1="678" x2="649" y2="678"/>
+      <line id="second-to-third-deny" x1="915" y1="678" x2="1147" y2="678"/>
+    </g>
+  </g>
+
+  <g id="base-decision" inkscape:groupmode="layer" inkscape:label="Base decision">
+    <rect id="base-decision-box" x="538" y="0" width="492" height="43" fill="#bebcbc"/>
+    <text id="base-decision-text" x="784" y="31" text-anchor="middle" class="code"><tspan font-weight="bold">Consent.decision:</tspan> permit</text>
+  </g>
+
+  <g id="first-except" inkscape:groupmode="layer" inkscape:label="First except">
+    <ellipse id="first-except-shape" cx="782" cy="109" rx="50" ry="45" fill="#dfdcdc"/>
+    <text id="first-except-text" x="782" y="118" text-anchor="middle" class="except">permit</text>
+  </g>
+
+  <g id="first-provision" inkscape:groupmode="layer" inkscape:label="First provision">
+    <rect id="first-provision-box" x="535" y="193" width="494" height="232" class="box"/>
+    <line id="first-provision-header-line" x1="535" y1="227" x2="1029" y2="227" stroke="#000" stroke-width="2"/>
+    <text id="first-provision-title" x="782" y="218" text-anchor="middle" class="code">.provision[0]</text>
+    <path id="and-connectors" d="M 582 309 Q 593 294 613 291 M 582 349 Q 593 364 613 368" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="2 2"/>
+    <circle id="and-shape" cx="582" cy="329" r="24" fill="#dfdcdc"/>
+    <text id="and-text" x="582" y="337" text-anchor="middle" class="operator">and</text>
+    <text id="actor-text" x="632" y="301" class="code"><tspan font-weight="bold">actor:</tspan> OrgA</text>
+    <text id="period-text" x="632" y="369" class="code"><tspan font-weight="bold">period:</tspan> 01/01/2020 to 31/12/2022</text>
+  </g>
+
+  <g id="second-except" inkscape:groupmode="layer" inkscape:label="Second except">
+    <ellipse id="second-except-shape" cx="786" cy="503" rx="50" ry="45" fill="#dfdcdc"/>
+    <text id="second-except-text" x="786" y="512" text-anchor="middle" class="except">deny</text>
+  </g>
+
+  <g id="deny-provisions" inkscape:groupmode="layer" inkscape:label="Deny provisions">
+    <g id="first-deny-provision" inkscape:label="First deny provision">
+      <rect id="first-deny-box" x="161" y="609" width="266" height="104" class="box"/>
+      <line id="first-deny-header-line" x1="161" y1="642" x2="427" y2="642" stroke="#000" stroke-width="2"/>
+      <text id="first-deny-title" x="294" y="633" text-anchor="middle" class="code" style="font-size:15px">.provision[0].provision[0]</text>
+      <text id="first-deny-purpose" x="294" y="685" text-anchor="middle" class="code"><tspan font-weight="bold">purpose:</tspan> HMARKT</text>
+    </g>
+    <g id="second-deny-provision" inkscape:label="Second deny provision">
+      <rect id="second-deny-box" x="649" y="607" width="266" height="106" class="box"/>
+      <line id="second-deny-header-line" x1="649" y1="641" x2="915" y2="641" stroke="#000" stroke-width="2"/>
+      <text id="second-deny-title" x="782" y="632" text-anchor="middle" class="code" style="font-size:15px">.provision[0].provision[1]</text>
+      <text id="second-deny-purpose" x="782" y="685" text-anchor="middle" class="code"><tspan font-weight="bold">purpose:</tspan> HPAYMT</text>
+    </g>
+    <g id="third-deny-provision" inkscape:label="Third deny provision">
+      <rect id="third-deny-box" x="1147" y="607" width="252" height="106" class="box"/>
+      <line id="third-deny-header-line" x1="1147" y1="641" x2="1399" y2="641" stroke="#000" stroke-width="2"/>
+      <text id="third-deny-title" x="1273" y="632" text-anchor="middle" class="code" style="font-size:15px">.provision[0].provision[2]</text>
+      <text id="third-deny-security-label" x="1273" y="685" text-anchor="middle" class="code"><tspan font-weight="bold">securityLabel:</tspan> R</text>
+    </g>
+    <g id="first-deny-or" inkscape:label="First or">
+      <circle id="first-deny-or-shape" cx="535" cy="681" r="33" fill="#dfdcdc"/>
+      <text id="first-deny-or-text" x="535" y="689" text-anchor="middle" class="operator">or</text>
+    </g>
+    <g id="second-deny-or" inkscape:label="Second or">
+      <circle id="second-deny-or-shape" cx="1026" cy="678" r="33" fill="#dfdcdc"/>
+      <text id="second-deny-or-text" x="1026" y="686" text-anchor="middle" class="operator">or</text>
+    </g>
+  </g>
+
+  <g id="third-except" inkscape:groupmode="layer" inkscape:label="Third except">
+    <ellipse id="third-except-shape" cx="788" cy="799" rx="50" ry="45" fill="#dfdcdc"/>
+    <text id="third-except-text" x="788" y="808" text-anchor="middle" class="except">permit</text>
+  </g>
+
+  <g id="nested-permit" inkscape:groupmode="layer" inkscape:label="Nested permit provision">
+    <rect id="nested-permit-box" x="350" y="869" width="815" height="116" class="box"/>
+    <line id="nested-permit-header-line" x1="350" y1="901" x2="1165" y2="901" stroke="#000" stroke-width="2"/>
+    <text id="nested-permit-title" x="787" y="893" text-anchor="middle" class="code" style="font-size:18px">.provision[0].provision[1].provision[0]</text>
+    <text id="nested-permit-class" x="375" y="951" class="code"><tspan font-weight="bold">resourceType:</tspan> [Claim,</text>
+    <text id="nested-permit-claim-response" x="732" y="951" class="code">ClaimResponse,</text>
+    <text id="nested-permit-account" x="1034" y="951" class="code">Account]</text>
+    <g fill="none" stroke="#000" stroke-width="2" stroke-dasharray="2 2">
+      <line id="nested-class-first-or-before" x1="644" y1="944" x2="649" y2="944"/>
+      <line id="nested-class-first-or-after" x1="699" y1="944" x2="720" y2="944"/>
+      <line id="nested-class-second-or-before" x1="918" y1="944" x2="942" y2="944"/>
+      <line id="nested-class-second-or-after" x1="991" y1="944" x2="1015" y2="944"/>
+    </g>
+    <circle id="nested-class-first-or-shape" cx="674" cy="943" r="25" fill="#dfdcdc"/>
+    <text id="nested-class-first-or-text" x="674" y="951" text-anchor="middle" class="operator">or</text>
+    <circle id="nested-class-second-or-shape" cx="967" cy="943" r="25" fill="#dfdcdc"/>
+    <text id="nested-class-second-or-text" x="967" y="951" text-anchor="middle" class="operator">or</text>
+  </g>
+</svg>

@@ -3,14 +3,16 @@
   xmlns="http://hl7.org/fhir"
   xmlns:xhtml="http://www.w3.org/1999/xhtml" xsi:schemaLocation="http://hl7.org/fhir ../../schema/consent.xsd">
   <id value="consent-example-Emergency"/>
+  <!--
   <text>
     <status value="generated"/>
     <div xmlns="http://www.w3.org/1999/xhtml">
-      <p>Withhold Authorization for Treatment rule for except for Emergency Treatment</p>
+      <p>Withhold Authorization for Treatment rule except for Emergency Treatment</p>
       <p>Patient "Pieter van de Heuvel" wishes to have no data at the Artis University Medical Center available except for Emergency treatment use. 
       An overall Deny consent directive, with an exception "Permit" for purposeOfUse "ETREAT" at Artis University Medical Center.</p>
     </div>
   </text>
+  -->
   <status value="active"/>
 
   <category>
