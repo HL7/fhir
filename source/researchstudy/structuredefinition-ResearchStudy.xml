@@ -587,6 +587,9 @@
         <map value="StudyProtocolDocumentVersion.publicDescription"/>
       </mapping>
     </element>
+	
+	
+	
     <element id="ResearchStudy.period">
       <path value="ResearchStudy.period"/>
       <short value="When the study began and ended"/>
@@ -798,15 +801,18 @@
         <code value="boolean"/>
       </type>
     </element>
-    <element id="ResearchStudy.progressStatus.period">
-      <path value="ResearchStudy.progressStatus.period"/>
-      <short value="Date range"/>
-      <definition value="Date range."/>
-      <min value="0"/>
-      <max value="1"/>
-      <type>
-        <code value="Period"/>
-      </type>
+    <element id="ResearchStudy.progressStatus.effective[x]">
+        <path value="ResearchStudy.progressStatus.effective[x]"/>
+        <short value="Date range or a point-in-time"/>
+        <definition value="Date range or a point-in-time."/>
+        <min value="0"/>
+        <max value="1"/>
+        <type>
+            <code value="dateTime"/>
+        </type>
+        <type>
+            <code value="Period"/>
+        </type>
     </element>
     <element id="ResearchStudy.whyStopped">
       <path value="ResearchStudy.whyStopped"/>
