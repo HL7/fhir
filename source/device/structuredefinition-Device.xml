@@ -1104,7 +1104,7 @@
       <path value="Device.property.value[x]"/>
       <short value="Value of the property"/>
       <definition value="The value of the property specified by the associated [property.type](device-definitions.html#Device.property.type) code."/>
-      <comment value="The `text` element of the [valueCodeableConcept](datatypes.html#CodeableConcept) choice type is used for properties which would usually be coded (such as the size of an implant, or a security classification) but for which there is not currently an appropriate concept in the vocabulary (e.g. a custom implant size, or a security classification which &quot;depends on configuration&quot;). Otherwise the `valueString` choice type is used for textual properties, such as intended use, warning text, or assembly instructions."/>
+      <comment value="The `text` element of the [valueCodeableConcept](datatypes.html#CodeableConcept) choice type is used for properties which would usually be coded (such as the size of an implant, or a security classification) but for which there is not currently an appropriate concept in the vocabulary (e.g. a custom implant size, or a security classification which &quot;depends on configuration&quot;). Otherwise the `string` choice type (`valueString`) is used for textual properties, such as intended use, warning text, or assembly instructions."/>
       <min value="1"/>
       <max value="1"/>
       <type>
