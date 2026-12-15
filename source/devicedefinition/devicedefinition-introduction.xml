@@ -24,6 +24,7 @@
   <li><a href="https://jira.hl7.org/browse/FHIR-57687">FHIR-57687</a> - Clarified substances added to a container and distinguished these from the materials the device is made of.</li>
   <li><a href="https://jira.hl7.org/browse/FHIR-57688">FHIR-57688</a> - Added <code>additive-reference</code> and <code>additive-code</code> search parameters.</li>
   <li><a href="https://jira.hl7.org/browse/FHIR-56064">FHIR-56064</a> - Added an example binding to the HL7 v2-0818 packaging type value set for <code>packaging.type</code>.</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-39322">FHIR-39322</a> - Aligned fixed-property definitions, examples, resource links, and text-versus-coded value guidance with Device.</li>
 </ul>
 </blockquote>
 
