@@ -79,7 +79,7 @@
     <divergentElement patternPath="Request.status" resourcePath="ServiceRequest.status">
         <shortUnmatched reason="Unknown">
             <_pattern value="draft | active | on-hold | revoked | completed | entered-in-error | unknown"/>
-            <resource value="draft | active | on-hold | entered-in-error | ended | completed | revoked | unknown | ended"/>
+            <resource value="draft | active | on-hold | entered-in-error | completed | revoked | unknown | ended"/>
         </shortUnmatched>
         <definitionUnmatched reason="Unknown">
             <_pattern value="The current state of the service request."/>
