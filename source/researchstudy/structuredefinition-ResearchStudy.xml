@@ -366,10 +366,6 @@
         <map value="FiveWs.status"/>
       </mapping>
       <mapping>
-        <identity value="BRIDG5.1"/>
-        <map value="StudyOverallStatus.code"/>
-      </mapping>
-      <mapping>
         <identity value="rim"/>
         <map value=".status"/>
       </mapping>
@@ -792,6 +788,10 @@
         <description value="Codes that convey the current status of the research study."/>
         <valueSet value="http://terminology.hl7.org/ValueSet/research-study-status"/>
       </binding>
+      <mapping>
+        <identity value="BRIDG5.1"/>
+        <map value="StudyOverallStatus.code"/>
+      </mapping>
     </element>
     <element id="ResearchStudy.progressStatus.actual">
       <path value="ResearchStudy.progressStatus.actual"/>
