@@ -904,6 +904,7 @@
         <code value="Reference"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/Group"/>
       </type>
+	  <isSummary value="true"/>
     </element>
     <element id="ResearchStudy.recruitment.actualGroup">
       <path value="ResearchStudy.recruitment.actualGroup"/>
@@ -937,6 +938,7 @@
       <path value="ResearchStudy.recruitment.description"/>
       <short value="Description of the recruitment"/>
       <definition value="Free text description of the recruitment of the study."/>
+	  <comment value="The scope of the description element in the recruitment backbone element is limited to concepts related to the intended study population and the actual study sample. The description may be used to provide human-readable summaries of content that could be found elsewhere as structured data within the recruitment backbone element. The description may also be used to provide additional information such as the rationale for the selected study population or notes about the process used to support recruitment and selection."/>
       <min value="0"/>
       <max value="1"/>
       <type>

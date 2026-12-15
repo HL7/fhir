@@ -28,6 +28,8 @@
 <p>Added ResearchStudy.comparisonGroup.name string element.</p>
 <p>Changed ResearchStudy.primaryPurposeType 0..1 to ResearchStudy.purposeType 0..*.</p>
 <p>Changed the short description for ResearchStudy.purposeType to "Intent of the study"</p>
+<p>Added a comment to ResearchStudy.recruitment.description</p>
+<p>Set ResearchStudy.recruitment.eligibility to isSummary.</p>
 <p>Updated the definition of ResearchStudy.progressStatus.</p>
 </blockquote>
 <blockquote style="background-color: lightblue">
@@ -48,9 +50,11 @@
 		<li><a href="https://jira.hl7.org/browse/FHIR-58533">FHIR-58533</a></li>
 		<li><a href="https://jira.hl7.org/browse/FHIR-58555">FHIR-58555</a></li>
 		<li><a href="https://jira.hl7.org/browse/FHIR-58346">FHIR-58346</a></li>
+		<li><a href="https://jira.hl7.org/browse/FHIR-58351">FHIR-58351</a></li>
 		<li><a href="https://jira.hl7.org/browse/FHIR-58544">FHIR-58544</a></li>
 		<li><a href="https://jira.hl7.org/browse/FHIR-58545">FHIR-58545</a></li>
 		<li><a href="https://jira.hl7.org/browse/FHIR-58546">FHIR-58546</a></li>
+		<li><a href="https://jira.hl7.org/browse/FHIR-58560">FHIR-58560</a></li>
 		<li><a href="https://jira.hl7.org/browse/FHIR-59457">FHIR-59457</a></li>
 	</ul>
 </blockquote>
