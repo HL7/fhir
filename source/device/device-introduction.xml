@@ -27,6 +27,8 @@
   <li><a href="https://jira.hl7.org/browse/FHIR-57687">FHIR-57687</a> - Clarified substances added to a container.</li>
   <li><a href="https://jira.hl7.org/browse/FHIR-57688">FHIR-57688</a> - Added <code>additive-reference</code> and <code>additive-code</code> search parameters.</li>
   <li><a href="https://jira.hl7.org/browse/FHIR-54963">FHIR-54963</a> - Corrected Five Ws mappings for biological source events, serial numbers, names, and nested elements.</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-39322">FHIR-39322</a> - Linked DeviceMetric, Observation, and DeviceDefinition in the guidance distinguishing static device properties from dynamic settings.</li>
+  <li><a href="https://jira.hl7.org/browse/FHIR-59455">FHIR-59455</a> - Marked the communication standard in the <code>conformsTo.category</code> short description as an example.</li>
 </ul>
 </blockquote>
 
