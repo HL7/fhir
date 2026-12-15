@@ -736,8 +736,8 @@ Some notes about use and interpretation of contained resources:
   <li>Fragment-only URL References to contained resources are never resolved outside the container resource. Specifically, resolution stops at the elements
   Bundle.entry.resource and Parameters.parameter.resource, but not at DomainResource.contained. To reference a contained resource in a
   different entry within a Parameters or Bundle (or anywhere else), the reference must include the containing resource. e.g., Observation/123#pat.
-  The special value <code>#/</code> is a reference to the direct parent resource for Provenance resources in <code>Bundle.entry.resource</code> (this used
-in <a href="signatures.html#Bundles">signatures</a>)</li>
+  The special value <code>#/</code> is a reference to the direct parent resource for Provenance resources in <code>Bundle.entry.resource</code> (this is used
+in <a href="signatures.html#Bundles">signatures</a>), and in a Provenance, the special value <code>#</code> is a reference to the Provenance itself (also used in signatures)</li>
   <li>Both <code>Reference</code> and <code>canonical</code> types may refer to contained resources</li>
   <li>Contained resources SHALL NOT contain additional contained resources.</li>
   <li>Contained resources SHALL NOT contain <code>meta.versionId</code>, <code>meta.lastUpdated</code>, or <code>meta.security</code>.</li>
