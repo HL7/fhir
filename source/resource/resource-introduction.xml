@@ -67,8 +67,7 @@ other resources, or find that they need to, the following rules apply:
    published as part of an <a href="implementationguide.html">ImplementationGuide</a>, published at the canonical URL. Note that the definitions will be reviewed for quality by HL7 prior to approval</li>
 </ul>
 <p>
-HL7 publishes the list of approved resource at <b>(somewhere?)</b> (todo: this needs further work, but at 
-this time the functional list is published here: <a href="https://raw.githubusercontent.com/FHIR/ig-registry/refs/heads/master/additional-resources.json">IG Registry</a>).
+HL7 publishes the list of approved resources in the <a href="https://build.fhir.org/ig/HL7/fhir-incubators/en/#additional-resources">Incubator Registry</a>.
 If you wish to register such a resource, the process starts by making a proposal <a href="https://chat.fhir.org/#narrow/channel/491058-Additional-Resource-Proposals">here</a>.
 </p>
 <p>
