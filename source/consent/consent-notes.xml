@@ -85,9 +85,9 @@ The <code>Consent.decision</code> element SHALL specify the starting decision,
 <p>
 For example, if the base <code>decision</code> for a consent is <code>permit</code>, 
 the first level of provisions express constraints to this decision, therefore,
-the decision when matching these provisions will be a <code>deny</code>. The immediate child provisions to any of 
-these provisions would express constraints to the parent's <code>deny</code> decision, therefore, their effect, 
-when matched, will be <code>permit</code>, and so on. 
+the decision when matching these provisions will be a <code>permit</code>. The immediate child provisions to any of 
+these provisions would express constraints to the parent's <code>permit</code> decision, therefore, their effect, 
+when matched, will be <code>deny</code>, and so on. 
 </p>
 
 <p>The provision structure provides a rich mechanism to construct complex rules using 
