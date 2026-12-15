@@ -399,7 +399,7 @@
     </element>
     <element id="ResearchStudy.phase">
       <path value="ResearchStudy.phase"/>
-      <short value="Classifier used for clinical trials"/>
+      <short value="Phase of the clinical trial"/>
       <definition value="The stage in the progression of a therapy from initial experimental use in humans in clinical trials to post-market evaluation."/>
       <min value="0"/>
       <max value="1"/>
