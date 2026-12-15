@@ -584,13 +584,11 @@
         <map value="StudyProtocolDocumentVersion.publicDescription"/>
       </mapping>
     </element>
-	
-	
-	
     <element id="ResearchStudy.period">
       <path value="ResearchStudy.period"/>
       <short value="When the study began and ended"/>
-      <definition value="Identifies the start date and the expected (or actual, depending on status) end date for the study."/>
+      <definition value="Identifies the start date and the end date for the study."/>
+      <comment value="Whether the start date and end date is actual or anticipated may be represented in ResearchStudy.progressStatus."/>
       <alias value="timing"/>
       <min value="0"/>
       <max value="1"/>
