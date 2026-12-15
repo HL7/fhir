@@ -504,6 +504,10 @@
         <identity value="w5"/>
         <map value="FiveWs.what[x]"/>
       </mapping>
+      <mapping>
+        <identity value="BRIDG5.1"/>
+        <map value="StudyCondition.code"/>
+      </mapping>
     </element>
     <element id="ResearchStudy.keyword">
       <path value="ResearchStudy.keyword"/>
@@ -788,10 +792,6 @@
         <description value="Codes that convey the current status of the research study."/>
         <valueSet value="http://terminology.hl7.org/ValueSet/research-study-status"/>
       </binding>
-      <mapping>
-        <identity value="BRIDG5.1"/>
-        <map value="StudyCondition.code"/>
-      </mapping>
     </element>
     <element id="ResearchStudy.progressStatus.actual">
       <path value="ResearchStudy.progressStatus.actual"/>
@@ -805,8 +805,8 @@
     </element>
     <element id="ResearchStudy.progressStatus.effective[x]">
         <path value="ResearchStudy.progressStatus.effective[x]"/>
-        <short value="Date range or a point-in-time"/>
-        <definition value="Date range or a point-in-time."/>
+        <short value="When it occurred"/>
+        <definition value="When it occurred as a date range or a point-in-time."/>
         <min value="0"/>
         <max value="1"/>
         <type>
