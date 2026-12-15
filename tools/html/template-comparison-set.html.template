@@ -27,7 +27,7 @@
 					<img src="./assets/images/hl7-logo.png" width="42" alt="visit the hl7 website" height="50"/>
 				</a> 
 			</div>       	
-			<div id="hl7-nav"><a data-no-external="true" id="hl7-logo" href="http://hl7.org/fhir/search.cfm"><img src="./assets/images/search.png" alt="Search FHIR"/></a></div> 
+			<div id="hl7-nav"><a data-no-external="true" id="hl7-logo" href="http://hl7.org/fhir/searchform.html"><img src="./assets/images/search.png" alt="Search FHIR"/></a></div> 
 		</div>
 		<div class="container">  <!-- container -->
 	</div></div>  <!-- /segment-header -->	
