@@ -3,6 +3,7 @@
   xmlns="http://hl7.org/fhir"
   xmlns:xhtml="http://www.w3.org/1999/xhtml" xsi:schemaLocation="http://hl7.org/fhir ../../schema/consent.xsd">
   <id value="consent-example-notThis"/>
+  <!--
   <text>
     <status value="generated"/>
     <div xmlns="http://www.w3.org/1999/xhtml">
@@ -18,6 +19,7 @@
       </p>
     </div>
   </text>
+  -->
   <status value="active"/>
 
   <category>
@@ -47,17 +49,23 @@
   </regulatoryBasis>
   <decision value="permit"/>
   <!-- this is opt-in - e.g. everything approved unless otherwise stated -->
-
   <provision>
-    <data>
-      <meaning>
-          <system value="http://hl7.org/fhir/consent-data-meaning"/>
-          <code value="related"/>
-      </meaning>
-      <reference>
-        <reference value="MedicationRequest/medrx0305"/>
-      </reference>
-    </data>
+    <purpose>
+      <system value="http://hl7.org/fhir/v3/ActReason"/>
+      <code value="TREAT"/>
+    </purpose>
+    <provision>
+    <!-- deny the disclosure of the specified record -->
+      <data>
+        <meaning>
+            <system value="http://hl7.org/fhir/consent-data-meaning"/>
+            <code value="related"/>
+        </meaning>
+        <reference>
+          <reference value="MedicationRequest/medrx0305"/>
+        </reference>
+      </data>
+    </provision>
   </provision>
 
 </Consent>

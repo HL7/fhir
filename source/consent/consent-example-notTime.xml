@@ -2,6 +2,7 @@
 <Consent xmlns="http://hl7.org/fhir"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://hl7.org/fhir ../../schema/consent.xsd">
   <id value="consent-example-notTime"/>
+  <!--  
   <text>
     <status value="generated"/>
     <div xmlns="http://www.w3.org/1999/xhtml">
@@ -11,6 +12,7 @@
       <p>Patient "P. van de Heuvel" wishes to withhold disclosure of all data from a time frame to any provider.</p>
     </div>
   </text>
+  -->
   <status value="active"/>
 
   <category>
@@ -41,10 +43,18 @@
 
   <decision value="permit"/>
   <provision>
-    <period>
-      <start value="2015-01-01"/>
-      <end value="2015-02-01"/>
-    </period>
+    <purpose>
+      <system value="http://hl7.org/fhir/v3/ActReason"/>
+      <code value="TREAT"/>
+    </purpose>
+  
+    <provision>
+    <!-- deny the disclosure of records created / timestamped during the specified time frame -->
+      <dataPeriod>
+        <start value="2015-01-01"/>
+        <end value="2015-02-01"/>
+      </dataPeriod>
+    </provision>
   </provision>
 
 </Consent>
