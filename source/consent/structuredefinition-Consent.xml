@@ -132,7 +132,7 @@
       </mapping>
       <mapping>
         <identity value="v2"/>
-        <map value="CON-4 (Consent Form Number – EI)&#xA;Note: An implementation-specific requirement will be needed"/>
+        <map value="CON-4 (Consent Form Number)"/>
       </mapping>
     </element>
     <element id="Consent.status">
@@ -166,7 +166,7 @@
       </mapping>
       <mapping>
         <identity value="v2"/>
-        <map value="CON-11 (Consent Status – CNE using table HL70498)"/>
+        <map value="CON-11 (Consent Status)"/>
       </mapping>
     </element>
     <element id="Consent.category">
@@ -197,7 +197,7 @@
       </mapping>
       <mapping>
         <identity value="v2"/>
-        <map value="CON-2 (Consent Type - CWE using table HL70496)"/>
+        <map value="CON-2 (Consent Type)"/>
       </mapping>
     </element>
     <element id="Consent.subject">
@@ -223,6 +223,10 @@
         <identity value="w5"/>
         <map value="FiveWs.subject"/>
       </mapping>
+      <mapping>
+        <identity value="v2"/>
+        <map value="CON-24 (Consenter ID)"/>
+      </mapping>
     </element>
     <element id="Consent.date">
       <path value="Consent.date"/>
@@ -244,7 +248,7 @@
       </mapping>
       <mapping>
         <identity value="v2"/>
-        <map value="CON-13 (Consent Decision Date/Time - DTM)"/>
+        <map value="CON-13 (Consent Decision Date/Time)"/>
       </mapping>
     </element>
     <element id="Consent.period">
@@ -265,6 +269,10 @@
       <mapping>
         <identity value="workflow"/>
         <map value="Event.occurrencePeriod"/>
+      </mapping>
+      <mapping>
+        <identity value="v2"/>
+        <map value="CON-14 (Consent Effective Date/Time); CON-15 (Consent End Date/Time)"/>
       </mapping>
     </element>
     <element id="Consent.grantor">
@@ -289,6 +297,10 @@
       <mapping>
         <identity value="w5"/>
         <map value="FiveWs.who"/>
+      </mapping>
+      <mapping>
+        <identity value="v2"/>
+        <map value="CON-24 (Consenter ID); CON-25 (Relationship to Subject)"/>
       </mapping>
     </element>
     <element id="Consent.grantee">
@@ -372,7 +384,7 @@
       </type>
       <mapping>
         <identity value="v2"/>
-        <map value="Potential mappings to CON-5,6,7,8,16,19, 20-23"/>
+        <map value="CON-5 (Consent Text); CON-6 (Subject-specific Consent Text)"/>
       </mapping>
     </element>
     <element id="Consent.sourceReference">
@@ -390,7 +402,7 @@
       </type>
       <mapping>
         <identity value="v2"/>
-        <map value="Potential mappings to CON-5,6,7,8,16,19, 20-23"/>
+        <map value="CON-5 (Consent Text); CON-6 (Subject-specific Consent Text)"/>
       </mapping>
     </element>
     <element id="Consent.regulatoryBasis">
@@ -411,10 +423,6 @@
         <description value="Regulatory policy examples"/>
         <valueSet value="http://hl7.org/fhir/ValueSet/consent-policy"/>
       </binding>
-      <mapping>
-        <identity value="v2"/>
-        <map value="CON-3 (Consent Form ID and Version – ST)&#xA;Note: An implementation-specific requirement will be needed"/>
-      </mapping>
       <mapping>
         <identity value="w5"/>
         <map value="FiveWs.what[x]"/>
@@ -437,6 +445,10 @@
         <code value="BackboneElement"/>
       </type>
       <isSummary value="false"/>
+      <mapping>
+        <identity value="v2"/>
+        <map value="CON-3 (Consent Form ID and Version)"/>
+      </mapping>
     </element>
     <element id="Consent.policyBasis.reference">
       <path value="Consent.policyBasis.reference"/>
@@ -494,6 +506,10 @@
       <mapping>
         <identity value="w5"/>
         <map value="FiveWs.witness"/>
+      </mapping>
+      <mapping>
+        <identity value="v2"/>
+        <map value="CON-12 (Discussion Date/Time); CON-17 (Translator Assistance Indicator)"/>
       </mapping>
     </element>
     <element id="Consent.verification.verified">
@@ -563,6 +579,10 @@
       <type>
         <code value="dateTime"/>
       </type>
+      <mapping>
+        <identity value="v2"/>
+        <map value="CON-12 (Discussion Date/Time)"/>
+      </mapping>
     </element>
     <element id="Consent.decision">
       <path value="Consent.decision"/>
@@ -615,6 +635,10 @@
       </type>
       <condition value="consent-1"/>
       <isSummary value="true"/>
+      <mapping>
+        <identity value="v2"/>
+        <map value="CON-9 (Consenter-imposed Limitations); CON-22 (Non-disclosure Reason)"/>
+      </mapping>
     </element>
     <element id="Consent.provision.period">
       <path value="Consent.provision.period"/>
@@ -627,10 +651,6 @@
         <code value="Period"/>
       </type>
       <isSummary value="true"/>
-      <mapping>
-        <identity value="v2"/>
-        <map value="CON-14&amp;15 (Consent Effective Date Time, Consent End DateTime)"/>
-      </mapping>
     </element>
     <element id="Consent.provision.actor">
       <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-explicit-type-name">
