@@ -972,6 +972,14 @@
       <type>
         <code value="CodeableConcept"/>
       </type>
+      <binding>
+        <extension url="http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName">
+          <valueString value="DevicePackagingType"/>
+        </extension>
+        <strength value="example"/>
+        <description value="Types of packaging for a device."/>
+        <valueSet value="http://terminology.hl7.org/ValueSet/v2-0818"/>
+      </binding>
     </element>
     <element id="DeviceDefinition.packaging.count">
       <path value="DeviceDefinition.packaging.count"/>

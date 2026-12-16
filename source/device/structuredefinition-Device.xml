@@ -1063,7 +1063,7 @@
       <path value="Device.property"/>
       <short value="Inherent, essentially fixed, characteristics of the device.  e.g., time properties, size, material, etc."/>
       <definition value="Static or essentially fixed characteristics or features of the device (e.g., time or timing attributes, resolution, accuracy, intended use or instructions for use, and physical attributes) that are not otherwise captured in more specific attributes."/>
-      <comment value="Dynamic or current properties, such as settings, of an individual device are described using a Device instance-specific [DeviceMetric] and recorded using [Observation].  Static characteristics of a device could also be documented in an associated [DeviceDefinition] instance. The Device instance's properties, and their values, could be, but need not be, the same as those described in an associated DeviceDefinition."/>
+      <comment value="Dynamic or current properties, such as settings of an individual device, are described using a Device instance-specific [DeviceMetric](devicemetric.html) and recorded using [Observation](observation.html).  Static characteristics of a device could also be documented in an associated [DeviceDefinition](devicedefinition.html) instance. The Device instance's properties, and their values, could be, but need not be, the same as those described in an associated DeviceDefinition."/>
       <min value="0"/>
       <max value="*"/>
       <type>
