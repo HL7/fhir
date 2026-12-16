@@ -1,91 +1,91 @@
 <mappingExceptions pattern="Event" resource="Consent" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../tools/schema/mappingExceptions.xsd">
     <!--For information on the contents of this file and how to properly update it, see https://confluence.hl7.org/display/FHIR/Mapping+to+Patterns.-->
-    <divergentElement patternPath="Event.identifier" resourcePath="Consent.identifier">
-        <shortUnmatched reason="Unknown">
-            <_pattern value="Business identifier for consent"/>
-            <resource value="Identifier for this record (external references)"/>
-        </shortUnmatched>
-        <definitionUnmatched reason="Unknown">
-            <_pattern value="Business identifiers assigned to this consent by the performer and/or other systems.  These identifiers remain constant as the resource is updated and propagates from server to server."/>
-            <resource value="Unique identifier for this copy of the Consent Statement."/>
-        </definitionUnmatched>
-        <commentsUnmatched reason="Unknown">
-            <_pattern value="Note: This is a business identifier, not a resource identifier (see [general discussion](resource.html#identifiers) and [event-specific discussion](event.html#identifier)).  It is best practice for the identifier to only appear on a single resource instance, however business practices may occasionally dictate that multiple resource instances with the same identifier can exist - possibly even with different resource types.  For example, multiple Patient and a Person resource instance might share the same social insurance number."/>
-            <resource value="This identifier identifies this copy of the consent. Where this identifier is also used elsewhere as the identifier for a consent record (e.g. a CDA consent document) then the consent details are expected to be the same."/>
-        </commentsUnmatched>
-        <requirementsUnmatched reason="Unknown">
-            <_pattern value="Allows identification of the consent as it is known by various participating systems and in a way that remains consistent across servers."/>
-            <resource value=""/>
-        </requirementsUnmatched>
-    </divergentElement>
     <divergentElement patternPath="Event.status" resourcePath="Consent.status">
-        <shortUnmatched reason="Unknown">
+        <shortUnmatched reason="Consent needs more specificity">
             <_pattern value="preparation | in-progress | not-done | on-hold | stopped | completed | entered-in-error | unknown"/>
             <resource value="draft | active | inactive | not-done | entered-in-error | unknown"/>
         </shortUnmatched>
-        <definitionUnmatched reason="Unknown">
-            <_pattern value="The current state of the consent."/>
-            <resource value="Indicates the current state of this Consent resource."/>
-        </definitionUnmatched>
-        <commentsUnmatched reason="Unknown">
+        <commentsUnmatched reason="Consent needs more specificity">
             <_pattern value="A nominal state-transition diagram can be found in the (Event pattern documentation&#10;&#10;Unknown does not represent &quot;other&quot; - one of the defined statuses must apply.  Unknown is used when the authoring system is not sure what the current status is."/>
             <resource value="This element is labeled as a modifier because the status contains the codes rejected and entered-in-error that mark the Consent as not currently valid."/>
         </commentsUnmatched>
     </divergentElement>
-    <divergentElement patternPath="Event.code" resourcePath="Consent.category">
-        <upperCardinality _pattern="1" _resource="*" reason="Unknown"/>
-        <shortUnmatched reason="Unknown">
-            <_pattern value="What service was done"/>
+    <divergentElement patternPath="Event.category" resourcePath="Consent.category">
+        <bindingExistence _pattern="false" _resource="true" reason="Not critical to consent"/>
+        <shortUnmatched reason="Consent needs more specificity">
+            <_pattern value="High level categorization of consent"/>
             <resource value="Classification of the consent statement - for indexing/retrieval"/>
         </shortUnmatched>
-        <definitionUnmatched reason="Unknown">
-            <_pattern value="A code that identifies the specific service or action that was or is being performed."/>
+        <definitionUnmatched reason="Consent needs more specificity">
+            <_pattern value="Partitions the consent into one or more categories that can be used to filter searching, to govern access control and/or to guide system behavior."/>
             <resource value="A classification of the type of consents found in the statement. This element supports indexing and retrieval of consent statements."/>
+        </definitionUnmatched>
+        <commentsUnmatched reason="Consent needs more specificity">
+            <_pattern value="Categorization might be done automatically (inferred by code) or manually by user assertion.  The absence of a category may limit the ability to determine when the element should be handled, so strong consideration should be given to how systems will be able to determine category values for legacy data and how data that cannot be categorized will be handled.  As well, some categories might not be mutually exclusive, so systems should prepare for multiple declared categories - even within a single category 'axis'.&#10;In general, there should not be a 'strong' binding ('required' or 'extensible') on the category element overall.  Instead, the element can be sliced and bindings can be asserted that apply to particular repetitions."/>
+            <resource value=""/>
+        </commentsUnmatched>
+    </divergentElement>
+    <divergentElement patternPath="Event.code" resourcePath="Consent.regulatoryBasis">
+        <upperCardinality _pattern="1" _resource="*" reason="The Consent might not be specific to a regulation, such as a research consent."/>
+        <summary _pattern="true" _resource="false" reason="The regulatoryBasis is not all that important."/>
+        <shortUnmatched reason="Consent needs more specificity">
+            <_pattern value="What service was done"/>
+            <resource value="Regulations establishing base Consent"/>
+        </shortUnmatched>
+        <definitionUnmatched reason="Consent needs more specificity">
+            <_pattern value="A code that identifies the specific service or action that was or is being performed."/>
+            <resource value="A set of codes that indicate the regulatory basis (if any) that this consent supports."/>
         </definitionUnmatched>
     </divergentElement>
     <divergentElement patternPath="Event.subject" resourcePath="Consent.subject">
-        <extraTypes _resource="Reference(Practitioner,ResearchSubject,RelatedPerson)" reason="Unknown"/>
-        <shortUnmatched reason="Unknown">
+        <extraTypes _resource="Reference(Practitioner,ResearchSubject,RelatedPerson)" reason="Consent subject can include these types"/>
+        <shortUnmatched reason="Consent needs more specificity">
             <_pattern value="Individual service was done for/to"/>
             <resource value="Who the consent applies to"/>
         </shortUnmatched>
-        <definitionUnmatched reason="Unknown">
+        <definitionUnmatched reason="Consent needs more specificity">
             <_pattern value="The individual or set of individuals the action is being or was performed on."/>
             <resource value="The patient, healthcare practitioner, research subject, or a group of persons to whom this consent applies."/>
         </definitionUnmatched>
-        <requirementsUnmatched reason="Unknown">
+        <requirementsUnmatched reason="Consent needs more specificity">
             <_pattern value="Links the consent to the Patient context.  May also affect access control."/>
             <resource value=""/>
         </requirementsUnmatched>
     </divergentElement>
-    <divergentElement patternPath="Event.occurrence[x]" resourcePath="Consent.date">
-        <missingTypes _pattern="dateTime, Period, Timing" reason="Unknown"/>
-        <extraTypes _resource="date" reason="Unknown"/>
-        <shortUnmatched reason="Unknown">
-            <_pattern value="When consent occurred/is occurring"/>
-            <resource value="Fully executed date of the consent"/>
-        </shortUnmatched>
-        <definitionUnmatched reason="Unknown">
-            <_pattern value="The date, period or timing when the consent did occur or is occurring."/>
+    <divergentElement patternPath="Event.recorded" resourcePath="Consent.date">
+        <definitionUnmatched reason="Consent is specific to legal specifics.">
+            <_pattern value="The date the occurrence of the consent was first captured in the record - potentially significantly after the occurrence of the event."/>
             <resource value="Date the consent instance was agreed to."/>
         </definitionUnmatched>
-        <commentsUnmatched reason="Unknown">
-            <_pattern value="This indicates when the activity actually occurred or is occurring, not when it was asked/requested/ordered to occur.  For the latter, look at the occurence element of the  Request this {{event}} is &quot;basedOn&quot;.  The status code allows differentiation of whether the timing reflects a historic event or an ongoing event.  Ongoing events should not include an upper bound in the Period or Timing.bounds.&#10;."/>
+        <commentsUnmatched reason="Unnecessary detail for a Consent date">
+            <_pattern value="The recorded date indicates the date when the data was placed in the record maintained by the performing practitioner, or the date of disclosure by Patient or RelatedPerson, not a date of record transfer. If the record is transferred from one system to another (in paper or electronic form), it does not create a distinct recorded date. In most cases, performing practitioners will record on the same date the event occurred, but sometimes there are delays. If information is being relayed second-hand, the recorded date indicates when the system is first made aware of the data.&#10;&#10;The recorded date is NOT intended to be the same as a database.createdTimestamp - that would be captured as part of resource.meta or possibly Provenance.&#10;&#10;It is possible for the same event to be disclosed to different systems at different times.  E.g. a patient might tell two different clinicians about a historical event at different visits.  If the disclosure is from the patient rather than record transfer from clinician A to B, the recorded date would be the date each respective clinician put the data in their record.  If the data flowed from clinician A to B, the recorded date would remain the recorded date as initially set in clinician A's system."/>
             <resource value=""/>
         </commentsUnmatched>
     </divergentElement>
-    <unmappedElement patternPath="Event.partOf" reason="Unknown"/>
-    <unmappedElement patternPath="Event.reported" reason="Unknown"/>
-    <unmappedElement patternPath="Event.reason" reason="Unknown"/>
-    <unmappedElement patternPath="Event.relevantHistory" reason="Unknown"/>
-    <unmappedElement patternPath="Event.location" reason="Unknown"/>
-    <unmappedElement patternPath="Event.statusReason" reason="Unknown"/>
-    <unmappedElement patternPath="Event.performer.actor" reason="Unknown"/>
-    <unmappedElement patternPath="Event.performer.function" reason="Unknown"/>
-    <unmappedElement patternPath="Event.note" reason="Unknown"/>
-    <unmappedElement patternPath="Event.category" reason="Unknown"/>
-    <unmappedElement patternPath="Event.encounter" reason="Unknown"/>
-    <unmappedElement patternPath="Event.recorded" reason="Unknown"/>
-    <unmappedElement patternPath="Event.product" reason="Unknown"/>
-    <unmappedElement patternPath="Event.performer" reason="Unknown"/>
+    <divergentElement patternPath="Event.performer.actor" resourcePath="Consent.grantee">
+        <lowerCardinality _pattern="1" _resource="0" reason="Consent needs to be more open"/>
+        <upperCardinality _pattern="1" _resource="*" reason="Consent needs to be more open"/>
+        <missingTypes _pattern="Reference(Device, HealthCareService)" reason="Not relevant for this resource"/>
+        <extraTypes _resource="Reference(Group,HealthcareService)" reason="Consent needs to be more open"/>
+        <shortUnmatched reason="Consent needs more specificity">
+            <_pattern value="Who performed consent"/>
+            <resource value="Who is agreeing to the policy and rules"/>
+        </shortUnmatched>
+        <definitionUnmatched reason="Consent needs more specificity">
+            <_pattern value="Indicates who or what performed the consent."/>
+            <resource value="The agent responsible for complying with the Consent Directive, including any obligations or limitations on authorizations and enforcement of prohibitions."/>
+        </definitionUnmatched>
+    </divergentElement>
+    <unmappedElement patternPath="Event.partOf" reason="Not relevant for this resource"/>
+    <unmappedElement patternPath="Event.reported" reason="Not relevant for this resource"/>
+    <unmappedElement patternPath="Event.reason" reason="Not relevant for this resource"/>
+    <unmappedElement patternPath="Event.relevantHistory" reason="Not relevant for this resource"/>
+    <unmappedElement patternPath="Event.location" reason="Not relevant for this resource"/>
+    <unmappedElement patternPath="Event.statusReason" reason="Not relevant for this resource"/>
+    <unmappedElement patternPath="Event.performer.function" reason="Not relevant for this resource"/>
+    <unmappedElement patternPath="Event.note" reason="Not relevant for this resource"/>
+    <unmappedElement patternPath="Event.encounter" reason="Not relevant for this resource"/>
+    <unmappedElement patternPath="Event.occurrence" reason="Occurrence Period is available"/>
+    <unmappedElement patternPath="Event.product" reason="Not relevant for this resource"/>
+    <unmappedElement patternPath="Event.performer" reason="Not relevant for this resource"/>
 </mappingExceptions>

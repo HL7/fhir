@@ -112,9 +112,10 @@
     
     <element id="Consent.identifier">
       <path value="Consent.identifier"/>
-      <short value="Identifier for this record (external references)"/>
-      <definition value="Unique identifier for this copy of the Consent Statement."/>
-      <comment value="This identifier identifies this copy of the consent. Where this identifier is also used elsewhere as the identifier for a consent record (e.g. a CDA consent document) then the consent details are expected to be the same."/>
+      <short value="Business identifier for consent"/>
+      <definition value="Business identifiers assigned to this consent by the performer and/or other systems.  These identifiers remain constant as the resource is updated and propagates from server to server."/>
+      <comment value="Note: This is a business identifier, not a resource identifier (see [general discussion](resource.html#identifiers) and [event-specific discussion](event.html#identifier)).  It is best practice for the identifier to only appear on a single resource instance, however business practices may occasionally dictate that multiple resource instances with the same identifier can exist - possibly even with different resource types.  For example, multiple Patient and a Person resource instance might share the same social insurance number."/>
+      <requirements value="Allows identification of the consent as it is known by various participating systems and in a way that remains consistent across servers."/>
       <min value="0"/>
       <max value="*"/>
       <type>
@@ -137,7 +138,7 @@
     <element id="Consent.status">
       <path value="Consent.status"/>
       <short value="draft | active | inactive | not-done | entered-in-error | unknown"/>
-      <definition value="Indicates the current state of this Consent resource."/>
+      <definition value="The current state of the consent."/>
       <comment value="This element is labeled as a modifier because the status contains the codes rejected and entered-in-error that mark the Consent as not currently valid."/>
       <min value="1"/>
       <max value="1"/>
@@ -188,7 +189,7 @@
       </binding>
       <mapping>
         <identity value="workflow"/>
-        <map value="Event.code"/>
+        <map value="Event.category"/>
       </mapping>
       <mapping>
         <identity value="w5"/>
@@ -225,25 +226,25 @@
     </element>
     <element id="Consent.date">
       <path value="Consent.date"/>
-      <short value="Fully executed date of the consent"/>
+      <short value="When consent was first captured in the subject's record"/>
       <definition value="Date the consent instance was agreed to."/>
       <min value="0"/>
       <max value="1"/>
       <type>
-        <code value="date"/>
+        <code value="dateTime"/>
       </type>
       <isSummary value="true"/>
       <mapping>
         <identity value="workflow"/>
-        <map value="Event.occurrence[x]"/>
+        <map value="Event.recorded"/>
       </mapping>
       <mapping>
         <identity value="w5"/>
-        <map value="FiveWs.recorded"/>
+        <map value="FiveWs.done[x]"/>
       </mapping>
       <mapping>
         <identity value="v2"/>
-        <map value="CON-13 (Consent Decision Date/Time – DTM)"/>
+        <map value="CON-13 (Consent Decision Date/Time - DTM)"/>
       </mapping>
     </element>
     <element id="Consent.period">
@@ -257,6 +258,14 @@
         <code value="Period"/>
       </type>
       <isSummary value="true"/>
+      <mapping>
+        <identity value="w5"/>
+        <map value="FiveWs.planned"/>
+      </mapping>
+      <mapping>
+        <identity value="workflow"/>
+        <map value="Event.occurrencePeriod"/>
+      </mapping>
     </element>
     <element id="Consent.grantor">
       <path value="Consent.grantor"/>
@@ -277,6 +286,10 @@
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/PractitionerRole"/>
       </type>
       <isSummary value="true"/>
+      <mapping>
+        <identity value="w5"/>
+        <map value="FiveWs.who"/>
+      </mapping>
     </element>
     <element id="Consent.grantee">
       <path value="Consent.grantee"/>
@@ -298,6 +311,14 @@
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/PractitionerRole"/>
       </type>
       <isSummary value="true"/>
+      <mapping>
+        <identity value="w5"/>
+        <map value="FiveWs.who"/>
+      </mapping>
+      <mapping>
+        <identity value="workflow"/>
+        <map value="Event.performer.actor"/>
+      </mapping>
     </element>
     <element id="Consent.manager">
       <path value="Consent.manager"/>
@@ -316,7 +337,7 @@
       </type>
       <mapping>
         <identity value="w5"/>
-        <map value="FiveWs.witness"/>
+        <map value="FiveWs.cause"/>
       </mapping>
     </element>
     <element id="Consent.controller">
@@ -334,6 +355,10 @@
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/Practitioner"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/RelatedPerson"/>
       </type>
+      <mapping>
+        <identity value="w5"/>
+        <map value="FiveWs.actor"/>
+      </mapping>
     </element>
     <element id="Consent.sourceAttachment">
       <path value="Consent.sourceAttachment"/>
@@ -390,6 +415,14 @@
         <identity value="v2"/>
         <map value="CON-3 (Consent Form ID and Version – ST)&#xA;Note: An implementation-specific requirement will be needed"/>
       </mapping>
+      <mapping>
+        <identity value="w5"/>
+        <map value="FiveWs.what[x]"/>
+      </mapping>
+      <mapping>
+        <identity value="workflow"/>
+        <map value="Event.code"/>
+      </mapping>
     </element>
     <element id="Consent.policyBasis">
       <extension url="http://hl7.org/fhir/build/StructureDefinition/uml-dir">
@@ -417,6 +450,10 @@
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/Resource"/>
       </type>
       <isSummary value="false"/>
+      <mapping>
+        <identity value="w5"/>
+        <map value="FiveWs.why[x]"/>
+      </mapping>    
     </element>
     <element id="Consent.policyBasis.uri">
       <path value="Consent.policyBasis.uri"/>
@@ -454,6 +491,10 @@
         <code value="BackboneElement"/>
       </type>
       <isSummary value="true"/>
+      <mapping>
+        <identity value="w5"/>
+        <map value="FiveWs.witness"/>
+      </mapping>
     </element>
     <element id="Consent.verification.verified">
       <path value="Consent.verification.verified"/>
