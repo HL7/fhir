@@ -63,11 +63,6 @@
     <uri value="http://hl7.org/fhir/fivews"/>
     <name value="FiveWs Pattern Mapping"/>
   </mapping>
-  <mapping>
-    <identity value="rim"/>
-    <uri value="http://hl7.org/v3"/>
-    <name value="RIM Mapping"/>
-  </mapping>
   <kind value="resource"/>
   <abstract value="false"/>
   <type value="Consent"/>
@@ -230,7 +225,7 @@
     </element>
     <element id="Consent.date">
       <path value="Consent.date"/>
-      <short value="When consent was first captured in the subject's record"/>
+      <short value="Fully executed date of the consent"/>
       <definition value="Date the consent instance was agreed to."/>
       <min value="0"/>
       <max value="1"/>
@@ -240,7 +235,7 @@
       <isSummary value="true"/>
       <mapping>
         <identity value="workflow"/>
-        <map value="Event.recorded"/>
+        <map value="Event.occurrenceDateTime"/>
       </mapping>
       <mapping>
         <identity value="w5"/>
