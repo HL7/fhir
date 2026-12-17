@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Example of a Consent consistent with the consent-provisions-example.svg diagram and discussion in the consent-notes.xml #provisions section -->
+<Consent xmlns="http://hl7.org/fhir">
+  <id value="consent-provisions-example"/>
+  <identifier>
+    <use value="official"/>
+    <system value="http://example.org/consents"/>
+    <value value="consent-provisions-example"/>
+  </identifier>
+  <status value="active"/>
+  <category>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/consentscope"/>
+      <code value="patient-privacy"/>
+    </coding>
+  </category>
+  <subject>
+    <reference value="Patient/example"/>
+  </subject>
+  <date value="2026-12-15"/>
+  <grantor>
+    <reference value="Organization/example"/>
+  </grantor>
+  <grantee>
+    <reference value="Patient/example"/>
+  </grantee>
+  <manager>
+    <reference value="Organization/example"/>
+  </manager>
+  <controller>
+    <reference value="Organization/example"/>
+  </controller>
+  <sourceAttachment>
+    <contentType value="application/pdf"/>
+    <url value="http://example.org/consents/consent-provisions-example.pdf"/>
+  </sourceAttachment>
+  <sourceAttachment>
+    <url value="consent-provisions-example.svg"/>
+  </sourceAttachment>
+  <regulatoryBasis>
+    <coding>
+        <system value="http://terminology.hl7.org/CodeSystem/consentpolicycodes"/>
+        <code value="hipaa-auth"/>
+    </coding>
+  </regulatoryBasis>
+  <policyBasis>
+    <uri value="http://example.org/consents/org-basis-policy.xacml"/>
+  </policyBasis>
+  <decision value="permit"/>
+  <provision>
+    <period>
+      <start value="2020-01-01"/>
+      <end value="2022-12-31"/>
+    </period>
+    <actor>
+      <role>
+        <coding>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
+          <code value="IRCP"/>
+        </coding>
+      </role>
+      <reference>
+        <identifier>
+          <system value="http://example.org/organizations"/>
+          <value value="OrgA"/>
+        </identifier>
+        <display value="Org A"/>
+      </reference>
+    </actor>
+    <provision>
+      <purpose>
+        <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+        <code value="HMARKT"/>
+      </purpose>
+    </provision>
+    <provision>
+      <purpose>
+        <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+        <code value="HPAYMT"/>
+      </purpose>
+      <provision>
+        <resourceType>
+          <system value="http://hl7.org/fhir/resource-types"/>
+          <code value="Claim"/>
+        </resourceType>
+        <resourceType>
+          <system value="http://hl7.org/fhir/resource-types"/>
+          <code value="ClaimResponse"/>
+        </resourceType>
+        <resourceType>
+          <system value="http://hl7.org/fhir/resource-types"/>
+          <code value="Account"/>
+        </resourceType>
+      </provision>
+    </provision>
+    <provision>
+      <securityLabel>
+        <system value="http://terminology.hl7.org/CodeSystem/v3-Confidentiality"/>
+        <code value="R"/>
+      </securityLabel>
+    </provision>
+  </provision>
+</Consent>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  width="1322"
+  height="618"
+  viewBox="0 0 1322 618"
+  version="1.1">
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 22px; font-weight: 700; fill: #000000; }
+      .code { font-family: "Courier New", monospace; font-size: 22px; fill: #000000; }
+      .circle { font-family: Arial, Helvetica, sans-serif; font-size: 20px; font-weight: 700; fill: #000000; }
+      .operator { font-family: Arial, Helvetica, sans-serif; font-size: 24px; font-weight: 700; fill: #000000; }
+    </style>
+  </defs>
+
+  <g inkscape:groupmode="layer" inkscape:label="Connectors" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="4 4">
+    <line id="decision-to-top-circle" x1="661" y1="76" x2="661" y2="118"/>
+    <line id="top-circle-to-left-provision" x1="659.5" y1="162.5" x2="142.5" y2="259"/>
+    <line id="top-circle-to-middle-level" x1="661" y1="207" x2="661" y2="259"/>
+    <line id="top-circle-to-right-provision" x1="659.5" y1="162.5" x2="1146" y2="259"/>
+    <line id="provision-row-left-or" x1="285" y1="300" x2="515" y2="300"/>
+    <line id="provision-row-right-or" x1="807" y1="300" x2="970" y2="300"/>
+    <line id="middle-level-to-not-decision" x1="661" y1="335" x2="661" y2="386"/>
+    <line id="not-decision-to-left-provision" x1="659.5" y1="430.5" x2="205" y2="530"/>
+    <line id="not-decision-to-bottom-level" x1="661" y1="475" x2="661" y2="530"/>
+    <line id="not-decision-to-right-provision" x1="659.5" y1="430.5" x2="1115" y2="530"/>
+    <line id="nested-row-left-or" x1="350" y1="573.5" x2="516" y2="573.5"/>
+    <line id="nested-row-right-or" x1="802" y1="573.5" x2="972" y2="573.5"/>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="Decision Header">
+    <rect id="decision-header-box" x="515" y="0" width="292" height="76" fill="#dfdcdc"/>
+    <text id="decision-header-text" x="661" y="47" text-anchor="middle" class="title">Consent.decision</text>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="Top Decision Circle">
+    <circle id="decision-circle" cx="659.5" cy="162.5" r="44.5" fill="#dfdcdc"/>
+    <text id="decision-circle-text" x="659.5" y="168" text-anchor="middle" class="circle">decision</text>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="Provision Row 1">
+    <g inkscape:groupmode="layer" inkscape:label="Provision 0">
+      <rect id="provision-0-box" x="0" y="259" width="285" height="76" fill="#dfdcdc"/>
+      <text id="provision-0-index" x="142.5" y="302" text-anchor="middle" class="code">.provision[0]</text>
+    </g>
+
+    <g inkscape:groupmode="layer" inkscape:label="Provision 1">
+      <rect id="provision-1-box" x="515" y="259" width="292" height="76" fill="#dfdcdc"/>
+      <text id="provision-1-index" x="661" y="302" text-anchor="middle" class="code">.provision[1]</text>
+    </g>
+
+    <g inkscape:groupmode="layer" inkscape:label="Provision 2">
+      <rect id="provision-2-box" x="970" y="259" width="352" height="76" fill="#dfdcdc"/>
+      <text id="provision-2-index" x="1146" y="302" text-anchor="middle" class="code">.provision[2]</text>
+    </g>
+
+    <g inkscape:groupmode="layer" inkscape:label="OR Operators">
+      <g inkscape:groupmode="layer" inkscape:label="OR Operator Left">
+        <circle id="or-left-circle" cx="398.5" cy="300.5" r="33.5" fill="#dfdcdc"/>
+        <text id="or-left-text" x="398.5" y="308" text-anchor="middle" class="operator">or</text>
+      </g>
+      <g inkscape:groupmode="layer" inkscape:label="OR Operator Right">
+        <circle id="or-right-circle" cx="922" cy="300.5" r="33.5" fill="#dfdcdc"/>
+        <text id="or-right-text" x="922" y="308" text-anchor="middle" class="operator">or</text>
+      </g>
+    </g>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="Not Decision Circle">
+    <circle id="not-decision-circle" cx="659.5" cy="430.5" r="44.5" fill="#dfdcdc"/>
+    <text id="not-decision-circle-text" x="659.5" y="426" text-anchor="middle" class="circle" font-size="17">
+      <tspan id="not-decision-circle-not" x="659.5" dy="0">not</tspan>
+      <tspan id="not-decision-circle-decision" x="659.5" dy="22">decision</tspan>
+    </text>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="Provision Row 2">
+    <g inkscape:groupmode="layer" inkscape:label="Nested Provision 0">
+      <rect id="nested-provision-0-box" x="60" y="530" width="290" height="88" fill="#dfdcdc"/>
+      <text id="nested-provision-0-index-1" x="205" y="561" text-anchor="middle" class="code">.provision[1]</text>
+      <text id="nested-provision-0-index-0" x="205" y="594" text-anchor="middle" class="code">.provision[0]</text>
+    </g>
+
+    <g inkscape:groupmode="layer" inkscape:label="Nested Provision 1">
+      <rect id="nested-provision-1-box" x="516" y="530" width="286" height="88" fill="#dfdcdc"/>
+      <text id="nested-provision-1-index-1" x="659" y="561" text-anchor="middle" class="code">.provision[1]</text>
+      <text id="nested-provision-1-index-1b" x="659" y="594" text-anchor="middle" class="code">.provision[1]</text>
+    </g>
+
+    <g inkscape:groupmode="layer" inkscape:label="Nested Provision 2">
+      <rect id="nested-provision-2-box" x="972" y="530" width="286" height="88" fill="#dfdcdc"/>
+      <text id="nested-provision-2-index-1" x="1115" y="561" text-anchor="middle" class="code">.provision[1]</text>
+      <text id="nested-provision-2-index-2" x="1115" y="594" text-anchor="middle" class="code">.provision[2]</text>
+    </g>
+
+    <g inkscape:groupmode="layer" inkscape:label="OR Operators">
+      <g inkscape:groupmode="layer" inkscape:label="OR Operator Left">
+        <circle id="nested-or-left-circle" cx="398.5" cy="573.5" r="33.5" fill="#dfdcdc"/>
+        <text id="nested-or-left-text" x="398.5" y="581" text-anchor="middle" class="operator">or</text>
+      </g>
+      <g inkscape:groupmode="layer" inkscape:label="OR Operator Right">
+        <circle id="nested-or-right-circle" cx="922" cy="573.5" r="33.5" fill="#dfdcdc"/>
+        <text id="nested-or-right-text" x="922" y="581" text-anchor="middle" class="operator">or</text>
+      </g>
+    </g>
+  </g>
+</svg>

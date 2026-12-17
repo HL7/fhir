@@ -3,6 +3,7 @@
   xmlns="http://hl7.org/fhir"
   xmlns:xhtml="http://www.w3.org/1999/xhtml" xsi:schemaLocation="http://hl7.org/fhir ../../schema/consent.xsd">
   <id value="consent-example-notThem"/>
+  <!--
   <text>
     <status value="generated"/>
     <div xmlns="http://www.w3.org/1999/xhtml">The following scenario is based on existing jurisdictional policy and are realized in existing systems in Canada. 
@@ -15,6 +16,7 @@
       </p>
     </div>
   </text>
+  -->
   <status value="active"/>
   <category>
     <coding>
@@ -53,15 +55,19 @@
     <date value="2021-11-11"/>
   </verification>
   <decision value="permit"/>
-
   <provision>
-    <!-- no read or write access for this individual -->
+    <purpose>
+      <system value="http://hl7.org/fhir/v3/ActReason"/>
+      <code value="TREAT"/>
+    </purpose>
+    <provision>
+    <!-- deny the disclosure of records to the specified individual -->
     <actor>
       <role>
         <coding>
           <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
-          <code value="PRCP"/>
-          <!-- PRCP: recipient of the information -->
+          <code value="IRCP"/>
+          <!-- IRCP: recipient of the information -->
         </coding>
       </role>
       <reference>
@@ -69,18 +75,7 @@
         <display value="Carla Espinosa"/>
       </reference>
     </actor>
-    <action>
-      <coding>
-        <system value="http://terminology.hl7.org/CodeSystem/consentaction"/>
-        <code value="access"/>
-      </coding>
-    </action>
-    <action>
-      <coding>
-        <system value="http://terminology.hl7.org/CodeSystem/consentaction"/>
-        <code value="correct"/>
-      </coding>
-    </action>
+    </provision>
   </provision>
 
 </Consent>

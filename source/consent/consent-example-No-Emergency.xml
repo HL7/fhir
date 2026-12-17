@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Consent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://hl7.org/fhir" xmlns:xhtml="http://www.w3.org/1999/xhtml" xsi:schemaLocation="http://hl7.org/fhir ../../schema/consent.xsd">
   <id value="consent-example-No-Emergency"/>
-  <text>
+  <!--
+   <text>
     <status value="generated"/>
     <div xmlns="http://www.w3.org/1999/xhtml">
       <p>Withhold Authorization for Treatment and for Emergency Treatment</p>
@@ -9,6 +10,7 @@
         An overall Deny consent Directive, with an "Deny" of purposeOfUse "TREAT" and "Deny" purposeOfUse "ETREAT". </p>
     </div>
   </text>
+  -->
   <status value="active"/>
 
   <category>
@@ -26,24 +28,14 @@
     <url value="https://example.org/wp-content/uploads/2017/06/cHIE_Patient_Participation_Form.pdf"/>
     <title value="The Patient has expressed both deny Treatment and deny Emergency."/>
   </sourceAttachment>
-  <decision value="permit"/>
+  <decision value="deny"/>
   <provision>
-
-    <actor>
-      <role>
-        <coding>
-          <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
-          <code value="PRCP"/>
-        </coding>
-      </role>
-      <reference>
-        <reference value="Organization/f201"/>
-      </reference>
-    </actor>
     <purpose>
       <system value="http://hl7.org/fhir/v3/ActReason"/>
       <code value="TREAT"/>
     </purpose>
+  </provision>
+  <provision>
     <purpose>
       <system value="http://hl7.org/fhir/v3/ActReason"/>
       <code value="ETREAT"/>
