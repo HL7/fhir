@@ -1061,7 +1061,7 @@
     </element>
     <element id="Observation.supportingDevice">
       <path value="Observation.supportingDevice"/>
-      <short value="Device supporting generation of the measurement"/>
+      <short value="Additional device(s) supporting generation of the measurement"/>
       <definition value="A reference to additional devices, kits, or reagents (e.g., Test Kit, Calibration Kit, QC materials) used to support the generation of the measurement."/>
       <min value="0"/>
       <max value="*"/>
