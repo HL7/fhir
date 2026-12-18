@@ -1346,6 +1346,7 @@
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/ImagingSelection"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/Observation"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/RiskAssessment"/>
       </type>
       <isSummary value="true"/>
       <mapping>
