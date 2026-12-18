@@ -3,6 +3,7 @@
   xmlns="http://hl7.org/fhir"
   xmlns:xhtml="http://www.w3.org/1999/xhtml" xsi:schemaLocation="http://hl7.org/fhir ../../schema/consent.xsd">
   <id value="consent-example-notLabs"/>
+  <!--
   <text>
     <status value="generated"/>
     <div xmlns="http://www.w3.org/1999/xhtml">
@@ -11,6 +12,7 @@
       <p>Patient "Donald D DUCK" wishes to withhold disclosure of all of her lab results to any provider.</p>
     </div>
   </text>
+  -->
   <status value="active"/>
 
   <category>
@@ -43,26 +45,20 @@
     </coding>
   </regulatoryBasis>
   <decision value="permit"/>
-
   <provision>
-    <action>
-      <coding>
-        <system value="http://terminology.hl7.org/CodeSystem/consentaction"/>
-        <code value="access"/>
-      </coding>
-    </action>
-    <action>
-      <coding>
-        <system value="http://terminology.hl7.org/CodeSystem/consentaction"/>
-        <code value="correct"/>
-      </coding>
-    </action>
-    <code>
-    <coding>
-      <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
-      <code value="laboratory"/>
-    </coding>
-    </code>
+    <purpose>
+      <system value="http://hl7.org/fhir/v3/ActReason"/>
+      <code value="TREAT"/>
+    </purpose>
+    <provision>
+    <!-- deny the disclosure of lab records -->
+      <code>
+        <coding>
+          <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+          <code value="laboratory"/>
+        </coding>
+      </code>
+    </provision>
   </provision>
 
 </Consent>
