@@ -1061,7 +1061,7 @@
         <valueCode value="400,180"/>
       </extension>
       <path value="Device.property"/>
-      <short value="Inherent, essentially fixed, characteristics of the device.  e.g., time properties, size, material, etc."/>
+      <short value="Inherent, essentially fixed, characteristics of the device, e.g., regulation status, time properties, size, material, labeling, etc"/>
       <definition value="Static or essentially fixed characteristics or features of the device (e.g., time or timing attributes, resolution, accuracy, intended use or instructions for use, and physical attributes) that are not otherwise captured in more specific attributes."/>
       <comment value="Dynamic or current properties, such as settings of an individual device, are described using a Device instance-specific [DeviceMetric](devicemetric.html) and recorded using [Observation](observation.html).  Static characteristics of a device could also be documented in an associated [DeviceDefinition](devicedefinition.html) instance. The Device instance's properties, and their values, could be, but need not be, the same as those described in an associated DeviceDefinition."/>
       <min value="0"/>
@@ -1085,7 +1085,7 @@
     <element id="Device.property.type">
       <path value="Device.property.type"/>
       <short value="Code that specifies the property being represented"/>
-      <definition value="Code that specifies the property, such as resolution, color, size, being represented."/>
+      <definition value="Code that specifies the property, such as resolution, color, or intended use, being represented."/>
       <min value="1"/>
       <max value="1"/>
       <type>
@@ -1103,8 +1103,8 @@
     <element id="Device.property.value[x]">
       <path value="Device.property.value[x]"/>
       <short value="Value of the property"/>
-      <definition value="The value of the property specified by the associated property.type code."/>
-      <comment value="The text element in CodeableConcept.text is used for properties which would usually be coded (such as the size of an implant, or a security classification) but for which there is not currently an appropriate concept in the vocabulary (e.g. a custom implant size, or a security classification which depends on configuration). Otherwise the string choice type is used for descriptive properties, or instructions."/>
+      <definition value="The value of the property specified by the associated [property.type](device-definitions.html#Device.property.type) code."/>
+      <comment value="The `text` element of the [valueCodeableConcept](datatypes.html#CodeableConcept) choice type is used for properties which would usually be coded (such as the size of an implant, or a security classification) but for which there is not currently an appropriate concept in the vocabulary (e.g. a custom implant size, or a security classification which &quot;depends on configuration&quot;). Otherwise the `string` choice type (`valueString`) is used for textual properties, such as intended use, warning text, or assembly instructions."/>
       <min value="1"/>
       <max value="1"/>
       <type>
