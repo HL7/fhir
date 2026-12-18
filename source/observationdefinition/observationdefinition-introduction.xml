@@ -25,6 +25,7 @@
 <li><a href="https://jira.hl7.org/browse/FHIR-54595">FHIR-54595</a> - Broadened the example binding on <code>ObservationDefinition.code</code> to all LOINC codes, including panel order codes</li>
 <li><a href="https://jira.hl7.org/browse/FHIR-57683">FHIR-57683</a> - Added <code>Reference</code> to permitted observation value data types for both root and component definitions.</li>
   <li><a href="https://jira.hl7.org/browse/FHIR-58368">FHIR-58368</a> - Added a reference to the serum or plasma <code>SpecimenDefinition</code> in the Creatine Kinase panel example.</li>
+<li><a href="https://jira.hl7.org/browse/FHIR-54592">FHIR-54592</a> - Clarified the boundary with Questionnaire by removing the catalog/panel parenthetical and making its use optional.</li>
 </ul>
 </blockquote>
 </div>
@@ -68,7 +69,7 @@ When an Observation instantiates an ObservationDefinition, the elements of the O
 ObservationDefinition can specify units allowed for the valueQuantity element by setting ObservationDefinition.permittedUnit.
 </p>
 <p>
-ObservationDefinitions are only to be used when describing the contents of an observation (including observations in order catalogs or panels). When additional structure, sequence, or rules are needed, the Questionnaire resource should be used.
+ObservationDefinitions are only to be used when describing the contents of an observation. When additional structure, sequence, or rules are needed, the Questionnaire resource could be used.
 </p>
 </div>
 

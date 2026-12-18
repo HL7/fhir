@@ -87,6 +87,17 @@ on:
         required: false
         type: string
         default: 'ticket-alignment'
+      require_write_access:
+        description: >-
+          When true, automatic pull_request_target triage runs only if the
+          PR author has write, maintain or admin permission on the repository.
+          Checked through the API because the event's author_association
+          reports organization members whose membership is private as
+          CONTRIBUTOR. Other PRs can still be triaged with an admin /triage
+          comment.
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -115,6 +126,8 @@ jobs:
       - name: Evaluate trigger eligibility
         id: check
         uses: actions/github-script@v8
+        env:
+          REQUIRE_WRITE_ACCESS: ${{ inputs.require_write_access }}
         with:
           script: |
             const eventName = context.eventName;
@@ -177,6 +190,23 @@ jobs:
               triggerKind = 'build_passed';
 
             } else if (eventName === 'pull_request_target') {
+              if (process.env.REQUIRE_WRITE_ACCESS === 'true') {
+                let authorPerm = 'none';
+                try {
+                  const { data: perm } = await github.rest.repos.getCollaboratorPermissionLevel({
+                    owner, repo, username: pr.user.login,
+                  });
+                  authorPerm = perm.permission;
+                } catch (err) {
+                  authorPerm = 'none';
+                }
+                if (authorPerm !== 'admin' && authorPerm !== 'write') {
+                  core.notice(`PR author ${pr.user.login} has ${authorPerm} permission; automatic triage needs write. An admin can comment /triage.`);
+                  core.setOutput('should_triage', 'false');
+                  return;
+                }
+              }
+
               const action = context.payload.action;
               if (action === 'opened' || action === 'synchronize') {
                 triggerKind = 'pr_updated';

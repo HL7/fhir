@@ -343,7 +343,8 @@
     <element id="ResearchStudy.status">
       <path value="ResearchStudy.status"/>
       <short value="draft | active | retired | unknown"/>
-      <definition value="The publication state of the resource (not of the study)."/>
+      <definition value="The publication status (readiness for use) of the resource (not the study), as determined by the maintainer of the resource. Active means the resource is ready for normal use. Draft means the resource is under development. Retired means the resource should not be used."/>
+      <comment value="The publication status of the study record on an external registry is not the same thing as the publication status of the resource. Status concepts external to the resource are handled in registryStatus."/>
       <min value="1"/>
       <max value="1"/>
       <type>
@@ -365,17 +366,13 @@
         <map value="FiveWs.status"/>
       </mapping>
       <mapping>
-        <identity value="BRIDG5.1"/>
-        <map value="StudyOverallStatus.code"/>
-      </mapping>
-      <mapping>
         <identity value="rim"/>
         <map value=".status"/>
       </mapping>
     </element>
     <element id="ResearchStudy.purposeType">
       <path value="ResearchStudy.purposeType"/>
-      <short value="treatment | prevention | diagnostic | supportive-care | screening | health-services-research | basic-science | device-feasibility"/>
+      <short value="treatment | prevention | diagnostic | supportive-care | screening | health-services-research | basic-science | device-feasibility+"/>
       <definition value="The type of study based upon the intent of the study activities. A classification of the intent of the study."/>
       <min value="0"/>
       <max value="*"/>
@@ -398,7 +395,7 @@
     </element>
     <element id="ResearchStudy.phase">
       <path value="ResearchStudy.phase"/>
-      <short value="Classifier used for clinical trials"/>
+      <short value="Phase of the clinical trial"/>
       <definition value="The stage in the progression of a therapy from initial experimental use in humans in clinical trials to post-market evaluation."/>
       <min value="0"/>
       <max value="1"/>
@@ -464,6 +461,9 @@
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/SubstanceDefinition"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/DeviceDefinition"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/PlanDefinition"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/ActivityDefinition"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/ObservationDefinition"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/EvidenceVariable"/>
       </type>
       <binding>
         <extension url="http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName">
@@ -477,7 +477,7 @@
     <element id="ResearchStudy.condition">
       <path value="ResearchStudy.condition"/>
       <short value="Condition being studied"/>
-      <definition value="The condition that is the focus of the study. For example, In a study to examine risk factors for Lupus, might have as an inclusion criterion &quot;healthy volunteer&quot;, but the target condition code would be a Lupus SNOMED code."/>
+      <definition value="The population (or component of a population) that is under investigation, typically a disease or health state."/>
       <min value="0"/>
       <max value="*"/>
       <type>
@@ -590,7 +590,8 @@
     <element id="ResearchStudy.period">
       <path value="ResearchStudy.period"/>
       <short value="When the study began and ended"/>
-      <definition value="Identifies the start date and the expected (or actual, depending on status) end date for the study."/>
+      <definition value="Identifies the start date and the end date for the study."/>
+      <comment value="Whether the start date and end date is actual or anticipated may be represented in ResearchStudy.progressStatus."/>
       <alias value="timing"/>
       <min value="0"/>
       <max value="1"/>
@@ -787,6 +788,10 @@
         <description value="Codes that convey the current status of the research study."/>
         <valueSet value="http://terminology.hl7.org/ValueSet/research-study-status"/>
       </binding>
+      <mapping>
+        <identity value="BRIDG5.1"/>
+        <map value="StudyOverallStatus.code"/>
+      </mapping>
     </element>
     <element id="ResearchStudy.progressStatus.actual">
       <path value="ResearchStudy.progressStatus.actual"/>
@@ -798,15 +803,18 @@
         <code value="boolean"/>
       </type>
     </element>
-    <element id="ResearchStudy.progressStatus.period">
-      <path value="ResearchStudy.progressStatus.period"/>
-      <short value="Date range"/>
-      <definition value="Date range."/>
-      <min value="0"/>
-      <max value="1"/>
-      <type>
-        <code value="Period"/>
-      </type>
+    <element id="ResearchStudy.progressStatus.effective[x]">
+        <path value="ResearchStudy.progressStatus.effective[x]"/>
+        <short value="When it occurred"/>
+        <definition value="When it occurred as a date range or a point-in-time."/>
+        <min value="0"/>
+        <max value="1"/>
+        <type>
+            <code value="dateTime"/>
+        </type>
+        <type>
+            <code value="Period"/>
+        </type>
     </element>
     <element id="ResearchStudy.whyStopped">
       <path value="ResearchStudy.whyStopped"/>
@@ -896,6 +904,7 @@
         <code value="Reference"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/Group"/>
       </type>
+	  <isSummary value="true"/>
     </element>
     <element id="ResearchStudy.recruitment.actualGroup">
       <path value="ResearchStudy.recruitment.actualGroup"/>
@@ -929,6 +938,7 @@
       <path value="ResearchStudy.recruitment.description"/>
       <short value="Description of the recruitment"/>
       <definition value="Free text description of the recruitment of the study."/>
+	  <comment value="The scope of the description element in the recruitment backbone element is limited to concepts related to the intended study population and the actual study sample. The description may be used to provide human-readable summaries of content that could be found elsewhere as structured data within the recruitment backbone element. The description may also be used to provide additional information such as the rationale for the selected study population or notes about the process used to support recruitment and selection."/>
       <min value="0"/>
       <max value="1"/>
       <type>
