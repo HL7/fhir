@@ -377,15 +377,6 @@
     <publish>true</publish>
 	</space>
 	<space>
-		<url>http://ncpdp.org/SCRIPT10_6</url>
-		<link>http://www.ncpdp.org/NCPDP/media/pdf/NCPDPEprescribing101.pdf</link>
-		<columnName>SCRIPT 10.6 Mapping</columnName>
-		<title>Mapping to NCPDP SCRIPT 10.6</title>
-		<id>script10.6</id>
-		<sort>33</sort>
-		<publish>true</publish>
-	</space>
-	<space>
 		<url>http://clinicaltrials.gov</url>
 		<link>http://clinicaltrials.gov</link>
 		<columnName>clinicaltrials.gov Mapping</columnName>

@@ -59,11 +59,6 @@
     <name value="V3 Pharmacy Dispense RMIM"/>
   </mapping>  
   <mapping>
-    <identity value="script10.6"/>
-    <uri value="http://ncpdp.org/SCRIPT10_6"/>
-    <name value="Mapping to NCPDP SCRIPT 10.6"/>
-  </mapping>
-  <mapping>
     <identity value="rim"/>
     <uri value="http://hl7.org/v3"/>
     <name value="RIM Mapping"/>
@@ -97,10 +92,6 @@
         <map value="Request"/>
       </mapping>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx"/>
-      </mapping>
-      <mapping>
         <identity value="rim"/>
         <map value="CombinedMedicationRequest"/>
       </mapping>
@@ -122,10 +113,6 @@
       <mapping>
         <identity value="workflow"/>
         <map value="Request.identifier"/>
-      </mapping>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Header/PrescriberOrderNumber"/>
       </mapping>
       <mapping>
         <identity value="w5"/>
@@ -180,10 +167,6 @@
         <map value="Request.replaces"/>
       </mapping>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="not mapped"/>
-      </mapping>
-      <mapping>
         <identity value="rim"/>
         <map value=".outboundRelationship[typeCode=?RPLC or ?SUCC]/target[classCode=SBADM,moodCode=RQO]"/>
       </mapping>
@@ -235,10 +218,6 @@
       <mapping>
         <identity value="workflow"/>
         <map value="Request.status"/>
-      </mapping>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="no mapping"/>
       </mapping>
       <mapping>
         <identity value="w5"/>
@@ -343,10 +322,6 @@
         <valueSet value="http://hl7.org/fhir/ValueSet/medicationrequest-category"/>
       </binding>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx/MedicationPrescribed/Directions&#xD;&#xD;or &#xD;&#xD;Message/Body/NewRx/MedicationPrescribed/StructuredSIG"/>
-      </mapping>
-      <mapping>
         <identity value="w5"/>
         <map value="FiveWs.class"/>
       </mapping>
@@ -440,10 +415,6 @@ For example:  &#xA;&#xA;
         <map value="Request.code"/>
       </mapping>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx/MedicationPrescribed&#xD;&#xD;Medication.code.coding.code = Message/Body/NewRx/MedicationPrescribed/DrugCoded/ProductCode&#xD;&#xD;Medication.code.coding.system = Message/Body/NewRx/MedicationPrescribed/DrugCoded/ProductCodeQualifier&#xD;&#xD;Medication.code.coding.display = Message/Body/NewRx/MedicationPrescribed/DrugDescription"/>
-      </mapping>
-      <mapping>
         <identity value="w5"/>
         <map value="FiveWs.what[x]"/>
       </mapping>
@@ -472,10 +443,6 @@ For example:  &#xA;&#xA;
       <mapping>
         <identity value="workflow"/>
         <map value="Request.subject"/>
-      </mapping>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx/Patient&#xD;&#xD;(need detail to link to specific patient … Patient.Identification in SCRIPT)"/>
       </mapping>
       <mapping>
         <identity value="w5"/>
@@ -528,10 +495,6 @@ For example:  &#xA;&#xA;
         <map value="Request.encounter"/>
       </mapping>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="no mapping"/>
-      </mapping>
-      <mapping>
         <identity value="w5"/>
         <map value="FiveWs.context"/>
       </mapping>
@@ -581,10 +544,6 @@ For example:  &#xA;&#xA;
       <mapping>
         <identity value="workflow"/>
         <map value="Request.authoredOn"/>
-      </mapping>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx/MedicationPrescribed/WrittenDate"/>
       </mapping>
       <mapping>
         <identity value="w5"/>
@@ -669,6 +628,7 @@ For example:  &#xA;&#xA;
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/Organization"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/DeviceDefinition"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Device"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/RelatedPerson"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/CareTeam"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/HealthcareService"/>
@@ -752,10 +712,6 @@ For example:  &#xA;&#xA;
         <map value="Request.reason"/>
       </mapping>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx/MedicationPrescribed/Diagnosis/Primary/Value"/>
-      </mapping>
-      <mapping>
         <identity value="w5"/>
         <map value="FiveWs.why[x]"/>
       </mapping>
@@ -825,10 +781,6 @@ For example:  &#xA;&#xA;
         <map value="Request.note"/>
       </mapping>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx/MedicationPrescribed/Note"/>
-      </mapping>
-      <mapping>
         <identity value="rim"/>
         <map value=".inboundRelationship[typeCode=SUBJ]/source[classCode=OBS,moodCode=EVN,code=&quot;annotation&quot;].value"/>
       </mapping>
@@ -836,7 +788,7 @@ For example:  &#xA;&#xA;
     <element id="MedicationRequest.effectiveTiming[x]">
       <path value="MedicationRequest.effectiveTiming[x]"/>
       <short value="Period over which the medication is to be taken, can be specified as a duration or a range"/>
-      <definition value="The period over which the medication is to be taken. Can be specified as a duration or a range. Where there are multiple dosageInstruction lines (for example, tapering doses), this is the earliest date and the latest end date of the dosageInstructions."/>
+      <definition value="The period over which the medication is to be taken. Can be specified as a duration or a range. Where the `dosageInstruction` has multiple steps (for example, tapering doses), this covers the whole dosage course, from the start of the first step to the end of the last step."/>
       <min value="0"/>
       <max value="1"/>
       <type>
@@ -879,10 +831,6 @@ For example:  &#xA;&#xA;
       <type>
         <code value="BackboneElement"/>
       </type>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx/MedicationPrescribed/ExpirationDate"/>
-      </mapping>
       <mapping>
         <identity value="rim"/>
         <map value="component.supplyEvent"/>
@@ -958,10 +906,6 @@ For example:  &#xA;&#xA;
         <code value="Period"/>
       </type>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx/MedicationPrescribed/Refills"/>
-      </mapping>
-      <mapping>
         <identity value="rim"/>
         <map value="effectiveTime"/>
       </mapping>
@@ -976,10 +920,6 @@ For example:  &#xA;&#xA;
       <type>
         <code value="unsignedInt"/>
       </type>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx/MedicationPrescribed/Quantity"/>
-      </mapping>
       <mapping>
         <identity value="v2"/>
         <map value="RXE-12 Number of Refills"/>
@@ -1000,10 +940,6 @@ For example:  &#xA;&#xA;
         <profile value="http://hl7.org/fhir/StructureDefinition/SimpleQuantity"/>
       </type>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx/MedicationPrescribed/DaysSupply"/>
-      </mapping>
-      <mapping>
         <identity value="v2"/>
         <map value="RXD-4 Actual Dispense Amount / RXD-5.1 Actual Dispense Units.code / RXD-5.3 Actual Dispense Units.name of coding system"/>
       </mapping>
@@ -1022,10 +958,6 @@ For example:  &#xA;&#xA;
       <type>
         <code value="Duration"/>
       </type>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="Message/Body/NewRx/MedicationPrescribed/Substitutions"/>
-      </mapping>
       <mapping>
         <identity value="rim"/>
         <map value="expectedUseTime"/>
@@ -1130,10 +1062,6 @@ For example:  &#xA;&#xA;
         <code value="BackboneElement"/>
       </type>
       <mapping>
-        <identity value="script10.6"/>
-        <map value="specific values within Message/Body/NewRx/MedicationPrescribed/Substitutions"/>
-      </mapping>
-      <mapping>
         <identity value="rim"/>
         <map value="subjectOf.substitutionPermission"/>
       </mapping>
@@ -1159,10 +1087,6 @@ For example:  &#xA;&#xA;
         <description value="Identifies the type of substitution allowed."/>
         <valueSet value="http://terminology.hl7.org/ValueSet/v3-ActSubstanceAdminSubstitutionCode"/>
       </binding>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="specific values within Message/Body/NewRx/MedicationPrescribed/Substitutions"/>
-      </mapping>
       <mapping>
         <identity value="v2"/>
         <map value="RXO-9 Allow Substitutions / RXE-9 Substitution Status"/>
@@ -1192,10 +1116,6 @@ For example:  &#xA;&#xA;
         <description value="SubstanceAdminSubstitutionReason"/>
         <valueSet value="http://terminology.hl7.org/ValueSet/v3-SubstanceAdminSubstitutionReason"/>
       </binding>
-      <mapping>
-        <identity value="script10.6"/>
-        <map value="not mapped"/>
-      </mapping>
       <mapping>
         <identity value="v2"/>
         <map value="RXE-9 Substition status"/>
