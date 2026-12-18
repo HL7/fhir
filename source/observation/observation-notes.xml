@@ -304,6 +304,7 @@
 	... snip ...
 	}
 			</pre>
+			<p>Understanding the semantics of the Observation may involve combining the semantics of Observation.code with the semantics of other elements such as Observation.bodyStructure, .context, and .method. Observation.code may also contain codes that incorporate some or all of those other semantics. Observation.code may thus contain multiple codes which are not semantically identical to each other as shown in the example above - i.e., they may be at different levels of granularity. Implementation Guides may constrain such usages, perhaps to facilitate efficient query strategies or coding consistency.</p>
 			</li>
 			<li>
 			<p>As described <a href="#obsgrouping">above</a>, observations are typically grouped together

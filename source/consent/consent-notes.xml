@@ -80,14 +80,14 @@ The <code>Consent.decision</code> element SHALL specify the starting decision,
   Each provision MAY have its own sub-provisions that, in turn, state constraints to the rules stated 
   in the parent provision. The following figure depicts this structure:
 </p>
-<img src="consent-provisions.png" alt="consent provisions"  width="55%"/> 
+<img src="consent-provisions.svg" alt="consent provisions"  width="55%"/> 
 
 <p>
 For example, if the base <code>decision</code> for a consent is <code>permit</code>, 
 the first level of provisions express constraints to this decision, therefore,
-the decision when matching these provisions will be a <code>deny</code>. The immediate child provisions to any of 
-these provisions would express constraints to the parent's <code>deny</code> decision, therefore, their effect, 
-when matched, will be <code>permit</code>, and so on. 
+the decision when matching these provisions will be a <code>permit</code>. The immediate child provisions to any of 
+these provisions would express constraints to the parent's <code>permit</code> decision, therefore, their effect, 
+when matched, will be <code>deny</code>, and so on. 
 </p>
 
 <p>The provision structure provides a rich mechanism to construct complex rules using 
@@ -137,9 +137,9 @@ in the interpretation of the provision:
   </ul>
 
   <p>The following figure visualizes this in the course of an example.</p>
-  <img src="consent-provisions-example.png" alt="consent provisions example" width="55%"/>
+  <img src="consent-provisions-example.svg" alt="consent provisions example" width="55%"/>
 
-<p>The base decision is a <code>deny</code> to which the first provision, 
+<p>The base decision is a <code>permit</code>; the first provision
   states that during the time period 
   from 01/01/2020 to 31/12/2022 all access by <em>Org A</em> is permitted. 
 In order to match this provision, and therefore for this <em>permit</em> decision to be 
@@ -152,14 +152,14 @@ are constraints to a <em>permit</em> parent provision.</p>
 
   <ul>
     <li> 
-    access is denied if the purpose of use is <em>marketing</em> (<code>HMK</code>).
+    access is denied if the purpose of use is <em>marketing</em> (<code>HMARKT</code>).
     </li>
     <li> 
     access is denied if the requested data is <em>restricted</em> (<code>R</code>). 
     Note that this implies access is also denied if the requested data is <em>very restricted</em> (<code>V</code>).
     </li>
     <li>
-    access is denied if the purpose of use is <em>payment</em> (<code>PAY</code>) unless: 
+    access is denied if the purpose of use is <em>payment</em> (<code>HPAYMT</code>) unless: 
     </li>
     <ul>
       <li> 
@@ -169,6 +169,8 @@ are constraints to a <em>permit</em> parent provision.</p>
       </li>
     </ul>
   </ul>
+
+  <p>See the <a href="consent-provisions-example.html">corresponding Consent example</a>.</p>
 
   <p>
     Although rare, a request context may match more than one provision within this nested structure. 

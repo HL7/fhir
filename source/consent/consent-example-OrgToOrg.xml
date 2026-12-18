@@ -3,12 +3,14 @@
   xmlns="http://hl7.org/fhir"
   xmlns:xhtml="http://www.w3.org/1999/xhtml" xsi:schemaLocation="http://hl7.org/fhir ../../schema/consent.xsd">
   <id value="consent-example-OrgToOrg"/>
+  <!--
   <text>
     <status value="generated"/>
     <div xmlns="http://www.w3.org/1999/xhtml">
       <p>The default policy is one of default block but allows organization Burgers University Medical Center to share data with organization Blijdorp Medisch Centrum (BUMC)	</p>
     </div>
   </text>
+  -->
   <status value="active"/>
   <category>
     <coding>
@@ -35,10 +37,14 @@
       <code value="INFA"/>
     </coding>
   </regulatoryBasis>
-  <decision value="deny"/>
+  <policyBasis>
+    <uri value="http://example.org/policy/DenyAll"/>
+  </policyBasis>
+  <decision value="permit"/>
+  <!-- the policy denies except for what is explicitly permitted here -->
   <provision>
     <actor>
-      <!-- This allows the organziation to be the Information Recipient, not just a member of the organization -->
+      <!-- This allows the organization to be the Information Recipient, not just a member of the organization -->
       <role>
         <coding>
           <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
