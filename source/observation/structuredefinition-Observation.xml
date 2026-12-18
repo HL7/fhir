@@ -1033,7 +1033,7 @@
       </extension>
       <path value="Observation.device"/>
       <short value="A reference to the device that generates the measurements or the device settings for the device"/>
-      <definition value="A reference to the device that generates the measurements or the device settings for the device."/>
+      <definition value="Identifies the device primarily responsible for generating the observation or measurement."/>
       <comment value="Note that this is not meant to represent a device involved in the transmission of the result, e.g., a gateway.  Such devices may be documented using the Provenance resource where relevant."/>
       <min value="0"/>
       <max value="1"/>
@@ -1062,7 +1062,8 @@
     <element id="Observation.supportingDevice">
       <path value="Observation.supportingDevice"/>
       <short value="Additional device(s) supporting generation of the measurement"/>
-      <definition value="A reference to additional devices, kits, or reagents (e.g., Test Kit, Calibration Kit, QC materials) used to support the generation of the measurement."/>
+      <definition value="A reference to additional devices, kits, or reagents (e.g., Test Kit, Calibration Kit, QC materials) used to support the generation of the measurement. Observation.supportingDevice identifies other devices used in generating the observation that contributed to the process but were not primarily responsible for producing the result."/>
+      <comment value="This element supports identifying devices involved in producing a particular observation without implying that they generated the measurement. Devices that are components of, or have an established relationship with, the primary measurement device may instead be represented through Device relationships. Use supportingDevice when the association is specific to the observation rather than an inherent relationship between devices."/>
       <min value="0"/>
       <max value="*"/>
       <type>
