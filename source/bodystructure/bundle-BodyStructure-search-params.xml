@@ -136,4 +136,23 @@
       </SearchParameter>
     </resource>
   </entry>
+  <entry>
+    <resource>
+      <SearchParameter>
+        <id value="BodyStructure-structure"/>
+        <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status">
+          <valueCode value="normative"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/build/StructureDefinition/path">
+          <valueString value="BodyStructure.includedStructure.structure,BodyStructure.excludedStructure.structure"/>
+        </extension>
+        <url value="http://hl7.org/fhir/build/SearchParameter/BodyStructure-structure"/>
+        <description value="An anatomical structure included in or excluded from this body structure"/>
+        <code value="structure"/>
+        <type value="token"/>
+        <expression value="BodyStructure.includedStructure.structure | BodyStructure.excludedStructure.structure"/>
+        <processingMode value="normal"/>
+      </SearchParameter>
+    </resource>
+  </entry>
 </Bundle>

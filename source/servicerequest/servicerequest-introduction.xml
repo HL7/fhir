@@ -34,6 +34,7 @@
 				<li><a href="https://jira.hl7.org/browse/FHIR-58290">FHIR-58290</a> - Added LOINC and SNOMED CT Observable Entity guidance for laboratory and radiology request codes</li>
 				<li><a href="https://jira.hl7.org/browse/FHIR-58292">FHIR-58292</a> - Corrected and expanded HL7 v2 mappings for priority, order detail, quantity, occurrence, and requester.</li>
 				<li><a href="https://jira.hl7.org/browse/FHIR-58286">FHIR-58286</a> - Clarified that the procedure workflow described in Scope and Usage is an example.</li>
+				<li><a href="https://jira.hl7.org/browse/FHIR-57423">FHIR-57423</a> - Clarified the relationship of ServiceRequest to Consent and CarePlan, when to use more specific request resources, and how intent distinguishes plans and proposals from orders.</li>
 			</ul>
 		</blockquote>
 		<a name="scope"></a>
@@ -77,6 +78,9 @@
 	</div>
 	<div>
 		<h2>Boundaries and Relationships</h2>
+        <p>
+          A ServiceRequest represents what should or should not be performed. Conditions governing when or why the request applies may be represented by <a href="consent.html">Consent</a>, <a href="careplan.html">CarePlan</a>, or another appropriate resource and referenced from the request. Other request resources should be used where a more specific resource exists. Intent distinguishes plans and proposals from actionable orders.
+        </p>
 	    <p>
 	     ServiceRequest is a record of a proposal/plan or order for a service to be performed that would result in a <a href="procedure.html">Procedure</a>,
 		 <a href="observation.html">Observation</a>, 

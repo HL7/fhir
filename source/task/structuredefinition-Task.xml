@@ -260,9 +260,9 @@
     </element>
     <element id="Task.businessStatus">
       <path value="Task.businessStatus"/>
-      <short value="E.g. &quot;Specimen collected&quot;, &quot;IV prepped&quot;"/>
-      <definition value="Contains business-specific nuances of the business state."/>
-      <requirements value="There's often a need to track substates of a task - this is often variable by specific workflow implementation."/>
+      <short value="Business-specific sub-state representing task progression"/>
+      <definition value="The business-specific sub-state tracking the progression of the task such as &quot;Specimen collected&quot;, &quot;IV prepped&quot;, &quot;Partially Completed&quot;.  These sub-states can vary by specific workflow implementation."/>
+      <comment value="This might be expressed as free-text using CodeableConcept.text or might be tied to a specific value set in a set of implementations sharing a common set of workflow requirements."/>
       <min value="0"/>
       <max value="1"/>
       <type>
