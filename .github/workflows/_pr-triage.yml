@@ -127,6 +127,7 @@ jobs:
         id: check
         uses: actions/github-script@v8
         env:
+          LOG_FILE: ${{ steps.claude.outputs.execution_file }}
           REQUIRE_WRITE_ACCESS: ${{ inputs.require_write_access }}
         with:
           script: |
@@ -1712,7 +1713,7 @@ jobs:
           # `execution_file` output. (The unified action wrote to a fixed
           # $RUNNER_TEMP path; the base action's output is the robust way to
           # locate it.)
-          LOG_FILE="${{ steps.claude.outputs.execution_file }}"
+          : "${LOG_FILE:?}"
           if [ -z "$LOG_FILE" ] || [ ! -f "$LOG_FILE" ]; then
             echo "ERROR: Claude execution log not found at '$LOG_FILE'"
             ls -la "${RUNNER_TEMP:-/home/runner/work/_temp}/" || true
