@@ -3,6 +3,7 @@
   xmlns="http://hl7.org/fhir"
   xmlns:xhtml="http://www.w3.org/1999/xhtml" xsi:schemaLocation="http://hl7.org/fhir ../../schema/consent.xsd">
   <id value="consent-example-notAuthor"/>
+  <!--
   <text>
     <status value="generated"/>
     <div xmlns="http://www.w3.org/1999/xhtml">
@@ -12,6 +13,7 @@
       <p>Patient "P. van de Heuvel" wishes to have all of the PHI (Personal health information) collected at the Burgers University Medical Center restricted from disclosure to every provider.</p>
     </div>
   </text>
+  -->
   <status value="active"/>
 
   <category>
@@ -41,20 +43,26 @@
     </coding>
   </regulatoryBasis>
   <decision value="permit"/>
-
-
   <provision>
-    <actor>
-      <role>
-        <coding>
-          <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
-          <code value="CST"/>
-        </coding>
-      </role>
-      <reference>
-        <reference value="Organization/f001"/>
-      </reference>
-    </actor>
+  <!-- statement of implied consent for treatment -->
+    <purpose>
+      <system value="http://hl7.org/fhir/v3/ActReason"/>
+      <code value="TREAT"/>
+    </purpose>
+    <provision>
+    <!-- deny the disclosure of records authored by the specified organization -->
+      <actor>
+        <role>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
+            <code value="AUT"/>
+          </coding>
+        </role>
+        <reference>
+          <reference value="Organization/f001"/>
+        </reference>
+      </actor>
+    </provision>
   </provision>
 
 </Consent>

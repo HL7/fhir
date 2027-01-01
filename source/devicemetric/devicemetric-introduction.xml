@@ -12,11 +12,21 @@
                 </li>
             </ul>
         </blockquote>
+        <blockquote class="stu-note" style="background-color: lightblue">
+            <p><b>Changes since 6.0.0-ballot5:</b></p>
+            <ul>
+                <li>Non-substantive changes:
+                    <ul>
+                        <li><a href="https://jira.hl7.org/browse/FHIR-39322">FHIR-39322</a> - Clarified dynamic measurements, settings, and metric properties, and their relationship to static Device properties and point-in-time Observations.</li>
+                    </ul>
+                </li>
+            </ul>
+        </blockquote>
         <a name="scope"/>
         <h2>Scope and Usage</h2>
         <p>
-    The DeviceMetric resource describes dynamic properties that characterize a direct or derived, quantitative or qualitative setting, or calculation produced by a medical device, i.e., readings and settings of, or from, the device.
- The DeviceMetric resource can also be used to describe the properties relevant to the metric such as status, last calibration time and type, measurement mode, color, and to link to the parent Device.
+    The DeviceMetric resource describes dynamic properties that characterize a direct or derived, quantitative or qualitative biosignal measurement, setting, or calculation produced by a medical device; i.e., <em>readings</em> and <em>settings</em> of, or from, the device.
+ The DeviceMetric resource can also be used to describe the properties relevant to the metric such as status, metric last calibration time and type, measurement mode, color, a link to the parent <a href="device.html">Device</a>, and any capabilities that the metric offers (for example: setting the metric label).
         </p>
     </div>
     <div>

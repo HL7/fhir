@@ -107,7 +107,7 @@
     </element>
     <element id="Observation.valueQuantity">
       <path value="Observation.valueQuantity"/>
-      <condition value="vsp-4"/>
+      <condition value="vs-4"/>
       <mustSupport value="true"/>
       <binding>
         <extension url="http://hl7.org/fhir/tools/StructureDefinition/binding-definition">
@@ -123,7 +123,7 @@
     </element>
     <element id="Observation.dataAbsentReason">
       <path value="Observation.dataAbsentReason"/>
-      <condition value="vsp-4"/>
+      <condition value="vs-4"/>
       <mustSupport value="true"/>
     </element>
   </differential>

@@ -565,10 +565,10 @@
 			</coding>
 		</state>
 		<actual value="true"/>
-		<period>
+		<effectivePeriod>
 			<start value="2022-12-06"/>
 			<end value="2023-07-21"/>
-		</period>
+		</effectivePeriod>
 	</progressStatus>
 	<recruitment>
 		<actualNumber value="62"/>
