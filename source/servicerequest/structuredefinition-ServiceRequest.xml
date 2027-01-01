@@ -610,7 +610,7 @@
         <extension url="http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName">
           <valueString value="ParameterFocusCode"/>
         </extension>
-        <strength value="extensible"/>
+        <strength value="example"/>
         <description value="Coded representation of the item the order detail parameters apply to, such as a device type, medication, or substance."/>
         <valueSet value="http://hl7.org/fhir/ValueSet/servicerequest-parameter-focus"/>
       </binding>
