@@ -42,6 +42,11 @@ task("publish", JavaExec::class) {
     jvmArgs = publisherJvmArgs()
     main = "org.hl7.fhir.tools.publisher.Publisher"
     classpath = sourceSets["main"].compileClasspath
+    // -Pthreads=N runs the build on N threads. The pipelines use this instead of --args="-threads N" because the
+    // Azure Gradle task splits its task list on spaces, which breaks a quoted --args value
+    if (project.hasProperty("threads")) {
+        args("-threads", project.property("threads").toString())
+    }
 }
 
 task("publishFull", JavaExec::class) {
