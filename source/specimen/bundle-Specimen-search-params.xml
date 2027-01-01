@@ -303,4 +303,44 @@
       </SearchParameter>
     </resource>
   </entry>
+  <entry>
+    <resource>
+      <SearchParameter>
+        <id value="Specimen-collection-device-reference"/>
+        <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status">
+          <valueCode value="normative"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/build/StructureDefinition/path">
+          <valueString value="Specimen.collection.device.reference"/>
+        </extension>
+        <url value="http://hl7.org/fhir/build/SearchParameter/Specimen-collection-device-reference"/>
+        <status value="active"/>
+        <description value="Reference to the device used for specimen collection"/>
+        <code value="collection-device-reference"/>
+        <type value="reference"/>
+        <expression value="Specimen.collection.device.reference"/>
+        <processingMode value="normal"/>
+      </SearchParameter>
+    </resource>
+  </entry>
+  <entry>
+    <resource>
+      <SearchParameter>
+        <id value="Specimen-processing-device-reference"/>
+        <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status">
+          <valueCode value="normative"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/build/StructureDefinition/path">
+          <valueString value="Specimen.processing.device.reference"/>
+        </extension>
+        <url value="http://hl7.org/fhir/build/SearchParameter/Specimen-processing-device-reference"/>
+        <status value="active"/>
+        <description value="Reference to the device used for specimen processing"/>
+        <code value="processing-device-reference"/>
+        <type value="reference"/>
+        <expression value="Specimen.processing.device.reference"/>
+        <processingMode value="normal"/>
+      </SearchParameter>
+    </resource>
+  </entry>
 </Bundle>

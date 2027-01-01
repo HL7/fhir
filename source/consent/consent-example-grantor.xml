@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Consent xmlns="http://hl7.org/fhir">
   <id value="consent-example-grantor"/>
+  <!--
   <text>
     <status value="generated"/>
     <div xmlns="http://www.w3.org/1999/xhtml">
@@ -9,6 +10,7 @@
       <p>Patient "Roel" wishes to provide Dr. Simone Heps with read-only access to the data at Blijdorp Medisch Centrum available for patient requested access use.</p>
     </div>
   </text>
+  -->
   <status value="active"/>
   <category>
     <coding>
@@ -59,6 +61,8 @@
         <reference value="Organization/f203"/>
       </reference>
     </actor>
+    <provision>
+    <!-- permit the grantee for read-only access -->
     <actor>
       <role>
         <coding>
@@ -78,5 +82,5 @@
       </coding>
     </action>
   </provision>
-
+</provision>
 </Consent>

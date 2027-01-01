@@ -40,6 +40,10 @@
     <reference value="Patient/xcda"/>
   </subject>
   <date value="2016-06-23"/>
+  <period>
+    <start value="2016-06-23T17:02:33+10:00"/>
+    <end value="2016-06-23T17:32:33+10:00"/>
+  </period>
   <grantor>
     <!-- this is the patient record that matches the person
       making the decision. note: it's not always a related person -->
@@ -59,20 +63,108 @@
   </regulatoryBasis>
   <!-- each scope that relates to FHIR resource access is represented as an exception -->
   <decision value="permit"/>
-  <provision>
-    <period>
-      <start value="2016-06-23T17:02:33+10:00"/>
-      <end value="2016-06-23T17:32:33+10:00"/>
-    </period>
     <provision>
-      <!-- this rule corresponds to MedicationRequest/read -->
-      <!-- no actors here, or anything, just read/write and the resource type -->
+      <actor>
+        <role>
+          <coding>
+            <system value="http://dicom.nema.org/resources/ontology/DCM"/>
+            <code value="110150"/>
+            <display value="Application"/>
+          </coding>
+        </role>
+        <reference>
+          <type value="Device"/>
+          <identifier>
+            <value value="smart-on-fhir-app"/>
+          </identifier>
+          <display value="Smart on FHIR App"/>
+        </reference>
+      </actor>
       <action>
         <coding>
           <system value="http://terminology.hl7.org/CodeSystem/consentaction"/>
           <code value="access"/>
         </coding>
       </action>
+      <resourceType>
+        <system value="http://hl7.org/fhir/resource-types"/>
+        <code value="MedicationRequest"/>
+      </resourceType>
+    </provision>
+    <provision>
+      <actor>
+        <role>
+          <coding>
+            <system value="http://dicom.nema.org/resources/ontology/DCM"/>
+            <code value="110150"/>
+            <display value="Application"/>
+          </coding>
+        </role>
+        <reference>
+          <type value="Device"/>
+          <identifier>
+            <value value="smart-on-fhir-app"/>
+          </identifier>
+          <display value="Smart on FHIR App"/>
+        </reference>
+      </actor>
+
+      <action>
+        <coding>
+          <system value="http://terminology.hl7.org/CodeSystem/consentaction"/>
+          <code value="use"/>
+        </coding>
+      </action>
+      <resourceType>
+        <system value="http://hl7.org/fhir/resource-types"/>
+        <code value="MedicationRequest"/>
+      </resourceType>
+    </provision>
+    <provision>
+      <actor>
+        <role>
+          <coding>
+            <system value="http://dicom.nema.org/resources/ontology/DCM"/>
+            <code value="110150"/>
+            <display value="Application"/>
+          </coding>
+        </role>
+        <reference>
+          <type value="Device"/>
+          <identifier>
+            <value value="smart-on-fhir-app"/>
+          </identifier>
+          <display value="Smart on FHIR App"/>
+        </reference>
+      </actor>
+      <action>
+        <coding>
+          <system value="http://terminology.hl7.org/CodeSystem/consentaction"/>
+          <code value="collect"/>
+        </coding>
+      </action>
+      <resourceType>
+        <system value="http://hl7.org/fhir/resource-types"/>
+        <code value="MedicationDispense"/>
+      </resourceType>
+    </provision>
+    <provision>
+      <actor>
+        <role>
+          <coding>
+            <system value="http://dicom.nema.org/resources/ontology/DCM"/>
+            <code value="110150"/>
+            <display value="Application"/>
+          </coding>
+        </role>
+        <reference>
+          <type value="Device"/>
+          <identifier>
+            <value value="smart-on-fhir-app"/>
+          </identifier>
+          <display value="Smart on FHIR App"/>
+        </reference>
+      </actor>
       <action>
         <coding>
           <system value="http://terminology.hl7.org/CodeSystem/consentaction"/>
@@ -81,8 +173,7 @@
       </action>
       <resourceType>
         <system value="http://hl7.org/fhir/resource-types"/>
-        <code value="MedicationRequest"/>
+        <code value="MedicationDispense"/>
       </resourceType>
     </provision>
-  </provision>
 </Consent>

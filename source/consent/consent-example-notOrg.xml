@@ -3,6 +3,7 @@
   xmlns="http://hl7.org/fhir"
   xmlns:xhtml="http://www.w3.org/1999/xhtml" xsi:schemaLocation="http://hl7.org/fhir ../../schema/consent.xsd">
   <id value="consent-example-notOrg"/>
+  <!--
   <text>
     <status value="generated"/>
     <div xmlns="http://www.w3.org/1999/xhtml">
@@ -13,6 +14,7 @@
         P. decides that he would like to withdraw/withhold consent to disclose any instance of his health information to Burgers University Medical Center.</p>
     </div>
   </text>
+  -->
   <status value="active"/>
 
   <category>
@@ -42,33 +44,26 @@
     </coding>
   </regulatoryBasis>
   <decision value="permit"/>
-
   <provision>
-    <!-- no read or write access for this org -->
-    <actor>
-      <role>
-        <coding>
-          <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
-          <code value="PRCP"/>
-          <!-- PRCP: recipient of the information -->
-        </coding>
-      </role>
-      <reference>
-        <reference value="Organization/f001"/>
-      </reference>
-    </actor>
-    <action>
-      <coding>
-        <system value="http://terminology.hl7.org/CodeSystem/consentaction"/>
-        <code value="access"/>
-      </coding>
-    </action>
-    <action>
-      <coding>
-        <system value="http://terminology.hl7.org/CodeSystem/consentaction"/>
-        <code value="correct"/>
-      </coding>
-    </action>
+    <purpose>
+      <system value="http://hl7.org/fhir/v3/ActReason"/>
+      <code value="TREAT"/>
+    </purpose>
+    <provision>
+    <!-- deny the disclosure of records to the specified organization -->
+      <actor>
+        <role>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ParticipationType"/>
+            <code value="IRCP"/>
+            <!-- IRCP: recipient of the information -->
+          </coding>
+        </role>
+        <reference>
+          <reference value="Organization/f001"/>
+        </reference>
+      </actor>
+    </provision>
   </provision>
 
 </Consent>
