@@ -53,7 +53,7 @@
     <quantity>
         <value value="12"/>
         <unit value="Vial"/>
-        <system value="http://snomed.info.sct"/>
+        <system value="http://snomed.info/sct"/>
         <code value="733026001"/>
     </quantity>
     <daysSupply>

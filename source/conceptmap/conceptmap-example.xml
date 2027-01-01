@@ -92,8 +92,8 @@
     </element>
     <unmapped>
       <mode value="fixed"/>
-      <code value="temp"/>
-      <display value="temp"/>
+      <code value="TMP"/>
+      <display value="temporary address"/>
       <relationship value="related-to"/>
     </unmapped>
   </group>

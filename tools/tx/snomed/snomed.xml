@@ -1760,6 +1760,9 @@
   <concept id="73196006" display="Manganese compound">
     <display value="Manganese compound"/>
   </concept>
+  <concept id="733026001" display="Vial">
+    <display value="Vial"/>
+  </concept>
   <concept id="73416001" display="Urine specimen collection, clean catch">
     <display value="Urine specimen collection, clean catch"/>
   </concept>

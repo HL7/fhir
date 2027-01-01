@@ -122,8 +122,8 @@
     <!-- for all other codes, we map to 'temp' and specify that the relationaship between source code and 'temp' is 'related-to'. This is a silly thing to do in reality, but it serves the purpose here -->
     <unmapped>
       <mode value="fixed"/>
-      <code value="temp"/>
-      <display value="temp"/>
+      <code value="TMP"/>
+      <display value="temporary address"/>
       <relationship value="related-to"/>
     </unmapped>
   </group>
