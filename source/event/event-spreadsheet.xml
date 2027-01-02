@@ -1747,23 +1747,14 @@
     <Cell ss:StyleID="s116"><Data ss:Type="String">Expression</Data><Comment ss:Author=""><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><Font html:Color="#000000" html:Face="Tahoma" html:Size="8" x:Family="Swiss">Optional - OCL expression of the rule</Font></ss:Data></Comment><NamedCell ss:Name="_FilterDatabase"/></Cell>
     <Cell ss:StyleID="s117"><Data ss:Type="String">XPath</Data><Comment ss:Author=""><ss:Data xmlns="http://www.w3.org/TR/REC-html40"><Font html:Color="#000000" html:Face="Tahoma" html:Size="8" x:Family="Swiss">XPath 2 expression.  See Confluence or make Lloyd do it :&gt;</Font></ss:Data></Comment><NamedCell ss:Name="_FilterDatabase"/></Cell>
    </Row>
-   <Row ss:AutoFitHeight="0" ss:Height="30">
-    <Cell ss:StyleID="s118"><Data ss:Type="String">1</Data><NamedCell ss:Name="Invariantids"/></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">NotDoneReason only if notDone</Data></Cell>
-    <Cell ss:StyleID="s86"/>
-    <Cell ss:StyleID="s119"><Data ss:Type="String">Event</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">Not Done Reason can only be specified if status is 'not-done'</Data></Cell>
-    <Cell ss:StyleID="s86"><Data ss:Type="String">status='not-done' or notDoneReason.exists().not()</Data></Cell>
-    <Cell ss:StyleID="s120"><Data ss:Type="String">f:status/@value='not-done' or not(exists(f:notDoneReason))</Data></Cell>
-   </Row>
    <Row ss:AutoFitHeight="0" ss:Height="44">
     <Cell ss:StyleID="s121"><Data ss:Type="String">2</Data><NamedCell ss:Name="Invariantids"/></Cell>
     <Cell ss:StyleID="s94"><Data ss:Type="String">reason only if not notDone</Data></Cell>
     <Cell ss:StyleID="s94"/>
     <Cell ss:StyleID="s119"><Data ss:Type="String">Event</Data></Cell>
     <Cell ss:StyleID="s94"><Data ss:Type="String">reason elements can only be specified if status is NOT 'not-done'</Data></Cell>
-    <Cell ss:StyleID="s94"><Data ss:Type="String">status!='not-done' or (reasonCode.exists().not() and reasonReference.exists().not())</Data></Cell>
-    <Cell ss:StyleID="s120"><Data ss:Type="String">not(f:status/@value='not-done') or not(exists(f:reasonCode) or exists(f:reasonReference))</Data></Cell>
+    <Cell ss:StyleID="s94"><Data ss:Type="String">status!='not-done' or reason.exists().not()</Data></Cell>
+    <Cell ss:StyleID="s120"><Data ss:Type="String">not(f:status/@value='not-done') or not(exists(f:reason))</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="0" ss:Height="62">
     <Cell ss:StyleID="s121"><NamedCell ss:Name="Invariantids"/></Cell>

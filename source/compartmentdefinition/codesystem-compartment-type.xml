@@ -72,4 +72,9 @@
     <display value="EpisodeOfCare"/>
     <definition value="The compartment definition is for the episodeofcare compartment."/>
   </concept>
+  <concept>
+    <code value="Group"/>
+    <display value="Group"/>
+    <definition value="The compartment definition is for the group compartment."/>
+  </concept>
 </CodeSystem>

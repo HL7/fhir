@@ -413,20 +413,12 @@
         <display value="Surgery-Dental-Prosthetic dentistry (Prosthodontics)"/>
       </concept>
       <concept>
-        <code value="408460008"/>
-        <display value="Surgery-Dental-surgical-Prosthodontics"/>
-      </concept>
-      <concept>
         <code value="394606000"/>
         <display value="Surgery-Dentistry-Restorative dentistry"/>
       </concept>
       <concept>
         <code value="408449004"/>
         <display value="Surgery-Dentistry--surgical"/>
-      </concept>
-      <concept>
-        <code value="394608004"/>
-        <display value="Surgery-Dentistry-surgical-Orthodontics"/>
       </concept>
       <concept>
         <code value="418018006"/>

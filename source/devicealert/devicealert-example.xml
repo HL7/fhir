@@ -79,9 +79,9 @@
 		<annunciator>
 			<concept>
 				<coding>
-					<system value="urn:iso:std:iso:11073:10101"/>
-					<code value="188420"/>
-					<display value="MDC_TEMP_RECT"/>
+				  <system value="http://terminology.hl7.org/CodeSystem/devicealert-annunciation"/>
+				  <code value="local"/>
+				  <display value="Local"/>
 				</coding>
 				<text value="Light annunciator"/>
 			</concept>
@@ -100,8 +100,8 @@
 		<type>
 			<coding>
 				<system value="urn:iso:std:iso:11073:10101"/>
-				<code value="188420"/>
-				<display value="MDC_TEMP_RECT"/>
+				<code value="65590"/>
+				<display value="MDC_MOC_VMO_AL_MON"/>
 			</coding>
 			<text value="Light annunciator"/>
 		</type>
