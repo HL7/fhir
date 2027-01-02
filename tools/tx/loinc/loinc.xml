@@ -168,6 +168,7 @@
   <concept id="LA6556-0" short="" long="Eyes open spontaneously"/>
   <concept id="LA6560-2" short="" long="Confused"/>
   <concept id="LA6566-9" short="" long="Localizing pain"/>
+  <concept id="LP200147-9" short="" long="ArMass"/>
   <concept id="LP21258-6" short="" long="Oxygen saturation"/>
   <concept id="LP304462-7" short="" long="Circumference.occipital-frontal^at birth"/>
   <concept id="LP304481-7" short="" long="Body weight^with clothes"/>
@@ -190,20 +191,37 @@
   <concept id="LP310005-6" short="" long="^Patient"/>
   <concept id="LP31904-3" short="" long="PANEL.VITALS"/>
   <concept id="LP32888-7" short="" long="Doc"/>
+  <concept id="LP33032-1" short="" long="MSCnc"/>
   <concept id="LP343921-5" short="" long="Lower segment"/>
   <concept id="LP343922-3" short="" long="Upper segment"/>
   <concept id="LP35925-4" short="" long="Body mass index"/>
   <concept id="LP382412-7" short="" long="Cholesterol | Serum or Plasma | Chemistry - non-challenge"/>
   <concept id="LP433719-4" short="" long="Body temperature^at admission"/>
+  <concept id="LP436123-6" short="" long="SemiQn"/>
+  <concept id="LP443407-4" short="" long="EntMeanVol"/>
   <concept id="LP65139-5" short="" long="Body weight"/>
   <concept id="LP65487-8" short="" long="Body temperature"/>
+  <concept id="LP6787-8" short="" long="ArVRat"/>
+  <concept id="LP6809-0" short="" long="EntMass"/>
+  <concept id="LP6812-4" short="" long="Fcn"/>
   <concept id="LP6822-3" short="" long="Len"/>
   <concept id="LP6826-4" short="" long="Mass"/>
+  <concept id="LP6827-2" short="" long="MCnc"/>
   <concept id="LP6831-4" short="" long="MFr"/>
+  <concept id="LP6836-3" short="" long="NCnc"/>
+  <concept id="LP6838-9" short="" long="NFr"/>
   <concept id="LP6839-7" short="" long="NRat"/>
+  <concept id="LP6845-4" short="" long="PPres"/>
   <concept id="LP6847-0" short="" long="Pres"/>
   <concept id="LP6852-0" short="" long="Ratio"/>
+  <concept id="LP6854-6" short="" long="RelRto"/>
+  <concept id="LP6860-3" short="" long="SCnc"/>
+  <concept id="LP6870-2" short="" long="Susc"/>
   <concept id="LP6872-8" short="" long="Temp"/>
+  <concept id="LP6891-8" short="" long="VFr"/>
+  <concept id="LP6893-4" short="" long="Vol"/>
+  <concept id="LP6895-9" short="" long="VRat"/>
+  <concept id="LP6949-4" short="" long="8H"/>
   <concept id="LP6960-1" short="" long="Pt"/>
   <concept id="LP7034-4" short="" long="Arterial system"/>
   <concept id="LP7067-4" short="" long="BldA"/>
@@ -213,6 +231,10 @@
   <concept id="LP7281-1" short="" long="Head"/>
   <concept id="LP72831-8" short="" long="Intravascular diastolic"/>
   <concept id="LP72836-7" short="" long="Intravascular systolic"/>
+  <concept id="LP7749-7" short="" long="Nar"/>
+  <concept id="LP7750-5" short="" long="Nom"/>
+  <concept id="LP7751-3" short="" long="Ord"/>
+  <concept id="LP7752-1" short="" long="OrdQn"/>
   <concept id="LP7753-9" short="" long="Qn"/>
   <concept id="LP7767-9" short="" long="BDYCRC.MOLEC"/>
   <concept id="LP7768-7" short="" long="BDYHGT.ATOM"/>

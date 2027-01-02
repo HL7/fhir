@@ -38,7 +38,7 @@
   </subject>
   
   <!-- when the event happened --> 
-  <occurrenceDateTime value="2017-01-29T12:34:56+00:00"/>
+  <effectiveDateTime value="2017-01-29T12:34:56+00:00"/>
   
   <!-- This was a rash, so overall not serious -->
   <seriousness>
@@ -57,9 +57,11 @@
 
   <!-- may have been for cream to treat sunburn on that arm, reference to that medication -->
   <suspectEntity>
-    <instanceReference>
-      <reference value="Medication/example"/>
-    </instanceReference>
+    <instance>
+      <reference>
+        <reference value="Medication/example"/>
+      </reference>
+    </instance>
   </suspectEntity>
 
 </AdverseEvent>
